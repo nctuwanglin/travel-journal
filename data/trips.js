@@ -5,7 +5,7 @@
 window.TRIPS = [
 {
   "id": "kyushu-chugoku-2027",
-  "mapArt": "img/kyushu-chugoku-2027-v3.png",
+  "mapArt": "img/kyushu-chugoku-2027-v4.jpg",
   "title": "日本九州・中國地方夏日親子遊",
   "subtitle": "福岡・北九州・下關・秋芳洞・別府",
   "country": "日本",

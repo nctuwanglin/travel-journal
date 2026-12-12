@@ -20,6 +20,9 @@ data/maintenance.js # 行程圖版本、資料查核來源與快照紀錄
 img/              # mapArt 使用的本機行程圖
 trip-maintenance.js # 網頁與 CLI 共用的快照和狀態判定
 tools/maintenance.cjs # 維護紀錄 CLI
+tools/compose_map.cjs # 行程圖疊字工具（無字插圖 + 版面設定 → img/）
+map-art/          # 行程圖原料：bases/ 無字插圖、layouts/ 版面設定（不部署）
+map-prompts/      # 各版行程圖的產圖提示詞
 pdf-book.js       # PDF 分頁、產生與下載邏輯
 pdf-book.css      # PDF 固定頁面排版
 ```

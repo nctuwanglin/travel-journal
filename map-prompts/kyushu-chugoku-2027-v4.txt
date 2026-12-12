@@ -1,0 +1,26 @@
+# kyushu-chugoku-2027 v4 — 插圖與文字分離
+# 插圖:Antigravity (generate_image, AspectRatio 3:2) 兩段編修,以 v3 圖為起點;文字:tools/compose_map.cjs 依 map-art/layouts/kyushu-chugoku-2027-v4.json 疊上。
+
+## 第 1 段 (參考圖 img/kyushu-chugoku-2027-v3.png):去除所有文字
+EDIT the supplied image (style-reference.png). Produce a TEXT-FREE version of this travel map: remove every piece of writing, and keep every illustration.
+
+REMOVE ALL TEXT EVERYWHERE, including:
+- the big title and the pink date subtitle (leave the same light background area empty so a title can be added later),
+- all words inside the nine itinerary cards on the left and right (DAY numbers, dates, place names and every line of the schedule),
+- every small caption label on the thumbnails (the white rounded name tags) — remove the tags themselves too,
+- every place-name label on the central map (福岡, 小倉, 門司港, 下關, 秋芳洞, 別府, 九州, 山口縣, 關門海峽, 海洋世界 etc.) — keep the blue route dots and dashed route lines,
+- the "N" north arrow letter (keep a small arrow), the 行程路線示意 legend text, the footer bar text, and the lettering on the aircraft and on buildings/signs.
+Do not replace removed text with any other text, symbols or scribbles.
+
+KEEP EXACTLY: overall layout and composition; the nine cards in the same positions and sizes with their cream background and borders, so the empty left part of each card is ready for text; every thumbnail illustration inside the cards (food, landmarks, trains, animals, hot springs, Gundam, Anpanman, stadium, yatai); the central map with all landmark miniatures, sea, strait bridge, route dots and dashed lines; the family of five; the aircraft (blank, no letters); the footer bar (empty); flowers, leaves and the watercolor style, colors and illustration density. Do not simplify or redraw illustrations.
+
+Output landscape 3:2.
+
+## 第 2 段 (參考圖 = 第 1 段輸出):右欄卡片左半留白 → map-art/bases/kyushu-chugoku-2027-v4-base.png
+EDIT the supplied image (style-reference.png). It is a text-free watercolor travel map. Keep it text-free and keep the same style.
+
+THE ONLY CHANGE: in the four itinerary cards on the RIGHT side (the cards at the top-right, upper-middle right, lower-middle right and bottom-right), rearrange the illustrations so the LEFT HALF of each card is completely empty light cream paper (only the small pink brush mark stays at the top-left corner of each card). Move and shrink that card's illustrations so they all fit inside the RIGHT HALF of the card. Keep every illustration in that card (aquarium, dolphins, park, yakiniku; KidZania kids, building, Gundam, capsule toys, mentaiko bread, pork cutlet, motsunabe; Anpanman, light art, stadium, mizutaki, yatai, ramen; sukiyaki pot, station building).
+
+KEEP EXACTLY: the five cards on the LEFT side, the central map, route lines and dots, landmark miniatures, family of five, aircraft, title area, legend box, footer bar, flowers and leaves, colors and watercolor style. Add NO text, letters, numbers or labels anywhere.
+
+Output landscape 3:2.

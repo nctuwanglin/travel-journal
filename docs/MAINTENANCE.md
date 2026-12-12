@@ -82,6 +82,25 @@ node tools/maintenance.cjs record-map \
 
 `--trip` 是行程 id；`--version` 與 `--date` 必填，日期須為真實且不晚於今天的 `YYYY-MM-DD`。`--confirm-aligned` 是人工核對的明確聲明，不能只因驗證器通過就加入。若本次有保留實際產圖提示詞，可選擇加入 `--prompt-file /path/to/prompt.txt`；未提供時 `prompt` 會記為 `null`。
 
+## 行程圖製作：插圖與文字分離（2026-12 起）
+
+自 `kyushu-chugoku-2027-v4` 起，新行程圖採「插圖與文字分離」：
+
+1. **無字插圖**：由 Google Antigravity（Nano Banana）產生，**不含任何文字**，存到 `map-art/bases/<trip>-<ver>-base.png`。改版時以該行程上一版圖為參考圖做編修，保留插圖密度。Antigravity 派工在 repo 外的工作區 `~/Documents/旅遊行程圖-Antigravity/`（`dispatch.sh`），不讓它開啟本 repo；實際提示詞存到 `map-prompts/<trip>-<ver>.txt`。
+2. **版面設定**：`map-art/layouts/<trip>-<ver>.json` 記錄標題、DAY 卡片每一行的斷行、縮圖名牌與地圖站名的座標（插圖原始像素）。量座標時用 `--grid` 輸出格線圖。
+3. **疊字輸出**：
+
+   ```bash
+   node tools/compose_map.cjs map-art/layouts/<trip>-<ver>.json              # 輸出到 layout.output（img/）
+   node tools/compose_map.cjs map-art/layouts/<trip>-<ver>.json --grid g.png # 量座標用
+   ```
+
+   字型為 Google Fonts 的 LXGW WenKai TC（需要網路），輸出為插圖 2 倍解析度；副檔名 `.jpg` 時用 `jpegQuality`（預設 90）。DAY 卡片太擠會自動整卡縮字，縮到 `minSize` 仍放不下就失敗。
+
+工具會先比對 `data/trips.js`：DAY 卡片的天數、日期必須一致，每行只能用當天行程出現過的字；名牌、站名、底欄只能用整趟行程出現過的字。標題、地理名稱（例如「關門海峽」）等行程內容以外的字，在元素加 `"free": true` 豁免並自行核對。`tests/compose-map.test.cjs` 會在 CI 檢查 repo 內每份版面設定與行程、插圖尺寸、輸出檔一致。行程改了就改版面設定重新輸出（插圖不變時不必重畫），再照上一節逐日核對後 `record-map`。
+
+`map-art/` 不會部署到網站，只有 `img/` 的成品會上線。
+
 ## 資料來源查核
 
 先列出某趟行程可查核的目標與精確 key：

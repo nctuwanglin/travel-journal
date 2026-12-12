@@ -1,0 +1,508 @@
+{
+ "trip": "kyushu-chugoku-2027",
+ "version": "v4",
+ "background": "../bases/kyushu-chugoku-2027-v4-base.png",
+ "output": "img/kyushu-chugoku-2027-v4.jpg",
+ "width": 1248,
+ "height": 832,
+ "scale": 2,
+ "fontFamily": "LXGW WenKai TC",
+ "elements": [
+  {
+   "type": "title",
+   "x": 360,
+   "y": 8,
+   "w": 530,
+   "size": 35,
+   "text": "九州・中國地方夏日旅行地圖",
+   "free": true
+  },
+  {
+   "type": "ribbon",
+   "x": 503,
+   "y": 52,
+   "w": 244,
+   "size": 15,
+   "text": "2027/7/31–8/8・9天8夜"
+  },
+  {
+   "type": "text",
+   "x": 985,
+   "y": 22,
+   "w": 130,
+   "size": 11,
+   "text": "華航 China Airlines"
+  },
+  {
+   "type": "day",
+   "x": 12,
+   "y": 64,
+   "w": 135,
+   "h": 146,
+   "size": 14,
+   "day": 1,
+   "date": "7/31(六)",
+   "region": "福岡",
+   "lines": [
+    "20:00 華航抵達福岡",
+    "宵夜 ShinShin",
+    "住 博多（飯店待定）"
+   ],
+   "minSize": 9
+  },
+  {
+   "type": "day",
+   "x": 12,
+   "y": 222,
+   "w": 138,
+   "h": 180,
+   "size": 14,
+   "day": 2,
+   "date": "8/1(日)",
+   "region": "北九州・下關",
+   "lines": [
+    "租車、小倉城、",
+    "門司港懷舊區、",
+    "九州鐵道紀念館",
+    "午餐 Princess Phi Phi",
+    "　　 燒咖哩",
+    "晚餐 RISONARE Buffet",
+    "住 RISONARE 星野下關"
+   ],
+   "minSize": 9
+  },
+  {
+   "type": "day",
+   "x": 12,
+   "y": 414,
+   "w": 152,
+   "h": 125,
+   "size": 14,
+   "day": 3,
+   "date": "8/2(一)",
+   "region": "山口",
+   "lines": [
+    "秋芳洞、飯店設施",
+    "早餐 RISONARE Buffet",
+    "晚餐 すし遊館 唐戸店",
+    "住 RISONARE 星野下關"
+   ],
+   "minSize": 9
+  },
+  {
+   "type": "day",
+   "x": 12,
+   "y": 552,
+   "w": 160,
+   "h": 122,
+   "size": 14,
+   "day": 4,
+   "date": "8/3(二)",
+   "region": "別府",
+   "lines": [
+    "九州自然動物園",
+    "早餐 RISONARE Buffet",
+    "晚餐 別府杉乃井飯店",
+    "住 別府杉乃井飯店"
+   ],
+   "minSize": 9
+  },
+  {
+   "type": "day",
+   "x": 12,
+   "y": 687,
+   "w": 135,
+   "h": 110,
+   "size": 14,
+   "day": 5,
+   "date": "8/4(三)",
+   "region": "別府",
+   "lines": [
+    "別府地獄溫泉、",
+    "飯店設施",
+    "早餐、晚餐 杉乃井飯店",
+    "住 別府杉乃井飯店"
+   ],
+   "minSize": 9
+  },
+  {
+   "type": "day",
+   "x": 900,
+   "y": 70,
+   "w": 143,
+   "h": 165,
+   "size": 14,
+   "day": 6,
+   "date": "8/5(四)",
+   "region": "福岡",
+   "lines": [
+    "還車",
+    "海洋世界海之中道、",
+    "海之中道海濱公園",
+    "早餐 杉乃井飯店",
+    "晚餐 藥院燒肉",
+    "住 天神索拉利亞",
+    "　 西鐵酒店"
+   ],
+   "minSize": 9
+  },
+  {
+   "type": "day",
+   "x": 900,
+   "y": 247,
+   "w": 150,
+   "h": 226,
+   "size": 14,
+   "day": 7,
+   "date": "8/6(五)",
+   "region": "福岡",
+   "lines": [
+    "KidZania、LaLaport",
+    "（鋼彈、扭蛋）",
+    "逛 天神區域",
+    "早餐 The Full Full",
+    "　　 明太子麵包",
+    "午餐 炸豬排知青",
+    "晚餐 博多牛腸鍋大山",
+    "住 天神索拉利亞",
+    "　 西鐵酒店"
+   ],
+   "minSize": 9
+  },
+  {
+   "type": "day",
+   "x": 900,
+   "y": 488,
+   "w": 162,
+   "h": 188,
+   "size": 14,
+   "day": 8,
+   "date": "8/7(六)",
+   "region": "福岡",
+   "lines": [
+    "麵包超人博物館、",
+    "teamLab、福岡巨蛋看棒球",
+    "午餐 とり田水炊鍋",
+    "晚餐 中洲屋台、一蘭拉麵",
+    "住 天神索拉利亞",
+    "　 西鐵酒店"
+   ],
+   "minSize": 9
+  },
+  {
+   "type": "day",
+   "x": 900,
+   "y": 689,
+   "w": 140,
+   "h": 108,
+   "size": 14,
+   "day": 9,
+   "date": "8/8(日)",
+   "region": "返台",
+   "lines": [
+    "午餐 西新初喜博多店",
+    "逛 博多站附近",
+    "18:30 華航福岡起飛返台"
+   ],
+   "minSize": 9
+  },
+  {
+   "type": "text",
+   "x": 540,
+   "y": 176,
+   "w": 110,
+   "size": 17,
+   "align": "center",
+   "text": "山口縣",
+   "free": true
+  },
+  {
+   "type": "text",
+   "x": 540,
+   "y": 197,
+   "w": 110,
+   "size": 11,
+   "align": "center",
+   "text": "（中國地方）",
+   "free": true
+  },
+  {
+   "type": "text",
+   "x": 560,
+   "y": 318,
+   "w": 90,
+   "size": 13,
+   "align": "center",
+   "text": "關門海峽",
+   "free": true
+  },
+  {
+   "type": "text",
+   "x": 545,
+   "y": 528,
+   "w": 80,
+   "size": 26,
+   "align": "center",
+   "text": "九州",
+   "free": true
+  },
+  {
+   "type": "tag",
+   "x": 754,
+   "y": 212,
+   "size": 11,
+   "text": "秋芳洞"
+  },
+  {
+   "type": "tag",
+   "x": 610,
+   "y": 270,
+   "size": 11,
+   "text": "下關"
+  },
+  {
+   "type": "tag",
+   "x": 724,
+   "y": 388,
+   "size": 11,
+   "text": "門司港"
+  },
+  {
+   "type": "tag",
+   "x": 650,
+   "y": 410,
+   "size": 11,
+   "text": "小倉"
+  },
+  {
+   "type": "tag",
+   "x": 812,
+   "y": 452,
+   "size": 10,
+   "text": "小倉城"
+  },
+  {
+   "type": "tag",
+   "x": 450,
+   "y": 450,
+   "size": 11,
+   "text": "福岡"
+  },
+  {
+   "type": "tag",
+   "x": 440,
+   "y": 300,
+   "size": 10,
+   "text": "海洋世界\n海之中道"
+  },
+  {
+   "type": "tag",
+   "x": 712,
+   "y": 492,
+   "size": 10,
+   "text": "九州自然動物園\n(African Safari)"
+  },
+  {
+   "type": "tag",
+   "x": 722,
+   "y": 592,
+   "size": 11,
+   "text": "別府\n(別府地獄)"
+  },
+  {
+   "type": "text",
+   "x": 762,
+   "y": 690,
+   "w": 118,
+   "size": 12,
+   "align": "center",
+   "text": "行程路線示意",
+   "free": true
+  },
+  {
+   "type": "text",
+   "x": 436,
+   "y": 806,
+   "w": 432,
+   "size": 13,
+   "align": "center",
+   "text": "租車8/1–8/5・博多1晚→下關2晚→別府2晚→天神3晚"
+  },
+  {
+   "type": "tag",
+   "x": 196,
+   "y": 204,
+   "size": 8.5,
+   "text": "ShinShin"
+  },
+  {
+   "type": "tag",
+   "x": 318,
+   "y": 192,
+   "size": 8.5,
+   "text": "福岡"
+  },
+  {
+   "type": "tag",
+   "x": 195,
+   "y": 322,
+   "size": 8.5,
+   "text": "小倉城"
+  },
+  {
+   "type": "tag",
+   "x": 300,
+   "y": 318,
+   "size": 8.5,
+   "text": "門司港懷舊區"
+  },
+  {
+   "type": "tag",
+   "x": 205,
+   "y": 398,
+   "size": 8.5,
+   "text": "九州鐵道紀念館"
+  },
+  {
+   "type": "tag",
+   "x": 300,
+   "y": 392,
+   "size": 8.5,
+   "text": "Princess Phi Phi\n燒咖哩"
+  },
+  {
+   "type": "tag",
+   "x": 300,
+   "y": 478,
+   "size": 8.5,
+   "text": "秋芳洞"
+  },
+  {
+   "type": "tag",
+   "x": 232,
+   "y": 538,
+   "size": 8.5,
+   "text": "すし遊館 唐戸店"
+  },
+  {
+   "type": "tag",
+   "x": 290,
+   "y": 660,
+   "size": 8.5,
+   "text": "九州自然動物園\nAfrican Safari"
+  },
+  {
+   "type": "tag",
+   "x": 240,
+   "y": 786,
+   "size": 8.5,
+   "text": "別府地獄溫泉"
+  },
+  {
+   "type": "tag",
+   "x": 1160,
+   "y": 148,
+   "size": 8.5,
+   "text": "海洋世界海之中道"
+  },
+  {
+   "type": "tag",
+   "x": 1092,
+   "y": 228,
+   "size": 8.5,
+   "text": "海之中道海濱公園"
+  },
+  {
+   "type": "tag",
+   "x": 1195,
+   "y": 228,
+   "size": 8.5,
+   "text": "藥院燒肉"
+  },
+  {
+   "type": "tag",
+   "x": 1106,
+   "y": 267,
+   "size": 8.5,
+   "text": "KidZania"
+  },
+  {
+   "type": "tag",
+   "x": 1102,
+   "y": 403,
+   "size": 8.5,
+   "text": "明太子麵包"
+  },
+  {
+   "type": "tag",
+   "x": 1110,
+   "y": 467,
+   "size": 8.5,
+   "text": "炸豬排 知青"
+  },
+  {
+   "type": "tag",
+   "x": 1200,
+   "y": 458,
+   "size": 8.5,
+   "text": "博多牛腸鍋 大山"
+  },
+  {
+   "type": "tag",
+   "x": 1118,
+   "y": 563,
+   "size": 8.5,
+   "text": "麵包超人博物館"
+  },
+  {
+   "type": "tag",
+   "x": 1196,
+   "y": 497,
+   "size": 8.5,
+   "text": "teamLab"
+  },
+  {
+   "type": "tag",
+   "x": 1198,
+   "y": 563,
+   "size": 8.5,
+   "text": "福岡巨蛋"
+  },
+  {
+   "type": "tag",
+   "x": 1155,
+   "y": 614,
+   "size": 8.5,
+   "text": "中洲屋台"
+  },
+  {
+   "type": "tag",
+   "x": 1105,
+   "y": 670,
+   "size": 8.5,
+   "text": "とり田 水炊鍋"
+  },
+  {
+   "type": "tag",
+   "x": 1200,
+   "y": 670,
+   "size": 8.5,
+   "text": "一蘭拉麵"
+  },
+  {
+   "type": "tag",
+   "x": 1095,
+   "y": 789,
+   "size": 8.5,
+   "text": "西新初喜 博多店"
+  },
+  {
+   "type": "tag",
+   "x": 1195,
+   "y": 786,
+   "size": 8.5,
+   "text": "博多站"
+  }
+ ],
+ "jpegQuality": 90
+}
