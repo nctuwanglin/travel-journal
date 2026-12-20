@@ -2350,7 +2350,7 @@ window.TRIPS = [
       ]
     }
   ],
-  "mapArt": "img/hokkaido-2027-v2.png",
+  "mapArt": "img/hokkaido-2027-v3.png",
   "weather": [
     "一月以防風保暖為主：羽絨外套、保暖內層，搭配帽子、圍巾與手套。",
     "穿防滑冬靴，元町坡道、湖畔與結冰路段放慢腳步。",

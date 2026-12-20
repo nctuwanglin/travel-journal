@@ -954,10 +954,10 @@ window.TRIP_MAINTENANCE = {
       "aligned": true
     },
     "hokkaido-2027": {
-      "version": "v2",
-      "updatedAt": "2026-10-03",
-      "prompt": "Generate ONE new complete Japanese watercolor hand-painted travel itinerary map poster. Attached image is the USER-APPROVED STYLE/COMPOSITION/FAMILY REFERENCE ONLY, not a content source. Replace ALL destination/date/itinerary content using the JSON below. Match reference: central large geographic illustrated map (~45% width) with location labels, logical route lines and detailed landmark miniatures; daily panels flanking left/right in chronological order; scenery and food thumbnails; warm ivory paper, delicate transparent watercolor, hand-lettered dark Traditional Chinese; title on light background, no dark gradient. LANDSCAPE1536x1024 or larger same ratio. Adapt number of daily panels to EXACTLY 10 days; split first half down left and remaining down right. Prioritize readable correct text, condense long parenthetical explanations but preserve all primary places, meals, transport, dates. Do not copy Shikoku attractions or dates into another trip.\nTrip title「日本北海道冬日自由行旅行地圖」date「2027-01-01–2027-01-10」. Use actual correct nights from stays if shown. Flight airline/airports/times from source, never invent. Draw generic white plane with no airline logo to avoid mismatched branding. Hotels remain exactly as recorded, unknown names not guessed. Different outbound/return airlines and airports MUST remain distinct. Historical trips retain historical data and dates. Season matches dates, no cherry blossoms in summer/winter, no unrelated activities.\nFAMILY: same family design as reference, ONE prominent small group at bottom central map. EXACTLY five humans: slender father short dark hair BLACK ROUND EYEGLASSES sage green shirt backpack, slender mother shoulder-length dark hair cream top, taller5yo daughter pigtails mustard outfit, smaller3yo boy blue overalls, tiny1yo baby girl pink clothing held by mother. Thin natural adult shoulders/arms/waists, same seated or scenic viewing pose, gentle natural human proportions. Children different sizes. No extra heads/children. These are recurring illustrative mascots even for historical trips. Do NOT print family roles, names, ages or count; no title about family. Family shouldn't replace map/landmarks. No need to repeat people in every day.\nMap must geographically make sense, north up, coastlines/inland locations consistent, water crossings ferry/train marked when source says. Label place names, not day numbers (avoid wrong numeric pins). Draw source major sightseeing miniatures on map and in daily cards. Label「行程路線示意」. No invented extra stops/transport. For routes across distant regions use honest separated regional insets connected by arrows rather than impossible geography.\nFOOD THUMBNAILS use actual named dishes only, avoid guessing dish for unknownrestaurant. Daily source is authoritative. Check all days present especially final day. Keep source optional alternatives optional. Need complete daily panel text, bottom lodging strip if useful. No maintenance labels, no style version badges, no invented captions, no extraneous slogans.\nSOURCE:\n{\"title\":\"日本北海道冬日自由行\",\"dateStart\":\"2027-01-01\",\"dateEnd\":\"2027-01-10\",\"flight\":{\"airline\":\"星宇航空 STARLUX\",\"out\":\"1/1 台灣 → 函館（16:30 抵達）\",\"back\":\"1/10 函館 → 台灣（16:00 起飛）\",\"note\":\"依提供行程記錄；航班編號、台灣出入境機場、去程起飛及回程抵達時間待確認。\"},\"stay\":[{\"name\":\"JR INN 函館\",\"nights\":\"1/1、1/8–1/9，共 3 晚\",\"note\":\"分兩段入住：1/1–1/2、1/8–1/10\"},{\"name\":\"札幌 JR 東日本大都會高級酒店\",\"nights\":\"1/2–1/4，共 3 晚\",\"note\":\"1/2 入住、1/5 退房\"},{\"name\":\"登別溫泉第一瀧本館\",\"nights\":\"1/5，共 1 晚\",\"note\":\"1/5 入住、1/6 退房；行程安排飯店晚餐與翌日早餐\"},{\"name\":\"TOYA 乃之風湖景度假村\",\"nights\":\"1/6–1/7，共 2 晚\",\"note\":\"1/6 入住、1/8 退房；行程安排飯店早晚餐\"}],\"days\":[{\"day\":1,\"date\":\"1/1 (五)\",\"theme\":\"函館｜抵達與夜景\",\"items\":[{\"time\":\"16:30\",\"text\":\"星宇航空抵達函館\"},{\"time\":\"玩\",\"text\":\"函館山夜景\"},{\"time\":\"晚餐\",\"text\":\"根室花丸\"},{\"time\":\"住\",\"text\":\"JR INN 函館\"}]},{\"day\":2,\"date\":\"1/2 (六)\",\"theme\":\"函館 → 札幌｜北斗特急、神社與水族館\",\"items\":[{\"time\":\"交通\",\"text\":\"搭乘北斗特急列車，函館 → 札幌；車次與發車時間待確認\"},{\"time\":\"玩\",\"text\":\"諏訪神社\"},{\"time\":\"午餐\",\"text\":\"GARAKU 湯咖哩\"},{\"time\":\"玩\",\"text\":\"AOAO SAPPORO 水族館\"},{\"time\":\"逛\",\"text\":\"狸小路商店街\"},{\"time\":\"晚餐\",\"text\":\"一蘭拉麵\"},{\"time\":\"住\",\"text\":\"札幌 JR 東日本大都會高級酒店\"}]},{\"day\":3,\"date\":\"1/3 (日)\",\"theme\":\"札幌｜羊之丘與大通\",\"items\":[{\"time\":\"玩\",\"text\":\"羊之丘展望台、大通公園\"},{\"time\":\"逛\",\"text\":\"札幌站・大通區域\"},{\"time\":\"晚餐\",\"text\":\"耀い（已補 KAGAYOI 食記供核對）\"},{\"time\":\"住\",\"text\":\"札幌 JR 東日本大都會高級酒店\"}]},{\"day\":4,\"date\":\"1/4 (一)\",\"theme\":\"札幌｜白色戀人與啤酒博物館\",\"items\":[{\"time\":\"玩\",\"text\":\"白色戀人公園（白色戀人工廠）、札幌啤酒博物館\"},{\"time\":\"晚餐\",\"text\":\"Toriton（分店待確認）\"},{\"time\":\"住\",\"text\":\"札幌 JR 東日本大都會高級酒店\"}]},{\"day\":5,\"date\":\"1/5 (二)\",\"theme\":\"札幌 → 支笏湖 → 登別｜取車與溫泉\",\"items\":[{\"time\":\"租車\",\"text\":\"札幌取車，1/8 函館還車；租車公司、門市與時間待確認\"},{\"time\":\"玩\",\"text\":\"支笏湖\"},{\"time\":\"午餐\",\"text\":\"昭和物產食堂\"},{\"time\":\"玩\",\"text\":\"登別地獄谷\"},{\"time\":\"晚餐\",\"text\":\"飯店晚餐\"},{\"time\":\"住\",\"text\":\"登別溫泉第一瀧本館\"}]},{\"day\":6,\"date\":\"1/6 (三)\",\"theme\":\"登別 → 洞爺湖｜海洋公園與湖畔\",\"items\":[{\"time\":\"早餐\",\"text\":\"飯店早餐\"},{\"time\":\"玩\",\"text\":\"登別尼克斯海洋公園\"},{\"time\":\"交通\",\"text\":\"開車前往洞爺湖\"},{\"time\":\"玩\",\"text\":\"洞爺湖\"},{\"time\":\"晚餐\",\"text\":\"飯店晚餐\"},{\"time\":\"住\",\"text\":\"TOYA 乃之風湖景度假村\"}]},{\"day\":7,\"date\":\"1/7 (四)\",\"theme\":\"洞爺湖｜有珠山、昭和新山與熊牧場\",\"items\":[{\"time\":\"早餐\",\"text\":\"飯店早餐\"},{\"time\":\"玩\",\"text\":\"有珠山纜車、昭和新山、昭和新山熊牧場\"},{\"time\":\"晚餐\",\"text\":\"飯店晚餐\"},{\"time\":\"住\",\"text\":\"TOYA 乃之風湖景度假村\"}]},{\"day\":8,\"date\":\"1/8 (五)\",\"theme\":\"洞爺湖 → 函館｜大沼與港灣散策\",\"items\":[{\"time\":\"早餐\",\"text\":\"飯店早餐\"},{\"time\":\"交通\",\"text\":\"開車由洞爺湖前往函館，途經大沼\"},{\"time\":\"玩\",\"text\":\"大沼國定公園、金森紅磚倉庫群、元町\"},{\"time\":\"還車\",\"text\":\"函館還車；門市與時間待確認，與市區散策順序依還車安排調整\"},{\"time\":\"晚餐\",\"text\":\"成吉思汗大黑屋\"},{\"time\":\"住\",\"text\":\"JR INN 函館\"}]},{\"day\":9,\"date\":\"1/9 (六)\",\"theme\":\"函館｜五稜郭與熱帶植物園\",\"items\":[{\"time\":\"玩\",\"text\":\"五稜郭公園\"},{\"time\":\"午餐\",\"text\":\"味彩鹽拉麵\"},{\"time\":\"玩\",\"text\":\"函館市熱帶植物園\"},{\"time\":\"晚餐\",\"text\":\"一文字拉麵\"},{\"time\":\"住\",\"text\":\"JR INN 函館\"}]},{\"day\":10,\"date\":\"1/10 (日)\",\"theme\":\"函館 → 台灣｜朝市與返程\",\"items\":[{\"time\":\"早餐\",\"text\":\"函館朝市\"},{\"time\":\"逛\",\"text\":\"函館站\"},{\"time\":\"16:00\",\"text\":\"星宇航空由函館起飛返回台灣；航班編號與抵台時間待確認\"}]}]}\n\nFinal localized edit: Remove incorrect mid-left 函館 map label and place 函館 by the southern cluster of 金森紅磚倉庫群、元町、五稜郭公園, above the family portrait. Preserve other contents. Final edited source: exec-04809711-d30e-4ddc-a66a-c920bf3b7d0c.png.\n",
-      "baselineRecordedAt": "2026-10-03",
+      "version": "v3",
+      "updatedAt": "2026-12-20",
+      "prompt": null,
+      "baselineRecordedAt": "2026-12-20",
       "baselineSnapshot": {
         "title": "日本北海道冬日自由行",
         "subtitle": "函館・札幌・登別・洞爺湖",
@@ -970,52 +970,52 @@ window.TRIP_MAINTENANCE = {
         "nights": 9,
         "flight": {
           "airline": "星宇航空 STARLUX",
-          "out": "1/1 台灣 → 函館（16:30 抵達）",
-          "back": "1/10 函館 → 台灣（16:00 起飛）",
-          "note": "依提供行程記錄；航班編號、台灣出入境機場、去程起飛及回程抵達時間待確認。"
+          "out": "1/1 JX860 桃園 TPE 12:00 → 函館 16:30",
+          "back": "1/10 JX861 函館 18:00 → 桃園 TPE 21:40",
+          "note": "星宇航空，5 人；時間依機票確認。原紀錄回程 16:00 起飛，已依機票更新為 18:00。"
         },
         "stay": [
           {
-            "name": "JR INN 函館",
+            "name": "JR INN 函館（JR INN Hakodate）",
             "nights": "1/1、1/8–1/9，共 3 晚",
             "note": "分兩段入住：1/1–1/2、1/8–1/10"
           },
           {
-            "name": "札幌 JR 東日本大都會高級酒店",
+            "name": "札幌 JR 東日本大都會高級酒店（JR East Hotel Mets Premier Sapporo）",
             "nights": "1/2–1/4，共 3 晚",
-            "note": "1/2 入住、1/5 退房"
+            "note": "1/2 入住、1/5 退房；飯店提醒：周邊深夜施工、無停車場及機場接駁"
           },
           {
             "name": "登別溫泉第一瀧本館",
             "nights": "1/5，共 1 晚",
-            "note": "1/5 入住、1/6 退房；行程安排飯店晚餐與翌日早餐"
+            "note": "1/5 入住、1/6 退房；含早晚餐"
           },
           {
-            "name": "TOYA 乃之風湖景度假村",
+            "name": "TOYA 乃之風湖景度假村（洞爺湖乃之風）",
             "nights": "1/6–1/7，共 2 晚",
-            "note": "1/6 入住、1/8 退房；行程安排飯店早晚餐"
+            "note": "1/6 入住、1/8 退房；含早晚餐"
           }
         ],
         "pass": {
           "icon": "🚗",
           "label": "交通安排",
           "name": "北斗特急＋道南租車",
-          "price": "費用待確認",
+          "price": "JR 票 NT$4,924；租車現場付 ¥73,480",
           "head": [
             "日期",
             "路段／安排",
-            "待確認事項"
+            "備註／待確認"
           ],
           "rows": [
             [
               "1/2",
-              "北斗特急：函館 → 札幌",
-              "車次、發車時間與座位"
+              "北斗 7 號：函館 10:05 → 札幌 14:01，指定席 3 號車廂（Klook）",
+              "票面 2 大 1 小，NT$4,924；與同行 5 人是否相符待確認"
             ],
             [
               "1/5–1/8",
-              "札幌取車 → 支笏湖 → 登別 → 洞爺湖 → 函館還車",
-              "公司、門市、取還時間、車型與費用"
+              "札幌市鐘樓前店 1/5 11:00 取車 → 支笏湖 → 登別 → 洞爺湖 → 新函館北斗站前店 1/8 18:00 還車（Tabirai／Times，SERENA 同級，5 人）",
+              "現場付 ¥73,480；含 ETC 卡與安全座椅；還車後前往函館市區的交通待確認"
             ]
           ]
         },
@@ -1062,7 +1062,7 @@ window.TRIP_MAINTENANCE = {
             "items": [
               {
                 "time": "交通",
-                "text": "搭乘北斗特急列車，函館 → 札幌；車次與發車時間待確認"
+                "text": "搭乘北斗 7 號，函館 10:05 發車 → 札幌 14:01 抵達，指定席 3 號車廂"
               },
               {
                 "time": "玩",
@@ -1092,8 +1092,8 @@ window.TRIP_MAINTENANCE = {
             "tips": [
               {
                 "type": "info",
-                "title": "北斗特急先確認車次",
-                "text": "先完成 1/2 車次與座位安排，再依抵達時間確認 GARAKU 午餐是否可行；不要把轉車與餐廳候位排得太緊。"
+                "title": "北斗 7 號 14:01 抵達札幌",
+                "text": "北斗 7 號已訂（指定席 3 號車廂），14:01 抵達札幌；GARAKU 午餐需考量抵達時間較晚與候位，確認營業時段，不要把餐廳候位排得太緊。"
               },
               {
                 "type": "info",
@@ -1175,7 +1175,7 @@ window.TRIP_MAINTENANCE = {
             "items": [
               {
                 "time": "租車",
-                "text": "札幌取車，1/8 函館還車；租車公司、門市與時間待確認"
+                "text": "11:00 札幌市鐘樓前店取車（SERENA 同級，5 人）"
               },
               {
                 "time": "玩",
@@ -1308,7 +1308,7 @@ window.TRIP_MAINTENANCE = {
               },
               {
                 "time": "還車",
-                "text": "函館還車；門市與時間待確認，與市區散策順序依還車安排調整"
+                "text": "18:00 新函館北斗站前店還車；還車後前往函館市區的銜接交通待確認"
               },
               {
                 "time": "晚餐",
@@ -1323,7 +1323,7 @@ window.TRIP_MAINTENANCE = {
               {
                 "type": "warn",
                 "title": "長途移動與還車優先",
-                "text": "今天需開回函館並還車，預留加油、還車手續與雪況時間；若延誤，縮短大沼或市區散策，避免為趕景點壓縮還車時間。"
+                "text": "今天需在 18:00 前於新函館北斗站前店還車，預留加油、還車手續與雪況時間；還車後前往函館市區的交通待確認。若延誤，縮短大沼或市區散策，避免為趕景點壓縮還車時間。"
               },
               {
                 "type": "info",
@@ -1385,14 +1385,14 @@ window.TRIP_MAINTENANCE = {
                 "text": "函館站"
               },
               {
-                "time": "16:00",
-                "text": "星宇航空由函館起飛返回台灣；航班編號與抵台時間待確認"
+                "time": "18:00",
+                "text": "星宇航空 JX861 由函館起飛返回台灣，21:40 抵達桃園"
               }
             ],
             "tips": [
               {
                 "type": "warn",
-                "title": "16:00 函館起飛",
+                "title": "18:00 函館起飛",
                 "text": "朝市早餐與車站購物後，記得取回寄放行李；依航空公司報到要求與當日交通，倒推離開市區時間，避免最後採買壓縮機場時間。"
               },
               {
@@ -1613,8 +1613,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/hokkaido-2027-v2.png",
-      "imageSha256": "d7b1bf1cae6f36bbd4d7e7926cb0276a752ad622a29c32c49b341703de9ed4e9",
+      "imagePath": "img/hokkaido-2027-v3.png",
+      "imageSha256": "0dbcdcd641d8d74d37db1fa74c4f91b69369a734ee5a25950c832d199563613c",
       "aligned": true
     },
     "nagoya-2027": {
