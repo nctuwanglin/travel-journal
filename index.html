@@ -493,13 +493,15 @@
   .todo-alert .todo-list li:first-child{border-top:none}
   .todo-alert .todo-list li::before{display:none}
   .todo-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;font-size:14px;color:var(--ink);line-height:1.55}
-  .todo-item input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:22px;height:22px;margin-top:0;border:2px solid var(--komachi);
-    border-radius:6px;background:#fff;cursor:pointer;display:grid;place-content:center;transition:.15s}
-  .todo-item input::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
-  .todo-item input:checked{background:var(--hayabusa);border-color:var(--hayabusa)}
-  .todo-item input:checked::after{opacity:1}
-  .todo-item input:focus-visible{outline:3px solid var(--hayabusa);outline-offset:2px}
-  .todo-item.done span{text-decoration:line-through;color:var(--faint)}
+  /* 自訂核取方塊用真實 span 繪製;不可在 <input> 上使用 ::before/::after,html2canvas 解析會報 unexpected EOF */
+  .todo-item input{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none}
+  .todo-item .todo-box{position:relative;flex:0 0 auto;width:22px;height:22px;margin-top:0;border:2px solid var(--komachi);
+    border-radius:6px;background:#fff;display:grid;place-content:center;transition:.15s}
+  .todo-item .todo-box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+  .todo-item input:checked + .todo-box{background:var(--hayabusa);border-color:var(--hayabusa)}
+  .todo-item input:checked + .todo-box::after{opacity:1}
+  .todo-item input:focus-visible + .todo-box{outline:3px solid var(--hayabusa);outline-offset:2px}
+  .todo-item.done .todo-text{text-decoration:line-through;color:var(--faint)}
 
   /* =========================================================
      PRINT — 旅遊書
@@ -1029,7 +1031,7 @@
     var done=loadTodo(t), n=0;
     var lis=items.map(function(x){
       var on=done.indexOf(x)>=0;if(on)n++;
-      return '<li><label class="todo-item'+(on?' done':'')+'"><input type="checkbox" data-todo="'+esc(x)+'"'+(on?' checked':'')+'><span>'+esc(x)+'</span></label></li>';
+      return '<li><label class="todo-item'+(on?' done':'')+'"><input type="checkbox" data-todo="'+esc(x)+'"'+(on?' checked':'')+'><span class="todo-box" aria-hidden="true"></span><span class="todo-text">'+esc(x)+'</span></label></li>';
     }).join("");
     return '<section class="section todo-sec" id="sec-todo"><div class="sec-head"><span class="sec-no mono">!!</span>'+
       '<span class="sec-title">出發前待確認</span><span class="sec-line"></span></div>'+
