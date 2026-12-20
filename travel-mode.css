@@ -10,13 +10,22 @@
 .travel-controls label{flex:1;min-width:140px;font-size:12px;color:var(--muted)}
 .travel-controls select{display:block;width:100%;min-height:44px;background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--ink);font:inherit;font-size:15px}
 .travel-status{flex-basis:100%;margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
-.travel-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:24px 20px;overflow-wrap:anywhere}
-.travel-day-title h3{font-size:23px;line-height:1.45;margin:8px 0 24px}
+.travel-day-title{padding:12px 20px 10px;border-bottom:1px solid var(--line);background:var(--paper);flex-shrink:0;overflow-wrap:anywhere}
+.travel-day-title h3{font-size:20px;line-height:1.4;margin:4px 0 0}
+.travel-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 20px 24px;overflow-wrap:anywhere}
 .travel-stops{list-style:none;padding:0;margin:0 0 24px}
 .travel-stops li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;border-bottom:1px solid var(--line);padding:15px 0;line-height:1.7;font-size:16px}
 .travel-stops li>span{color:var(--hayabusa);font-size:13px;font-weight:700}
 .travel-mode .tip{display:flex;flex-direction:column;gap:5px;line-height:1.7;font-size:14px;margin:12px 0;padding:14px}
-.travel-note{font-size:12px;color:var(--muted);line-height:1.6}
+.travel-note{font-size:12px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.travel-nav-details{margin:20px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--paper-2)}
+.travel-nav-details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:12px 16px;font-weight:700;font-size:15px}
+.travel-nav-details>summary::-webkit-details-marker{display:none}
+.travel-nav-details>summary::after{content:'＋';margin-left:auto;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.travel-nav-details[open]>summary::after{content:'－'}
+.travel-nav-details[open]>summary{border-bottom:1px solid var(--line)}
+.travel-nav-details>:not(summary){margin-left:14px;margin-right:14px}
+.travel-nav-details>:last-child{margin-bottom:14px}
 .travel-spot{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
 .travel-spot h4{font-size:17px;margin:0 0 6px}.travel-spot p{font-size:13px;line-height:1.7;margin:6px 0;color:var(--muted)}
 .travel-spot a{display:flex;margin-top:14px;text-decoration:none}
@@ -24,5 +33,5 @@
 .travel-count{font-size:13px;color:var(--muted)}
 .travel-mode button:disabled{opacity:.4;cursor:default}
 .travel-mode :focus-visible{outline:3px solid var(--hayabusa);outline-offset:3px}
-@media(max-width:600px){.travel-mode{width:100%;height:100dvh;margin:0;border:0;border-radius:0}.travel-head{padding-top:max(14px,env(safe-area-inset-top))}.travel-body{padding:20px 16px}.travel-head,.travel-controls,.travel-nav{padding-left:16px;padding-right:16px}}
+@media(max-width:600px){.travel-mode{width:100%;height:100dvh;margin:0;border:0;border-radius:0}.travel-head{padding-top:max(14px,env(safe-area-inset-top))}.travel-body{padding:20px 16px}.travel-head,.travel-controls,.travel-day-title,.travel-nav{padding-left:16px;padding-right:16px}.travel-body{padding:4px 16px 20px}}
 @media print{.travel-mode{display:none!important}}

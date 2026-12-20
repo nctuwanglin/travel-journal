@@ -1,10 +1,30 @@
 /* Fixed-page PDF export. Each canvas is one A4 page, never a slice of a tall canvas. */
 (function(){
   'use strict';
+  var HTML2PDF_SRC='https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js';
+  var HTML2PDF_SRI='sha384-aBc0BOllaGWrQx51DYt978St/L7B+21jzNGc4N/jnGD0NxGwj8S/ftRgW0AkXIak';
+  var html2pdfPromise=null;
+  // html2pdf(約 900KB)只在使用者按「下載旅遊書」時才載入;成功後快取 promise,失敗可重試。
+  function ensureHtml2Pdf(){
+    if(window.html2pdf)return Promise.resolve(window.html2pdf);
+    if(html2pdfPromise)return html2pdfPromise;
+    html2pdfPromise=new Promise(function(resolve,reject){
+      var script=document.createElement('script');
+      function fail(message){html2pdfPromise=null;script.remove();reject(new Error(message));}
+      script.src=HTML2PDF_SRC;script.integrity=HTML2PDF_SRI;script.crossOrigin='anonymous';script.async=true;
+      script.onload=function(){window.html2pdf?resolve(window.html2pdf):fail('PDF 元件載入不完整，請重新整理後再試');};
+      script.onerror=function(){fail('PDF 元件載入失敗，請確認網路連線後重試');};
+      document.head.appendChild(script);
+    });
+    return html2pdfPromise;
+  }
   function clean(node){
     var clone=node.cloneNode(true);
     clone.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});
     clone.removeAttribute('id');
+    // 頁面上的行程圖是 lazy;PDF 排版用的複本必須立即載入才量得到高度
+    if(clone.matches&&clone.matches('img[loading]'))clone.removeAttribute('loading');
+    clone.querySelectorAll('img[loading]').forEach(function(n){n.removeAttribute('loading');});
     return clone;
   }
   async function waitImages(images){
@@ -15,6 +35,8 @@
         function failed(){finish();reject(new Error('行程圖載入失敗，請確認圖片後重試'));}
         var timer=setTimeout(function(){finish();reject(new Error('行程圖載入逾時，請稍後重試'));},15000);
         im.addEventListener('load',loaded);im.addEventListener('error',failed);
+        // loading="lazy" 的圖若還沒捲到附近不會開始下載;匯出前改為立即載入
+        if(im.loading==='lazy'&&!im.complete)im.loading='eager';
         if(im.complete)loaded();
       });
     }));
@@ -80,8 +102,9 @@
         finally{clearTimeout(fontTimer);}
       }
       newPage();
-      var cover=source.querySelector('.cover');if(cover){var c=clean(cover);c.querySelectorAll('.back').forEach(function(n){n.remove();});append(c);}
+      var cover=source.querySelector('.cover');if(cover){var c=clean(cover);c.querySelectorAll('.back,.no-print').forEach(function(n){n.remove();});append(c);}
       for(var section of source.querySelectorAll('.section')){
+        if(section.classList.contains('no-print'))continue;
         if(section.querySelector('.detailmap'))continue;
         var heading=clean(section.querySelector('.sec-head'));
         var art=section.querySelector('.mapart');
@@ -105,11 +128,12 @@
     }catch(e){holder.remove();throw e;}
   }
   async function download(source,trip,button){
-    if(!window.html2pdf)throw new Error('PDF 元件尚未載入完成，請連線後重試');
     if(location.protocol==='file:'&&source.querySelector('img.mapart'))throw new Error('含行程圖的 PDF 請從線上網站或本機 HTTP 預覽下載，無法由 file:// 匯出本機圖片。請依維護指南啟動本機預覽。');
     var book,original=button.textContent;
-    button.disabled=true;button.textContent='整理旅遊書中…';
+    button.disabled=true;
     try{
+      if(!window.html2pdf){button.textContent='載入 PDF 元件…';await ensureHtml2Pdf();}
+      button.textContent='整理旅遊書中…';
       book=await buildPages(source,{title:trip.country+' '+trip.region+' '+trip.year});
       var pdf;
       for(var i=0;i<book.pages.length;i++){
@@ -133,5 +157,5 @@
       await pdf.save(trip.region+'_'+trip.year+'_旅遊書.pdf',{returnPromise:true});
     }finally{if(book)book.dispose();button.disabled=false;button.textContent=original;}
   }
-  window.TravelBook={buildPages:buildPages,download:download};
+  window.TravelBook={buildPages:buildPages,download:download,ensureHtml2Pdf:ensureHtml2Pdf};
 })();

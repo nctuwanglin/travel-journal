@@ -381,8 +381,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/tohoku-2026-v1.png",
-      "imageSha256": "8724bb1236a464e58d2a9d95ad24584fe8801c8b47aa9f3e552db88b96594fea",
+      "imagePath": "img/tohoku-2026-v1.webp",
+      "imageSha256": "4a05abcd016ca8f4299ff439afab7c00e1585f7409d630f3334b4d0a593ec781",
       "aligned": true
     },
     "shikoku-2026": {
@@ -949,8 +949,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/shikoku-2026-v4.png",
-      "imageSha256": "f590360edc36b96b5ff886fd3ccd63ce9b69e30e9f701c0e28ac3cdbada398ae",
+      "imagePath": "img/shikoku-2026-v4.webp",
+      "imageSha256": "f57b5c6b0d7c006540b7789fbef95d7a8823b62f547b99fdae04d3c2c840c34f",
       "aligned": true
     },
     "hokkaido-2027": {
@@ -1613,8 +1613,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/hokkaido-2027-v3.png",
-      "imageSha256": "0dbcdcd641d8d74d37db1fa74c4f91b69369a734ee5a25950c832d199563613c",
+      "imagePath": "img/hokkaido-2027-v3.webp",
+      "imageSha256": "109ca98f1205686c19fa91c77da796fb181d122066de8171191d21928b6a7851",
       "aligned": true
     },
     "nagoya-2027": {
@@ -2030,8 +2030,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/nagoya-2027-v3.png",
-      "imageSha256": "7924b170818c559cc7f4474037b1abc805139db580e36c51465edbf7dd4772cc",
+      "imagePath": "img/nagoya-2027-v3.webp",
+      "imageSha256": "0efaab45ab5f73a5ce6016acc8ea32308a0b073a1b8f67cd7b5499ff6198254f",
       "aligned": true
     },
     "okinawa-2026": {
@@ -2378,8 +2378,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/okinawa-2026-v2.png",
-      "imageSha256": "db04d57a45aca51eb98c00cadbdaedaef315feb2ef0e167a0dcd7fbd3defa105",
+      "imagePath": "img/okinawa-2026-v2.webp",
+      "imageSha256": "130b228dba37e6370064b6b84844a1ee21fe7be52100b611622e244fd86367ba",
       "aligned": true
     },
     "tokyo-2026": {
@@ -2749,8 +2749,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/tokyo-2026-v2.png",
-      "imageSha256": "05e472dc7a64547054e8ee509132ef1dadf258df582e233929714da8ef66daf5",
+      "imagePath": "img/tokyo-2026-v2.webp",
+      "imageSha256": "d9e190fe6cf8db5e3f354c825c9ec202c154aaefef304b57eb578b6a43d1410a",
       "aligned": true
     },
     "busan-2026": {
@@ -3072,8 +3072,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/busan-2026-v2.png",
-      "imageSha256": "196347c913b852461aea2beafbb1cd3f1c753df9794bb1c61ed60d21a4233792",
+      "imagePath": "img/busan-2026-v2.webp",
+      "imageSha256": "ce1a60a1a53833f3108eca85328aa83b138b6bfae218245ac1248041fcbb255e",
       "aligned": true
     },
     "kansai-sanyo-2025": {
@@ -3566,8 +3566,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/kansai-sanyo-2025-v2.png",
-      "imageSha256": "e403aee7b4ce1ccd72d39527b44686e594535b0134cf72c26da4920181362aa5",
+      "imagePath": "img/kansai-sanyo-2025-v2.webp",
+      "imageSha256": "734501ed62823e818fe128fed1ecdcc7ccb29280c440d41bfd15f6c4ef849b67",
       "aligned": true
     },
     "tohoku-winter-2025": {
@@ -3951,8 +3951,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/tohoku-winter-2025-v2.png",
-      "imageSha256": "986da89b1e157cad42c4e5d887efcf99ee6de4ced9514703bd08f27a247b78ff",
+      "imagePath": "img/tohoku-winter-2025-v2.webp",
+      "imageSha256": "1eb4fb3820dd68c4370924c5430e12b81bb42fcfcace3c9e63b646cbe6291b8b",
       "aligned": true
     },
     "tokyo-2024": {
@@ -4326,8 +4326,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/tokyo-2024-v2.png",
-      "imageSha256": "6e389c15995596380727f513ca64c2b6acd559724bba76f01fef4efdd0a2615d",
+      "imagePath": "img/tokyo-2024-v2.webp",
+      "imageSha256": "49548feb2ac12eaf4e994f6634e31d6e93f7764a399d2d3aac69205ebe9dce0e",
       "aligned": true
     },
     "phuquoc-2024": {
@@ -4590,8 +4590,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/phuquoc-2024-v2.png",
-      "imageSha256": "b94f42ccae7b1dea0bf3beb82be854552277f2b6463639e73591f44b414d4355",
+      "imagePath": "img/phuquoc-2024-v2.webp",
+      "imageSha256": "95ba7524304455a8f8d3821d06a91428820f5ad454a99a87f93b8f4ee754f8a8",
       "aligned": true
     },
     "kyushu-2024": {
@@ -5002,8 +5002,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/kyushu-2024-v2.png",
-      "imageSha256": "c20e1decf6a9bebdd9729e0eea6aa6ddaf7b98378196f61e2658967037dc51cf",
+      "imagePath": "img/kyushu-2024-v2.webp",
+      "imageSha256": "1f9889597bc9250eb85c7cead61c61b5f05fbdfc1dc19bee7852c15ace34955d",
       "aligned": true
     },
     "okinawa-2023": {
@@ -5285,8 +5285,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/okinawa-2023-v2.png",
-      "imageSha256": "18c8908d6d5c1f55d9fec2cac8c7f08811e66f7b01de3da53d0c9231751fbf0a",
+      "imagePath": "img/okinawa-2023-v2.webp",
+      "imageSha256": "dac6825b9a8646c9b5d18c722852d320ccb2bebf3ae31985f439ba9e8fe268b5",
       "aligned": true
     },
     "hokkaido-2024": {
@@ -5666,8 +5666,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/hokkaido-2024-v3.png",
-      "imageSha256": "054fd2fb131dc93f2440911813ee83b029667b19cc4937e326d8a3e807ffcb34",
+      "imagePath": "img/hokkaido-2024-v3.webp",
+      "imageSha256": "b93ad816d93cb9c807aa43379bd00c55d6d28a28e52ac1336e59b9437f0a27c0",
       "aligned": true
     },
     "keihanshin-2023": {
@@ -5936,8 +5936,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/keihanshin-2023-v2.png",
-      "imageSha256": "7901306db8a196be7bc44931f39bd72b46c09c0e33903cf2f44a74b974963f8b",
+      "imagePath": "img/keihanshin-2023-v2.webp",
+      "imageSha256": "df149744ae200ccdce3e409c6f09e4fe092abb3a2050f28f65b414de0640e0e1",
       "aligned": true
     },
     "tokyo-2022": {
@@ -6193,8 +6193,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/tokyo-2022-v2.png",
-      "imageSha256": "629f60ab4be13e4cd69bc34d3f714fa87554f7839f8a036b0ffb29682d35f1c8",
+      "imagePath": "img/tokyo-2022-v2.webp",
+      "imageSha256": "99a3f6874136d320f132164fbb2e59becc2af3115688ab5ed268af06a66baed9",
       "aligned": true
     },
     "kansai-2019": {
@@ -6571,8 +6571,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/kansai-2019-v2.png",
-      "imageSha256": "f28962b035d89641dbd6a64f73743d4f064398fd18f4adf412681238682ad52e",
+      "imagePath": "img/kansai-2019-v2.webp",
+      "imageSha256": "fc06e63707fe4d6e7d8156c0f136ad2fe4dcb735c64403749aba4fbc579bb385",
       "aligned": true
     },
     "seoul-2018": {
@@ -6910,8 +6910,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/seoul-2018-v2.png",
-      "imageSha256": "912e17f5d297e00e97c80acb5fb4e1974098e3f49d9955e2bf56483d45eb2916",
+      "imagePath": "img/seoul-2018-v2.webp",
+      "imageSha256": "87215811785f73a012efa1a21b9f098d8a4869f1b565c57cab49bac19aa088a7",
       "aligned": true
     },
     "okinawa-2017": {
@@ -7272,8 +7272,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/okinawa-2017-v2.png",
-      "imageSha256": "d5ddb7eb421887b5e05a5172e596f590303a098b581a7ee3f14b28b47ce743c5",
+      "imagePath": "img/okinawa-2017-v2.webp",
+      "imageSha256": "cdf24b67d844e03a1c826871e9405580ea3b496cfc553c3fa32b804ad4f39f33",
       "aligned": true
     },
     "hongkong-2017": {
@@ -7560,8 +7560,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/hongkong-2017-v2.png",
-      "imageSha256": "9acc3d56a36cecc30280de281b9487a99dff6e79b2b986fa74f2c2ae8d3edd9c",
+      "imagePath": "img/hongkong-2017-v2.webp",
+      "imageSha256": "dd21851b78f6e9937b21aa3e14eb0a7ed49d45833861b4616bc26772565ea2aa",
       "aligned": true
     },
     "kansai-2016": {
@@ -7983,8 +7983,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/kansai-2016-v3.png",
-      "imageSha256": "edaf4f32a3ce75f1b1785065262c2b8767292aa7786220a0d89f316e14bd57a7",
+      "imagePath": "img/kansai-2016-v3.webp",
+      "imageSha256": "ae6eff3d321a00eaedcb048104d4dd7c00c60324acf5b35137cfd9a76114bf5c",
       "aligned": true
     },
     "kyushu-2016": {
@@ -8311,8 +8311,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/kyushu-2016-v2.png",
-      "imageSha256": "7069263e6338e6772abdf391dfe298055c34c2801a27add4e267c1379d9c3821",
+      "imagePath": "img/kyushu-2016-v2.webp",
+      "imageSha256": "d5fe3794f1e97df2b00849bae70438913bb584c3e940cfa9f94a3d7e4a9025b9",
       "aligned": true
     },
     "hokkaido-2013": {
@@ -8606,8 +8606,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/hokkaido-2013-v2.png",
-      "imageSha256": "e02c1e072e05c060dff90934e1614978d6f0d704af61fbe03e2dbacbc01ecdec",
+      "imagePath": "img/hokkaido-2013-v2.webp",
+      "imageSha256": "5593395cff8682538bc02abb0757ae1e5709de061c68ddcce2053b9f95f50334",
       "aligned": true
     },
     "kyushu-chugoku-2027": {

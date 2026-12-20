@@ -16,12 +16,16 @@
   if(!button||!(t.days||[]).length)return function(){};
   var dialog=null,selected=0,oldOverflow='',clock;
   function dispose(){if(dialog){dialog.close();dialog.remove();dialog=null;document.body.style.overflow=oldOverflow;}clearInterval(clock);}
-  function open(){
-   if(dialog)return;
-   var current=today(t);selected=Math.max(0,t.days.findIndex(function(d){return d.day===current.day;}));
+  function indexOfDay(n){return t.days.findIndex(function(d){return d.day===n;});}
+  // open(dayNum):指定 Day N 直接開啟;未指定(或不存在)時依目的地日期選今天,否則 Day 1
+  function open(dayNum){
+   var want=typeof dayNum==='number'&&isFinite(dayNum)?indexOfDay(dayNum):-1;
+   if(dialog){if(want>=0){selected=want;paint();}return;}
+   var current=today(t);selected=want>=0?want:Math.max(0,indexOfDay(current.day));
    dialog=document.createElement('dialog');dialog.className='travel-mode no-print';dialog.setAttribute('aria-labelledby','travel-title');
    dialog.innerHTML='<header class="travel-head"><div><span class="eyebrow">TRAVEL MODE</span><h2 id="travel-title">'+esc(t.title)+'</h2></div><button type="button" class="btn" aria-label="關閉旅行模式" data-close>✕ 關閉</button></header>'+
     '<div class="travel-controls"><button type="button" class="btn" data-today>今天行程</button><label>快速切換日期<select aria-label="旅行模式日期">'+t.days.map(function(d,i){return '<option value="'+i+'">Day '+esc(d.day)+' ・ '+esc(d.date)+'</option>';}).join('')+'</select></label><p class="travel-status" role="status"></p></div>'+
+    '<div class="travel-day-title"></div>'+
     '<main class="travel-body"></main><nav class="travel-nav" aria-label="每日切換"><button type="button" class="btn" data-prev>← 前一天</button><span class="travel-count"></span><button type="button" class="btn" data-next>後一天 →</button></nav>';
    document.body.appendChild(dialog);oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
    var panel=dialog;
@@ -30,8 +34,8 @@
    dialog.querySelector('select').onchange=function(e){selected=Number(e.target.value);paint();};
    dialog.querySelector('[data-prev]').onclick=function(){if(selected>0){selected--;paint();}};
    dialog.querySelector('[data-next]').onclick=function(){if(selected<t.days.length-1){selected++;paint();}};
-   dialog.querySelector('[data-today]').onclick=function(){var day=today(t).day;if(day!==null){selected=t.days.findIndex(function(d){return d.day===day;});paint();}};
-   paint();dialog.showModal();dialog.querySelector('[data-close]').focus();
+   dialog.querySelector('[data-today]').onclick=function(){var day=today(t).day;if(day!==null){selected=indexOfDay(day);paint();}};
+   paint();dialog.showModal();dialog.querySelector('[data-close]').focus({preventScroll:true});resetScroll();
    clock=setInterval(updateStatus,30000);
   }
   function updateStatus(){
@@ -46,15 +50,23 @@
    dialog.querySelector('[data-prev]').disabled=selected===0;dialog.querySelector('[data-next]').disabled=selected===t.days.length-1;
    dialog.querySelector('.travel-count').textContent=(selected+1)+' / '+t.days.length;
    var body=dialog.querySelector('.travel-body');
-   body.innerHTML='<div class="travel-day-title"><span class="eyebrow">DAY '+esc(d.day)+' ・ '+esc(d.date)+'</span><h3>'+esc(d.theme)+'</h3></div>'+
-    '<ol class="travel-stops">'+(d.items||[]).map(function(i){return '<li><span>'+esc(i.time)+'</span><div>'+esc(i.text)+'</div></li>';}).join('')+'</ol>'+
+   // 日期標題固定在捲動區之上;捲動區第一個元素就是當日行程
+   dialog.querySelector('.travel-day-title').innerHTML='<span class="eyebrow">DAY '+esc(d.day)+' ・ '+esc(d.date)+'</span><h3>'+esc(d.theme)+'</h3>';
+   body.innerHTML='<ol class="travel-stops">'+(d.items||[]).map(function(i){return '<li><span>'+esc(i.time)+'</span><div>'+esc(i.text)+'</div></li>';}).join('')+'</ol>'+
     tips.map(function(tp){return '<aside class="tip '+(tp.type==='warn'?'warn':'info')+'"><span class="ti">'+(tp.type==='warn'?'⚠️ ':'💡 ')+esc(tp.title)+'</span><span>'+esc(tp.text)+'</span></aside>';}).join('')+
-    '<h3>當日景點導航</h3><p class="travel-note">在 Google Maps 確認入口與交通方式；湖泊、街區可能有多個入口。</p>'+
-    (spots.length?spots.map(function(s){return '<section class="travel-spot"><h4>'+esc(s.name)+'</h4><p>'+esc(s.area)+'</p>'+(s.hours?'<p>'+esc(s.hours)+'</p>':'')+'<a class="btn btn-ink" target="_blank" rel="noopener noreferrer" href="'+esc(navigation(t,s))+'" aria-label="導航到 '+esc(s.name)+'">↗ 導航</a></section>';}).join(''):'<p>這天尚未建立景點導航資料，請參考上方行程。</p>');
-   updateStatus();body.scrollTop=0;
+    '<details class="travel-nav-details"><summary>📍 當日景點導航（'+spots.length+' 個景點）</summary>'+
+     '<p class="travel-note">在 Google Maps 確認入口與交通方式；湖泊、街區可能有多個入口。</p>'+
+     (spots.length?spots.map(function(s){return '<section class="travel-spot"><h4>'+esc(s.name)+'</h4><p>'+esc(s.area)+'</p>'+(s.hours?'<p>'+esc(s.hours)+'</p>':'')+'<a class="btn btn-ink" target="_blank" rel="noopener noreferrer" href="'+esc(navigation(t,s))+'" aria-label="導航到 '+esc(s.name)+'">↗ 導航</a></section>';}).join(''):'<p>這天尚未建立景點導航資料，請參考上方行程。</p>')+
+    '</details>';
+   updateStatus();resetScroll();
   }
-  button.addEventListener('click',open);
-  return function(){button.removeEventListener('click',open);dispose();};
+  // 開啟或切換日期時,行程一律從頂端開始
+  function resetScroll(){if(!dialog)return;var body=dialog.querySelector('.travel-body');if(body)body.scrollTop=0;}
+  function onClick(){open();}
+  button.addEventListener('click',onClick);
+  var disposeAll=function(){button.removeEventListener('click',onClick);dispose();};
+  disposeAll.open=open;
+  return disposeAll;
  }
  return{today:today,navigation:navigation,mount:mount};
 });
