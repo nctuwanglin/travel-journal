@@ -26,8 +26,9 @@ test('sw.js never precaches or caches OpenStreetMap tiles or any external host',
 
 test('sw.js precaches the App Shell: index, manifest, icons, every versioned local JS/CSS and data/*.js',()=>{
  const {list,version}=precache(),html=read('index.html');
+ assert.ok(!list.includes('./index.html'));
  assert.match(version,/^[0-9a-f]{16}$/,'stamped by tools/version_assets.py');
- for(const u of ['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'])assert.ok(list.includes(u),u);
+ for(const u of ['./','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'])assert.ok(list.includes(u),u);
  const local=[...html.matchAll(/(?:src|href)="([^"?:]+\.(?:js|css)\?v=[0-9a-f]+)"/g)].map(m=>'./'+m[1]);
  assert.ok(local.length>=10);
  for(const u of local)assert.ok(list.includes(u),'precached '+u);
@@ -47,7 +48,7 @@ test('sw.js routing behaves: network-first shell, cache-first versioned assets, 
  assert.equal(dispatch('https://tile.openstreetmap.org/5/27/12.png','no-cors'),null,'OSM tile not intercepted');
  assert.equal(dispatch('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js','no-cors'),null);
  assert.equal(dispatch('https://x.test/app/tests/browser.html','navigate'),null,'test pages untouched');
- await dispatch('https://x.test/app/','navigate');assert.ok(put.includes('./index.html'),'shell refreshed from network');
+ await dispatch('https://x.test/app/','navigate');assert.ok(put.includes('./'),'shell refreshed from network');
  await dispatch('https://x.test/app/travel-mode.js?v=abc','no-cors');assert.ok(put.includes('https://x.test/app/travel-mode.js?v=abc'));
  await dispatch('https://x.test/app/img/hokkaido-2027-v3.webp','no-cors');assert.ok(put.includes('https://x.test/app/img/hokkaido-2027-v3.webp'));
  assert.ok(!put.some(u=>/openstreetmap/.test(u)));
@@ -108,3 +109,62 @@ test('activation preserves other scopes and runtime writes survive quota failure
   await Promise.all(app.waits);
  }
 });
+
+for(const scopePath of ['/','/travel-journal/']){
+ test('install and offline shell after redirects under '+scopePath,async()=>{
+  const scope='https://x.test'+scopePath;
+  const handlers={},entries=new Map(),waits=[];
+  let offline=false,activated=false;
+  const cache={
+   put:async(key,response)=>entries.set(key,response),
+   match:async key=>entries.get(key)?.clone()
+  };
+  const ctx={URL,Response,
+   Request:class extends Request{constructor(url,init){super(new URL(url,scope),init);}},
+   self:{location:new URL(scope),registration:{scope},skipWaiting(){activated=true;},
+    addEventListener:(name,handler)=>handlers[name]=handler},
+   caches:{open:async name=>{
+    assert.equal(name,'tj:'+encodeURIComponent(scopePath)+':shell-'+precache().version);
+    return cache;
+   }},
+   fetch:async request=>{
+    if(offline)throw Error('offline');
+    const navigation=request.mode==='navigate';
+    if(!navigation)assert.equal(request.mode,'same-origin');
+    const rel=request.url.slice(scope.length);
+    const redirect=rel==='index.html'?Response.redirect(scope,308):
+     rel==='manifest.webmanifest'?Response.redirect(scope+'manifest.json',301):null;
+    if(redirect && request.redirect!=='follow')throw Error('redirect blocked');
+    const url=redirect?.headers.get('location')||request.url;
+    const response=new Response(url===scope?(navigation?'updated shell':'installed shell'):'asset');
+    Object.defineProperties(response,{redirected:{value:!!redirect},url:{value:url}});
+    return response;
+   }};
+  vm.runInNewContext(read('sw.js'),ctx);
+  const waitUntil=p=>waits.push(p);
+  handlers.install({waitUntil});
+  await Promise.all(waits);
+  assert.ok(activated);
+  assert.equal(entries.size,precache().list.length);
+  for(const response of entries.values())assert.equal(response.redirected,false);
+
+  async function navigate(rel,expected){
+   let result;
+   handlers.fetch({request:{url:scope+rel,method:'GET',mode:'navigate',redirect:'follow'},
+    waitUntil,respondWith:p=>result=p});
+   const response=await result;
+   await Promise.all(waits);
+   assert.equal(response.redirected,false);
+   assert.equal(await response.text(),expected);
+  }
+  offline=true;
+  for(const rel of ['', 'index.html'])await navigate(rel,'installed shell');
+  offline=false;
+  await navigate('index.html','updated shell');
+  offline=true;
+  entries.set('./index.html',new Response('legacy shell'));
+  for(const rel of ['', 'index.html'])await navigate(rel,'updated shell');
+  entries.delete('./');
+  await navigate('index.html','legacy shell');
+ });
+}

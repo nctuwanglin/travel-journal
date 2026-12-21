@@ -13,7 +13,7 @@ import sys
 ASSET_PATTERN = r'((?:src|href)=")([^"?:]+\.(?:js|css))(?:\?[^"#]*)?(\")'
 SW_BLOCK = re.compile(r'/\* PRECACHE:START[^\n]*\*/\n.*?/\* PRECACHE:END \*/', re.S)
 # Always available offline, in addition to every versioned local JS/CSS asset in index.html.
-SHELL_EXTRAS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png']
+SHELL_EXTRAS = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png']
 # Hosts that must never be precached (OSM tile usage policy).
 FORBIDDEN_HOSTS = ('tile.openstreetmap.org',)
 
@@ -31,7 +31,7 @@ def precache_list(root):
         url = './' + match[1]
         if url not in assets:
             assets.append(url)
-    extras = [u for u in SHELL_EXTRAS if u in ('./', './index.html') or (root / u[2:]).is_file()]
+    extras = [u for u in SHELL_EXTRAS if u == './' or (root / u[2:]).is_file()]
     urls = extras + assets
     for url in urls:
         if any(host in url for host in FORBIDDEN_HOSTS) or '://' in url:

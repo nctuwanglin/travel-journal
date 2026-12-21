@@ -59,6 +59,8 @@ class ServiceWorkerStampTests(unittest.TestCase):
             self.assertRegex(first, r"const VERSION = '[0-9a-f]{16}';")
             self.assertIn("'./data/trips.js?v=", first)
             self.assertIn("'./app.css?v=", first)
+            self.assertIn("'./'", first)
+            self.assertNotIn("'./index.html'", first)
             self.assertIn("'./manifest.webmanifest'", first)
             self.assertIn("'./icons/icon-192.png'", first)
             self.assertNotIn('icon-512', first, 'missing optional icons are skipped')
