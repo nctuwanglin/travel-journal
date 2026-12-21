@@ -2,7 +2,7 @@
 
 ## 執行方式與檔案責任
 
-網站維持純靜態架構，直接以 `file://` 開啟 `index.html` 受支援，不需要安裝套件或啟動本機伺服器。Google Fonts、Leaflet、CARTO 地圖圖磚與 html2pdf 由外部服務載入，因此完整顯示地圖、網路字型和下載 PDF 仍需要網路。
+網站維持純靜態架構，直接以 `file://` 開啟 `index.html` 受支援，不需要安裝套件或啟動本機伺服器。Google Fonts、Leaflet、OpenStreetMap 地圖圖磚與 html2pdf（按「下載旅遊書」時才延遲載入）由外部服務載入，因此完整顯示地圖、網路字型和下載 PDF 仍需要網路。
 
 - `index.html`：頁面結構、樣式、hash 路由、資料轉成畫面以及互動地圖。
 - `data/trips.js`：唯一的行程資料來源，設定 `window.TRIPS`。

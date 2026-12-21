@@ -27,7 +27,7 @@ pdf-book.js       # PDF 分頁、產生與下載邏輯
 pdf-book.css      # PDF 固定頁面排版
 ```
 
-`index.html` 可直接讀取同目錄檔案，因此不必啟動伺服器即可瀏覽。地圖使用 Leaflet 與 CARTO 圖磚，不需要 API key。
+`index.html` 可直接讀取同目錄檔案，因此不必啟動伺服器即可瀏覽。地圖使用 Leaflet 與 OpenStreetMap 標準圖磚，不需要 API key。
 
 含行程圖的 PDF 需從 HTTP(S) 下載；若直接雙擊 HTML，請依維護指南啟動本機預覽後再匯出。
 
