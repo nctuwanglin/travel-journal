@@ -126,6 +126,7 @@
  check(!!d.querySelector('details.ach-collapse:not([open]) #achievements'),'成就區預設收合在卡片清單之後');
  d.querySelector('details.ach-collapse').open=true;
  check([...d.querySelectorAll('.achievement-completed')].every(x=>!x.closest('details:not(.ach-collapse)')),'展開成就區後已完成清單不需再展開');
+ check(d.querySelectorAll('.achievement-item').length===0,'成就完整清單延後到展開時才建立');
  for(const width of [320,390,1200]){
   frame.style.width=width+'px';
   await new Promise(r=>w.requestAnimationFrame(()=>w.requestAnimationFrame(r)));
@@ -151,6 +152,80 @@
   await new Promise(r=>w.setTimeout(r,400));
   check(mapErrors.length===0,'快速切換行程不更新已銷毀的地圖');
  }finally{w.removeEventListener('error',catchMapError);}
+ // ---------- Wave 2 ----------
+ async function until(fn,label,ms=3000){const end=Date.now()+ms;while(Date.now()<end){if(fn())return;await new Promise(r=>w.setTimeout(r,25));}throw new Error('timeout: '+label);}
+ async function go(hash){if(w.location.hash!==hash)await new Promise(resolve=>{w.addEventListener('hashchange',resolve,{once:true});w.location.hash=hash;});await new Promise(r=>w.setTimeout(r,30));}
+ frame.style.width='390px';
+ await go('#/');
+ check(d.querySelectorAll('.card .leaflet-container').length===0,'首頁卡片不建立任何 Leaflet 實例');
+ check(d.querySelectorAll('.card img.card-thumb[loading="lazy"][decoding="async"]').length===w.TRIPS.filter(t=>t.mapArt).length,'首頁卡片以 lazy 行程圖縮圖呈現');
+ const upcoming=w.TRIPS.filter(t=>w.TravelMode.tripClock(t).status==='upcoming');
+ for(const t of upcoming){const c=w.TravelMode.tripClock(t),card=d.querySelector('.card[href="#/trip/'+t.id+'"]');check(!!card&&card.querySelector('.badge-countdown')?.textContent==='D-'+c.daysUntilStart,t.id+' 卡片顯示 D-'+c.daysUntilStart);}
+ check(d.querySelectorAll('.badge-countdown').length===upcoming.length,'只有即將出發的行程有倒數');
+ const fq=d.querySelector('#fq'),total=w.TRIPS.length;
+ fq.value='函館';fq.dispatchEvent(new w.Event('input'));
+ check(d.querySelector('#fcount').textContent.startsWith(total+' /'),'搜尋 150ms 防抖：輸入當下尚未重繪');
+ await until(()=>!d.querySelector('#fcount').textContent.startsWith(total+' /'),'debounced search');
+ const hits=w.TRIPS.filter(t=>JSON.stringify([t.title,t.subtitle,t.region,(t.days||[]).map(x=>x.items),(t.stay||[]).map(x=>x.name),(t.spots||[]).map(x=>x.name)]).includes('函館')).length;
+ check(d.querySelector('#fcount').textContent.startsWith(hits+' /'),'搜尋涵蓋每日行程與住宿（函館 '+hits+' 趟）');
+ check(/顯示 \d+ 個地區/.test(d.querySelector('#foot-count').textContent),'足跡地圖標記數隨搜尋連動');
+ d.querySelector('#fclear').click();
+ check(d.querySelector('#fcount').textContent.startsWith(total+' /')&&fq.value===''&&d.querySelector('#fclear').hidden,'× 清除搜尋立即還原');
+ // Deep links and history integration.
+ await go('#/trip/hokkaido-2027/travel/3');
+ await until(()=>d.querySelector('.travel-mode')?.open,'deep link opens travel mode');
+ let modal=d.querySelector('.travel-mode');
+ check(modal.querySelector('select').value==='2','深連結 #/trip/hokkaido-2027/travel/3 開啟 Day 3');
+ check(modal.querySelectorAll('[role="tab"]:not([hidden])').length>=3,'今日隨身卡分頁（行程／交通／住宿）');
+ check(/台灣/.test(modal.querySelector('.travel-clock').textContent),'旅行模式同時顯示當地與台灣時間');
+ const firstCheck=modal.querySelector('[data-checkin="0"]');firstCheck.click();
+ check(firstCheck.getAttribute('aria-pressed')==='true'&&modal.querySelector('.travel-stops li.is-next')?.getAttribute('data-stop')==='1','打卡後下一站自動高亮');
+ const stored=JSON.parse(w.localStorage.getItem('tj_checkin_hokkaido-2027'));
+ check(stored.version===1&&JSON.stringify(stored.days)==='{"3":[0]}','打卡只存 Day 與索引');
+ firstCheck.click();
+ modal.querySelector('[data-tab="stay"]').click();
+ check(!modal.querySelector('#tp-stay').hidden&&/札幌/.test(modal.querySelector('#tp-stay').textContent),'今晚住宿卡（Day 3 札幌）');
+ modal.querySelector('[data-close]').click();
+ await until(()=>!d.querySelector('.travel-mode'),'close deep-linked travel mode');
+ check(w.location.hash==='#/trip/hokkaido-2027'&&!!d.querySelector('.trip'),'關閉深連結旅行模式回到 #/trip/:id');
+ d.querySelector('#travelModeBtn').click();
+ await until(()=>/\/travel\/\d+$/.test(w.location.hash),'button pushes travel hash');
+ check(/^#\/trip\/hokkaido-2027\/travel\/\d+$/.test(w.location.hash),'開啟旅行模式更新網址（pushState）');
+ const tripNode=d.querySelector('.trip');
+ w.history.back();
+ await until(()=>!d.querySelector('.travel-mode'),'back closes travel mode');
+ check(w.location.hash==='#/trip/hokkaido-2027'&&d.querySelector('.trip')===tripNode,'瀏覽器返回鍵關閉旅行模式且不重繪行程頁');
+ // Todo: stable IDs, no-print tools, PDF isolation.
+ const todo=d.querySelector('#sec-todo');
+ check([...todo.querySelectorAll('input[data-todo]')].every(x=>/^todo-\d+-\d+$/.test(x.getAttribute('data-todo'))),'待確認項目使用穩定 ID');
+ check(todo.querySelectorAll('.todo-box').length===todo.querySelectorAll('input[data-todo]').length,'保留 span.todo-box 自訂核取方塊');
+ check(!!todo.querySelector('.todo-tools.no-print [data-todo-act="export"]')&&!!todo.querySelector('[data-todo-act="import"]')&&!!todo.querySelector('[data-todo-act="reset"]'),'匯出／匯入／重設控制項（no-print）');
+ const hb=await w.TravelBook.buildPages(d.querySelector('.trip'),{title:'todo pdf'});
+ try{const all=hb.pages.map(p=>p.textContent).join('');check(!hb.pages.some(p=>p.querySelector('.todo-tools,.todo-warn,.cover-countdown,.no-print'))&&!all.includes('匯出進度'),'PDF 不含進度工具列與倒數');check(all.includes(todo.querySelector('.todo-text').textContent),'PDF 保留待確認清單');}finally{hb.dispose();}
+ // Scrollspy + marker popup without forced scroll.
+ d.getElementById('sec-days').scrollIntoView({block:'start',behavior:'instant'});
+ await until(()=>d.querySelector('.sec-jump-bar [aria-current="true"]')?.getAttribute('data-jump')==='sec-days','scrollspy');
+ check(true,'Scrollspy 標示目前章節 aria-current');
+ check(!!d.querySelector('.day-jump-bar [aria-current="true"]'),'Scrollspy 標示目前 Day');
+ d.getElementById('sec-map').scrollIntoView({block:'start',behavior:'instant'});
+ await new Promise(r=>w.setTimeout(r,300));
+ const y0=w.scrollY,marker=d.querySelector('#detail-map .leaflet-marker-icon');
+ marker.click();
+ await until(()=>!!d.querySelector('#detail-map .fpop-btn'),'popup');
+ await new Promise(r=>w.setTimeout(r,300));
+ check(Math.abs(w.scrollY-y0)<2,'點地圖標記只開摘要，不強制捲動');
+ check(!!d.querySelector('#detail-map .leaflet-control-attribution')?.textContent.includes('OpenStreetMap'),'路線地圖保留 OSM 標註');
+ // Router: malformed and unknown IDs.
+ await go('#/trip/%E0%A4%A');
+ check(!!d.querySelector('.notfound')&&d.querySelector('.notfound a[href="#/"]')?.textContent.includes('回首頁'),'損壞的網址顯示「找不到這趟行程」');
+ await go('#/trip/no-such-trip');
+ check(d.querySelector('.notfound')?.textContent.includes('no-such-trip'),'未知行程 ID 顯示找不到');
+ await go('#/');
+ check(d.querySelectorAll('.card').length===w.TRIPS.length,'回首頁正常');
+ d.querySelector('details.ach-collapse').open=true;
+ d.querySelector('#foot-map').scrollIntoView();
+ await until(()=>!!d.querySelector('#foot-map .leaflet-control-attribution'),'footprint map built');
+ check(d.querySelector('#foot-map .leaflet-control-attribution').textContent.includes('OpenStreetMap'),'足跡地圖保留 OSM 標註');
  document.body.dataset.status='passed';output.textContent='PASS '+checks+' checks\n'+logs.join('\n');
 })().catch(e=>{document.body.dataset.status='failed';document.querySelector('#result').textContent+='\nFAIL '+e.stack;});
 </script>

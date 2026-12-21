@@ -35,3 +35,32 @@
 .travel-mode :focus-visible{outline:3px solid var(--hayabusa);outline-offset:3px}
 @media(max-width:600px){.travel-mode{width:100%;height:100dvh;margin:0;border:0;border-radius:0}.travel-head{padding-top:max(14px,env(safe-area-inset-top))}.travel-body{padding:20px 16px}.travel-head,.travel-controls,.travel-day-title,.travel-nav{padding-left:16px;padding-right:16px}.travel-body{padding:4px 16px 20px}}
 @media print{.travel-mode{display:none!important}}
+/* Wave 2:雙時區、今日隨身卡分頁、打卡 */
+.travel-clock{margin:4px 0 0;font-size:12px;line-height:1.5;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.travel-tabs{display:flex;gap:6px;padding:8px 20px;border-bottom:1px solid var(--line);background:var(--paper);flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.travel-tabs::-webkit-scrollbar{display:none}
+.travel-tab{flex:1 0 auto;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-soft);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.travel-tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.travel-tab[hidden]{display:none}
+.travel-tab-n{font-family:'JetBrains Mono',monospace;color:var(--komachi)}
+.travel-tab.on .travel-tab-n{color:#ffd1d8}
+.travel-panel[hidden]{display:none}
+.travel-progress{margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--hayabusa);font-weight:700}
+.travel-stops li{grid-template-columns:64px minmax(0,1fr) 44px;align-items:start}
+.travel-check{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--paper-2);color:transparent;font-size:18px;font-weight:700;cursor:pointer;line-height:1}
+.travel-check[aria-pressed="true"]{background:var(--hayabusa);border-color:var(--hayabusa);color:#fff}
+.travel-stops li.is-done>div{color:var(--muted);text-decoration:line-through}
+.travel-stops li.is-next{background:var(--hayabusa-soft);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:10px}
+.travel-stops li.is-next>span::after{content:' ▶ 下一站';display:block;font-size:11px;color:var(--komachi)}
+.travel-card{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;line-height:1.7;font-size:15px}
+.travel-card h4{font-size:16px;margin:0 0 8px}
+.travel-card p{margin:6px 0}
+.travel-card small{color:var(--muted);font-size:13px}
+.travel-card-soft{background:transparent}
+.travel-stay-name{font-size:18px;font-weight:700}
+.travel-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.travel-actions .btn{flex:1;text-decoration:none}
+.travel-todo{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.7}
+.travel-empty{margin:20px 0;color:var(--muted);font-size:14px;line-height:1.7}
+@media(max-width:600px){.travel-tabs{padding-left:16px;padding-right:16px}.travel-stops li{grid-template-columns:52px minmax(0,1fr) 44px;gap:10px}}
+@media(prefers-reduced-motion:reduce){.travel-mode *{transition:none!important;scroll-behavior:auto!important}}

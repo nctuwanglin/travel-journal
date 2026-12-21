@@ -56,9 +56,10 @@ jobs:
       - name: Prepare public website files
         run: |
           mkdir -p deploy-site/data
-          cp achievements.js achievements.css index.html travel-mode.js travel-mode.css trip-maintenance.js pdf-book.js pdf-book.css og-image.png .nojekyll deploy-site/
+          cp achievements.js achievements.css index.html travel-mode.js travel-mode.css trip-maintenance.js trip-todo.js pdf-book.js pdf-book.css og-image.png sw.js manifest.webmanifest .nojekyll deploy-site/
           cp data/achievement-catalog.js data/achievement-visits.js data/trips.js data/maintenance.js deploy-site/data/
           cp -R img deploy-site/img
+          cp -R icons deploy-site/icons
           python3 tools/version_assets.py deploy-site
       - uses: actions/upload-pages-artifact@v3
         with:

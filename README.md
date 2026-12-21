@@ -10,6 +10,10 @@
 - **地圖與時間軸**：首頁足跡地圖、行程路線地圖，以及卡片／時間軸檢視。
 - **可分享連結**：每趟行程有獨立 hash 網址，例如 `index.html#/trip/tohoku-2026`。
 - **行程圖與旅遊書**：`mapArt` 可加入本機行程圖；行程頁可下載行程圖及產生 PDF 旅遊書。
+- **旅行模式深連結**：`#/trip/<id>/travel` 或 `#/trip/<id>/travel/<Day>` 直接開啟旅行模式；瀏覽器返回鍵會先關閉旅行模式或行程圖檢視。旅行模式內有「今日隨身卡」（行程打卡、交通、今晚住宿、待確認），並同時顯示當地與台灣時間。
+- **時區單一來源**：首頁狀態、D-N 出發倒數、旅行模式與成就計算都使用 `TravelMode.tripClock()`（依目的地時區判定今天）；分頁跨日時自動重繪。
+- **出發前待確認**：勾選以穩定 ID 存在本機（舊版文字格式自動遷移），可「匯出／匯入進度」跨裝置移轉；匯出檔只含項目 ID 與 `true`，不含任何文字。
+- **離線瀏覽（PWA）**：經 HTTP(S) 開啟時註冊 `sw.js`，快取網頁本體、版本化 JS/CSS 與 `data/*.js`，看過的行程圖也會快取；OpenStreetMap 圖磚一律不快取，離線時地圖區顯示提示與重試鈕。
 
 ## 檔案結構
 
@@ -25,6 +29,10 @@ map-art/          # 行程圖原料：bases/ 無字插圖、layouts/ 版面設�
 map-prompts/      # 各版行程圖的產圖提示詞
 pdf-book.js       # PDF 分頁、產生與下載邏輯
 pdf-book.css      # PDF 固定頁面排版
+travel-mode.js    # 旅行模式、tripClock 共用時鐘、路由解析與座標導航
+trip-todo.js      # 出發前待確認的穩定 ID、遷移與匯出入
+sw.js             # Service Worker（預快取清單由 tools/version_assets.py 產生）
+manifest.webmanifest, icons/  # PWA 安裝資訊與圖示
 ```
 
 `index.html` 可直接讀取同目錄檔案，因此不必啟動伺服器即可瀏覽。地圖使用 Leaflet 與 OpenStreetMap 標準圖磚，不需要 API key。

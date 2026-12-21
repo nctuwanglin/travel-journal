@@ -60,3 +60,40 @@ test('spot check remains attached by name after array reordering',()=>{
  const meta={checks:{demo:{[key]:{checkedAt:'2026-09-07',sources:[{title:'官網',url:'https://example.com'}],snapshot:value}}}};
  t.spots.reverse();assert.equal(M.checkState(t,key,meta).status,'recorded');t.spots.find(x=>x.name==='博物館').hours='10–18';assert.equal(M.checkState(t,key,meta).status,'changed');
 });
+
+/* ---------- Wave 2: cached targets, O(n) summary ---------- */
+function bigTrip(n){
+ let reads=0;
+ const spots=Array.from({length:n},(_,i)=>new Proxy({name:'景點'+i,day:1,latlng:[25,121],hours:'09–17'},{get(o,k){reads++;return o[k];}}));
+ return {t:{id:'big',title:'大',spots,food:[],budget:[]},reads:()=>reads};
+}
+function countReads(api,n){
+ const {t,reads}=bigTrip(n),checks={big:{}};
+ for(let i=0;i<n;i+=2)checks.big['spot:景點'+i]={checkedAt:'2026-09-07',sources:[],snapshot:{name:'景點'+i,hours:'09–17'}};
+ const meta={checks};
+ assert.deepEqual(api.summary(t,meta),{total:n,recorded:n/2,changed:0,unrecorded:n/2});
+ for(let i=0;i<n;i++)assert.equal(api.checkState(t,'spot:景點'+i,meta).status,i%2?'unrecorded':'recorded');
+ return reads();
+}
+test('summary and per-spot checkState reuse one cached target index (O(n), not O(n²))',()=>{
+ // Property reads on spot objects grow linearly with the number of spots.
+ const small=countReads(M,500),large=countReads(M,2000);
+ assert.ok(large<small*4*1.5,'linear growth: '+small+' → '+large);
+ assert.ok(large<2000*40,'reads '+large);
+});
+test('cache follows in-place edits, renames, additions and explicit invalidation',()=>{
+ const t=clone(trip),key='spot:博物館',value=M.targets(t).find(x=>x.key===key).value;
+ const meta={checks:{demo:{[key]:{checkedAt:'2026-09-07',sources:[],snapshot:value}}}};
+ assert.equal(M.checkState(t,key,meta).status,'recorded');
+ t.spots[0].desc='門票120';assert.equal(M.checkState(t,key,meta).status,'changed','in-place edit seen');
+ t.spots[0].desc='門票100';assert.equal(M.checkState(t,key,meta).status,'recorded');
+ t.spots[0].name='新博物館';
+ assert.equal(M.checkState(t,key,meta).status,'changed','renamed spot no longer matches old key');
+ assert.ok(M.targets(t).some(x=>x.key==='spot:新博物館'));
+ t.spots.push({name:'海洋館',day:1});assert.ok(M.targets(t).some(x=>x.key==='spot:海洋館'),'added spot indexed');
+ t.pass={name:'新票券',price:'1'};assert.deepEqual(M.targets(t).find(x=>x.key==='pass').value,{name:'新票券',price:'1'});
+ assert.equal(typeof M.invalidate,'function');M.invalidate(t);assert.equal(M.summary(t,{}).total,M.targets(t).length);
+});
+test('targets() returns fresh arrays so callers cannot corrupt the cache',()=>{
+ const t=clone(trip),a=M.targets(t);a.length=0;assert.ok(M.targets(t).length>0);
+});

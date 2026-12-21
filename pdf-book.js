@@ -22,6 +22,8 @@
     var clone=node.cloneNode(true);
     clone.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});
     clone.removeAttribute('id');
+    // 螢幕專用控制項(匯出/匯入進度、倒數、警告)不進 PDF
+    clone.querySelectorAll('.no-print').forEach(function(n){n.remove();});
     // 頁面上的行程圖是 lazy;PDF 排版用的複本必須立即載入才量得到高度
     if(clone.matches&&clone.matches('img[loading]'))clone.removeAttribute('loading');
     clone.querySelectorAll('img[loading]').forEach(function(n){n.removeAttribute('loading');});
