@@ -11,7 +11,7 @@
  // 固定日期,行程出發或結束後測試結果仍一致
  const PageDate=w.Date;w.Date=class extends PageDate{constructor(...a){super(...(a.length?a:['2026-12-25T04:00:00Z']));}};
  check(d.documentElement.scrollWidth<=390,'390px 手機頁面不橫向溢出');
- check(d.querySelectorAll('.jump-bar').length===1&&!d.querySelector('#travelModeBtn,.todo-alert'),'回憶頁只有一排導覽，沒有旅行模式與待確認');
+ check(d.querySelectorAll('.jump-bar').length===1&&!d.querySelector('#travelModeBtn'),'回憶頁只有一排導覽，沒有旅行模式');
  const day2=d.querySelector('.lgd[data-day="2"]');day2.click();
  check(!!w.L,'Leaflet 地圖元件已載入');
  check(!w.html2pdf&&typeof w.TravelBook.ensureHtml2Pdf==='function','PDF 輸出元件延遲載入（首次載入不抓 html2pdf）');
@@ -204,15 +204,9 @@
  w.history.back();
  await until(()=>!d.querySelector('.travel-mode'),'back closes travel mode');
  check(w.location.hash==='#/trip/hokkaido-2027'&&d.querySelector('.trip')===tripNode,'瀏覽器返回鍵關閉旅行模式且不重繪行程頁');
- // Todo: stable IDs, no-print tools, PDF isolation.
- const todo=d.querySelector('#sec-prep');
- check([...todo.querySelectorAll('input[data-todo]')].every(x=>/^todo-\d+-\d+$/.test(x.getAttribute('data-todo'))),'待確認項目使用穩定 ID');
- check(todo.querySelectorAll('.todo-box').length===todo.querySelectorAll('input[data-todo]').length,'保留 span.todo-box 自訂核取方塊');
- check(![...todo.querySelectorAll('.todo-text')].some(x=>x.textContent.startsWith('待確認')),'每一項不重複「待確認」三個字');
- const box=todo.querySelector('input[data-todo]');box.click();
- check(todo.querySelector('.todo-count').textContent==='1 / '+todo.querySelectorAll('input[data-todo]').length&&box.closest('.todo-item').classList.contains('done'),'勾選後進度更新');box.click();
- const hb=await w.TravelBook.buildPages(d.querySelector('.trip'),{title:'todo pdf'});
- try{const all=hb.pages.map(p=>p.textContent).join('');check(!hb.pages.some(p=>p.querySelector('.todo-warn,.cover-countdown,.no-print,details,summary')),'PDF 不含警告、倒數與收合控制項');check(all.includes(todo.querySelector('.todo-text').textContent),'PDF 保留待確認清單');}finally{hb.dispose();}
+ // PDF isolation.
+ const hb=await w.TravelBook.buildPages(d.querySelector('.trip'),{title:'prep pdf'});
+ try{check(!hb.pages.some(p=>p.querySelector('.cover-countdown,.no-print,details,summary')),'PDF 不含倒數與收合控制項');}finally{hb.dispose();}
  // Scrollspy + marker popup without forced scroll.
  d.getElementById('sec-days').scrollIntoView({block:'start',behavior:'instant'});
  await until(()=>d.querySelector('.jump-bar [aria-current="true"]')?.getAttribute('data-jump-day')==='1','scrollspy');

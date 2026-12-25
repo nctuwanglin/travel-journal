@@ -42,6 +42,15 @@ class ValidateTripsTests(unittest.TestCase):
             "expected an error mentioning %r, got %r" % (parts, errors),
         )
 
+    def test_pending_checklists_are_rejected_from_public_data(self):
+        for card in ({"title": "出發前待確認", "items": ["旅平險"]},
+                     {"title": "準備事項", "items": ["待確認：旅平險"]}):
+            for field in ("info", "tips"):
+                trip = valid_trip()
+                trip[field] = [card]
+                errors, _ = validate_trips.validate([trip])
+                self.assert_error_mentions(errors, "tokyo-2026", "私下追蹤")
+
     def test_validate_returns_errors_and_warnings(self):
         errors, warnings = validate_trips.validate([valid_trip()])
 

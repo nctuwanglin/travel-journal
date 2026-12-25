@@ -140,6 +140,8 @@ def validate(trips):
                 continue
             if not isinstance(card.get("title"), str) or not card.get("title"):
                 E("%s.title 應為非空字串" % context)
+            elif "待確認" in card["title"]:
+                E("%s: 待確認清單由使用者私下追蹤,不可寫進公開資料" % context)
             items = card.get("items")
             if not isinstance(items, list):
                 E("%s.items 應為陣列" % context)
@@ -147,6 +149,8 @@ def validate(trips):
             for item_index, item in enumerate(items):
                 if not isinstance(item, str):
                     E("%s.items[%d] 應為字串" % (context, item_index))
+                elif item.startswith("待確認"):
+                    E("%s.items[%d]: 待確認事項由使用者私下追蹤,不可寫進公開資料" % (context, item_index))
 
     ids = set()
     for trip_index, t in enumerate(trips):

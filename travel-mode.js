@@ -128,7 +128,7 @@
     '<div class="travel-controls"><button type="button" class="btn" data-today>今天行程</button><label>快速切換日期<select aria-label="旅行模式日期">'+t.days.map(function(d,i){return '<option value="'+i+'">Day '+esc(d.day)+' ・ '+esc(d.date)+'</option>';}).join('')+'</select></label><p class="travel-status" role="status"></p></div>'+
     '<div class="travel-day-title"></div>'+
     '<div class="travel-tabs" role="tablist" aria-label="今日隨身卡">'+
-     [['plan','行程'],['move','交通'],['stay','住宿'],['todo','待辦']].map(function(x){return '<button type="button" role="tab" class="travel-tab" id="tt-'+x[0]+'" data-tab="'+x[0]+'" aria-controls="tp-'+x[0]+'">'+x[1]+'<span class="travel-tab-n"></span></button>';}).join('')+
+     [['plan','行程'],['move','交通'],['stay','住宿']].map(function(x){return '<button type="button" role="tab" class="travel-tab" id="tt-'+x[0]+'" data-tab="'+x[0]+'" aria-controls="tp-'+x[0]+'">'+x[1]+'<span class="travel-tab-n"></span></button>';}).join('')+
     '</div>'+
     '<main class="travel-body"></main><nav class="travel-nav" aria-label="每日切換"><button type="button" class="btn" data-prev>← 前一天</button><span class="travel-count"></span><button type="button" class="btn" data-next>後一天 →</button></nav>';
    document.body.appendChild(dialog);oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
@@ -176,11 +176,6 @@
    dialog.querySelector('.travel-status').textContent=c.todayISO+' ・ '+c.timeZone+'｜'+(current.day===null?(current.status==='before'?'尚未出發'+(countdown?'（'+countdown+'）':'')+'，預覽行程':current.status==='after'?'旅程已結束，回顧行程':'今天未排定行程'):current.day===day.day?'正在查看今天行程':'正在預覽 Day '+day.day+'；今天是 Day '+current.day);
    dialog.querySelector('.travel-clock').textContent=c.timeZone===c.homeTimeZone?'🕒 當地／台灣 '+c.todayLocalTime:'🕒 當地（'+(zoneNames[c.timeZone]||c.timeZone)+'）'+c.todayLocalTime+' ・ 台灣 '+c.homeLocalTime+(c.todayISO!==c.homeTodayISO?'（台灣仍是 '+c.homeTodayISO.slice(5).replace('-','/')+'）':'');
   }
-  function todoInfo(){
-   if(typeof opts.todoSummary!=='function')return null;
-   var c=tripClock(t);if(c.status==='completed')return null;
-   var s=opts.todoSummary();return s&&s.total?s:null;
-  }
   function paint(){
    var d=t.days[selected],tips=d.tips||(d.tip?[d.tip]:[]),spots=(t.spots||[]).filter(function(s){return s.day===d.day;});
    dialog.querySelector('select').value=String(selected);
@@ -189,7 +184,7 @@
    var body=dialog.querySelector('.travel-body');
    // 日期標題固定在捲動區之上;捲動區第一個元素就是當日行程
    dialog.querySelector('.travel-day-title').innerHTML='<span class="eyebrow">DAY '+esc(d.day)+' ・ '+esc(d.date)+'</span><h3>'+esc(d.theme)+'</h3>';
-   var mv=transportFor(t,d),st=stayFor(t,d),todo=todoInfo(),isFirst=selected===0,isLast=selected===t.days.length-1,f=t.flight||{},p=t.pass||{};
+   var mv=transportFor(t,d),st=stayFor(t,d),isFirst=selected===0,isLast=selected===t.days.length-1,f=t.flight||{},p=t.pass||{};
    var plan='<section class="travel-panel" id="tp-plan" role="tabpanel" aria-labelledby="tt-plan" data-panel="plan">'+
     '<p class="travel-progress" aria-live="polite"></p>'+
     '<ol class="travel-stops">'+(d.items||[]).map(function(i,n){return '<li data-stop="'+n+'"><span>'+esc(i.time)+'</span><div>'+esc(i.text)+'</div><button type="button" class="travel-check" data-checkin="'+n+'" aria-pressed="false" aria-label="標記完成：'+esc(i.text)+'">✓</button></li>';}).join('')+'</ol>'+
@@ -212,13 +207,7 @@
      '<div class="travel-actions"><button type="button" class="btn" data-copy="'+esc(name)+'">複製名稱</button><a class="btn btn-ink" target="_blank" rel="noopener noreferrer" href="'+esc(navUrl({name:name},t))+'">↗ 地圖</a></div></div>';
    }else stayHtml='<p class="travel-empty">'+(isLast?'今天是回程日，沒有安排住宿。':'這天的行程沒有標記住宿，請參考行程頁的住宿資訊。')+'</p>';
    var stay='<section class="travel-panel" id="tp-stay" role="tabpanel" aria-labelledby="tt-stay" data-panel="stay" hidden>'+stayHtml+'</section>';
-   var todoHtml=todo?('<div class="travel-card"><h4>⏳ 出發前待確認</h4><p>'+(todo.unchecked.length?'尚有 <b>'+todo.unchecked.length+'</b> / '+todo.total+' 項未確認':'全部 '+todo.total+' 項已確認 ✓')+'</p>'+
-     (todo.unchecked.length?'<ul class="travel-todo">'+todo.unchecked.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'')+'<p class="travel-note">在行程頁「行前準備」勾選。</p></div>'):'<p class="travel-empty">沒有待確認項目。</p>';
-   var todoPanel='<section class="travel-panel" id="tp-todo" role="tabpanel" aria-labelledby="tt-todo" data-panel="todo" hidden>'+todoHtml+'</section>';
-   body.innerHTML=plan+move+stay+todoPanel;
-   var todoTab=dialog.querySelector('[data-tab="todo"]');todoTab.hidden=!todo;
-   todoTab.querySelector('.travel-tab-n').textContent=todo&&todo.unchecked.length?' '+todo.unchecked.length:'';
-   if(tab==='todo'&&!todo)tab='plan';
+   body.innerHTML=plan+move+stay;
    showTab();paintPlanState();updateStatus();resetScroll();
   }
   function paintPlanState(){

@@ -63,7 +63,7 @@ test('manifest, registration, and deploy workflow ship the PWA files',()=>{
  assert.match(html,/<link rel="manifest" href="manifest\.webmanifest">/);
  assert.match(html,/if\(!\("serviceWorker" in navigator\)\|\|!\/\^https\?:\$\/\.test\(location\.protocol\)\)return;/,'never registers on file://');
  const yml=read('.github/workflows/pages.yml');
- for(const f of ['sw.js','manifest.webmanifest','trip-todo.js','cp -R icons deploy-site/icons'])assert.ok(yml.includes(f),f);
+ for(const f of ['sw.js','manifest.webmanifest','cp -R icons deploy-site/icons'])assert.ok(yml.includes(f),f);
 });
 
 test('Leaflet and web fonts load without blocking itinerary text; OSM attribution stays visible',()=>{

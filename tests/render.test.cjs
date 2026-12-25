@@ -21,7 +21,7 @@ function load(){
   vm.runInContext(fs.readFileSync(path.join(root,'data/maintenance.js'),'utf8'),ctx);
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
   const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
-  vm.runInContext(inline.split('/* ---------- boot ---------- */')[0]+'window.review={seedTravelHistory,todoSection,paintCards,cardHtml,prepCards,daysRail,restPlaces,infoCards,coverNote,buildDetailMap,tripMatches,footprintGroups,cardThumb,haystack,achievementsHtml,parseRoute,isUpcoming,countdownOf};})();',ctx);
+  vm.runInContext(inline.split('/* ---------- boot ---------- */')[0]+'window.review={seedTravelHistory,paintCards,cardHtml,prepCards,daysRail,restPlaces,infoCards,coverNote,buildDetailMap,tripMatches,footprintGroups,cardThumb,haystack,achievementsHtml,parseRoute,isUpcoming,countdownOf};})();',ctx);
   return{ctx,events,popups,review:ctx.window.review,groups:ctx.window.review.footprintGroups,trips:ctx.window.TRIPS,map(t,day){
     ctx.window.review.buildDetailMap(t);
     filter({target:{closest(){return{getAttribute(){return String(day);}};}}});
@@ -152,16 +152,6 @@ test('index status and countdown come from TravelMode.tripClock when it is loade
  assert.equal(r.countdownOf(h),'D-11');assert.equal(r.isUpcoming(h),true);
  assert.equal(r.isUpcoming(x.trips.find(t=>t.id==='hokkaido-2013')),false);
  assert.deepEqual(JSON.parse(JSON.stringify(r.parseRoute('#/trip/hokkaido-2027/travel/3'))),{view:'trip',id:'hokkaido-2027',travel:true,day:3});
-});
-
-test('missing checklist module keeps escaped printable items and a read-only notice',()=>{
- const {review}=load();
- const html=review.todoSection({status:'即將出發',tips:[{title:'待確認',items:['A&B',{text:'<test>'}]}]});
- assert.match(html,/role="status".*僅供閱讀/);
- assert.match(html,/A&amp;B/);
- assert.match(html,/&lt;test&gt;/);
- assert.equal(html.match(/class="todo-box"/g).length,2);
- assert.doesNotMatch(html,/<input|<button/);
 });
 
 test('direct travel history puts the encoded trip immediately before the selected day',()=>{

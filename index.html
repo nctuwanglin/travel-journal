@@ -303,7 +303,6 @@
 
   /* utility lists */
   .ucols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .todo-alert~.ucols{margin-top:16px}
   @media(max-width:760px){.ucols{grid-template-columns:1fr}}
   .ucard{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
   .ucard h3{font-family:"Noto Serif TC",serif;font-size:17px;font-weight:700;margin-bottom:9px}
@@ -359,24 +358,6 @@
     font-size:12px;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:999px;white-space:nowrap;opacity:.9}
   @media(max-width:480px){.lb-bar{gap:6px;padding-left:8px;padding-right:8px}.lb-btn{padding:0 10px}.lb-zoom{min-width:40px}}
 
-  /* 出發前待確認:提醒卡 + 可勾選 */
-  .todo-alert{background:#fff7f2;border:1px solid #efc6cc;border-left:5px solid var(--komachi);border-radius:14px;padding:16px 18px 10px}
-  .todo-progress{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px;color:#9a2638;font-weight:700;margin-bottom:6px}
-  .todo-count{flex:0 0 auto}
-  .todo-alert .todo-list{gap:0}
-  .todo-alert .todo-list li{padding-left:0;border-top:1px dashed #efd6d6}
-  .todo-alert .todo-list li:first-child{border-top:none}
-  .todo-alert .todo-list li::before{display:none}
-  .todo-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;font-size:14px;color:var(--ink);line-height:1.55}
-  /* 自訂核取方塊用真實 span 繪製;不可在 <input> 上使用 ::before/::after,html2canvas 解析會報 unexpected EOF */
-  .todo-item input{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none}
-  .todo-item .todo-box{position:relative;flex:0 0 auto;width:22px;height:22px;margin-top:0;border:2px solid var(--komachi);
-    border-radius:6px;background:#fff;display:grid;place-content:center;transition:.15s}
-  .todo-item .todo-box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
-  .todo-item input:checked + .todo-box{background:var(--hayabusa);border-color:var(--hayabusa)}
-  .todo-item input:checked + .todo-box::after{opacity:1}
-  .todo-item input:focus-visible + .todo-box{outline:3px solid var(--hayabusa);outline-offset:2px}
-  .todo-item.done .todo-text{text-decoration:line-through;color:var(--faint)}
 
   /* =========================================================
      PRINT — 旅遊書
@@ -422,9 +403,6 @@
   .fpop-btn{display:inline-block;margin-top:8px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper-2);
     font-family:inherit;font-size:12.5px;font-weight:700;color:var(--tazawa);cursor:pointer}
   .fpop-btn:hover{border-color:var(--tazawa)}
-  /* 待確認清單:進度工具與寫入警告(no-print,不進 PDF) */
-  .todo-warn{margin-top:10px;padding:10px 14px;border-radius:10px;background:#fff3d6;border:1px solid #e9c46a;color:#6b4a00;font-size:13px;line-height:1.6}
-  .todo-warn[hidden]{display:none}
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .trip{animation:none}
@@ -434,7 +412,7 @@
 </style>
 <link rel="stylesheet" href="pdf-book.css?v=0c4d04fbfab0491e">
 <link rel="stylesheet" href="achievements.css?v=29012daa247d27b9">
-<link rel="stylesheet" href="travel-mode.css?v=4df7789119b842ba">
+<link rel="stylesheet" href="travel-mode.css?v=986562006736184b">
 </head>
 <body>
 <div class="offline-banner no-print" id="offlineBanner" role="status" aria-live="polite" hidden>📴 目前離線：已快取的行程、每日行程與行程圖仍可閱讀；地圖圖磚與 PDF 下載需連線。</div>
@@ -445,13 +423,12 @@
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""
         onload="window.__leafletState='ready';window.__tjLeaflet&&window.__tjLeaflet('ready')"
         onerror="window.__leafletState='error';window.__tjLeaflet&&window.__tjLeaflet('error')"></script>
-<script src="travel-mode.js?v=d63f941daea6fec3"></script>
-<script src="trip-todo.js?v=48fe30af1b7b200a"></script>
+<script src="travel-mode.js?v=02dac19ccdb9e7ee"></script>
 <script src="data/achievement-catalog.js?v=781bf8c33d4434c5"></script>
 <script src="data/achievement-visits.js?v=67655c3fb8f75c59"></script>
 <script src="achievements.js?v=15a04a1e7c48bffa"></script>
-<script src="data/trips.js?v=6113b49c018e6c2e"></script>
-<script src="data/maintenance.js?v=253035385b6e1bb0"></script>
+<script src="data/trips.js?v=0866b7a82137b044"></script>
+<script src="data/maintenance.js?v=db6e40efa4ac5830"></script>
 <script src="trip-maintenance.js?v=1c6e90b7790eb1cf"></script>
 <script src="pdf-book.js?v=a70247c052007487"></script>
 <script>
@@ -638,12 +615,6 @@
         }
         safeHistory(function(){history.replaceState(history.state,"",tripHash(t.id));});
         return false;
-      },
-      todoSummary:function(){
-        if(!window.TripTodo)return null;
-        var list=window.TripTodo.items(t);if(!list.length)return null;
-        var checked=todoState.tripId===t.id?todoState.checked:window.TripTodo.load(t).checked;
-        return {total:list.length,unchecked:list.filter(function(x){return !checked[x.id];}).map(function(x){return todoText(x.text);})};
       }
     };
   }
@@ -851,7 +822,7 @@
     var up=isUpcoming(t),days=t.days||[],secs=[];
     // 無資料的區塊連標題一起省略
     function addSec(id,title,body,pill){if(body)secs.push({id:id,title:title,body:body,pill:pill});}
-    if(up)addSec("sec-prep","行前準備",todoSection(t)+prepCards(t),"行前準備");
+    if(up)addSec("sec-prep","行前準備",prepCards(t),"行前準備");
     addSec("sec-days","每日行程",days.length?daysRail(t)+restPlaces(t):"");
     addSec("sec-stay","交通住宿",infoCards(t),"交通住宿");
     var hasMap=!!(t.spots&&t.spots.length);
@@ -885,7 +856,6 @@
       travelCtl=typeof ctl.isOpen==="function"?ctl:null;
     }
     wireTripNav(t);
-    wireTodo(t);
     var dm=document.getElementById("detail-map");
     if(dm)whenLeaflet(dm,function(){buildDetailMap(t);});
     spyCleanup=installScrollSpy();
@@ -961,55 +931,6 @@
     var mo=document.getElementById("mapartOpen");
     if(mo)mo.addEventListener("click",function(){
       var img=mo.querySelector("img");openLightbox(t.mapArt,img?img.alt:"行程圖",mo);
-    });
-  }
-
-  /* ---------- 出發前待確認(僅即將出發/旅行中) ----------
-     勾選狀態以穩定 ID 儲存(TripTodo),舊版「完整文字陣列」自動遷移;寫入失敗時在清單下方提醒。
-     核取方塊維持 <span class="todo-box"> 結構(PDF 的 html2canvas 不支援 <input> 偽元素)。 */
-  var TT=window.TripTodo||null;
-  function isTodoCard(c){return TT?TT.isTodoCard(c):!!(c&&c.title&&/待確認/.test(c.title));}
-  function todoText(x){return String(x||"").replace(/^待確認[：:]\s*/,"");} // 標題已寫「待確認」,每項不重複
-  var todoState={tripId:null,checked:Object.create(null),error:null};
-  function todoSection(t){
-    if(!isUpcoming(t))return "";
-    if(!TT){
-      var rows=[];
-      (t.info||[]).concat(t.tips||[]).filter(isTodoCard).forEach(function(card){
-        (card.items||[]).forEach(function(item){
-          rows.push('<li class="todo-item"><span class="todo-box" aria-hidden="true"></span><span class="todo-text">'+esc(todoText(item&&typeof item==="object"?item.text:item))+'</span></li>');
-        });
-      });
-      return rows.length?'<div class="todo-alert"><div class="todo-progress">待確認</div><ul class="ulist todo-list">'+rows.join("")+'</ul></div>'+
-        '<p class="todo-warn no-print" role="status">清單功能未載入，目前僅供閱讀，無法勾選或儲存進度。</p>':"";
-    }
-    var list=TT.items(t);
-    if(!list.length)return "";
-    var st=TT.load(t);
-    todoState={tripId:t.id,checked:st.checked,error:st.error};
-    var n=0;
-    var lis=list.map(function(x){
-      var on=!!st.checked[x.id];if(on)n++;
-      return '<li><label class="todo-item'+(on?' done':'')+'"><input type="checkbox" data-todo="'+esc(x.id)+'"'+(on?' checked':'')+'><span class="todo-box" aria-hidden="true"></span><span class="todo-text">'+esc(todoText(x.text))+'</span></label></li>';
-    }).join("");
-    return '<div class="todo-alert" role="group" aria-label="出發前待確認清單">'+
-        '<div class="todo-progress"><span>待確認</span><span class="todo-count">'+n+' / '+list.length+'</span></div>'+
-        '<ul class="ulist todo-list">'+lis+'</ul>'+
-      '</div>'+
-      '<div class="todo-warn no-print" role="status" aria-live="polite"'+(st.error?'':' hidden')+'>'+(st.error?todoWarnText(st.error):'')+'</div>';
-  }
-  function todoWarnText(err){return '⚠️ 勾選無法儲存在這台裝置（'+esc(err)+'），重新整理後會消失。';}
-  function wireTodo(t){
-    var sec=document.getElementById("sec-prep");if(!sec||!TT)return;
-    var warn=sec.querySelector(".todo-warn");
-    sec.addEventListener("change",function(e){
-      var cb=e.target;if(!cb||cb.type!=="checkbox"||!cb.hasAttribute("data-todo"))return;
-      var id=cb.getAttribute("data-todo");
-      if(cb.checked)todoState.checked[id]=true;else delete todoState.checked[id];
-      cb.closest(".todo-item").classList.toggle("done",cb.checked);
-      sec.querySelector(".todo-count").textContent=sec.querySelectorAll("[data-todo]:checked").length+" / "+sec.querySelectorAll("[data-todo]").length;
-      var r=TT.save(t,todoState.checked);
-      todoState.error=r.ok?null:r.error;warn.hidden=r.ok;warn.innerHTML=r.ok?"":todoWarnText(r.error);
     });
   }
 
@@ -1137,9 +1058,9 @@
   function listCard(title,items){
     return '<div class="ucard"><h3>'+esc(title)+'</h3><ul class="ulist">'+(items||[]).map(function(a){return '<li>'+esc(a)+'</li>';}).join("")+'</ul></div>';
   }
-  // 行前準備:清單以外的準備事項與天氣(僅未出發行程;已寫在每日行程的提醒不在這裡重複)
+  // 行前準備:準備事項與天氣(僅未出發行程;已寫在每日行程的提醒不在這裡重複)
   function prepCards(t){
-    var cards=(t.info||[]).concat(t.tips||[]).filter(function(c){return !isTodoCard(c);}).map(function(c){return listCard(c.title,c.items);});
+    var cards=(t.info||[]).concat(t.tips||[]).map(function(c){return listCard(c.title,c.items);});
     if(t.weather&&t.weather.length)cards.push(listCard("🌡️ 天氣與穿著",t.weather.map(function(w){return typeof w==="string"?w:[w.month,w.temp,w.rain?"降雨／雪："+w.rain:"",w.note].filter(Boolean).join(" ・ ");})));
     if(t.notes&&t.notes.length)cards.push(listCard("⚠️ 注意事項",t.notes));
     return cards.length?'<div class="ucols">'+cards.join("")+'</div>':"";

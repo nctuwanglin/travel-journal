@@ -203,7 +203,7 @@ pdftoppm -png -r 120 '/path/to/Downloads/檔名.pdf' /private/tmp/travel-pdf-che
 
 行程圖的版本、追蹤基準、提示詞與同步狀態只供維護流程使用，不再呈現在網站或 PDF。資料仍保留於 `data/maintenance.js`，使用 `node tools/maintenance.cjs status` 查看，快照與雜湊驗證持續運作。先前描述的公開圖片版本區塊已移除。
 
-北海道實用資訊改為穿搭、自駕、預約、美食、溫泉及行程提醒；原始編輯備註保存在 `docs/hokkaido-2027-editor-notes.json`，不列入網站發布檔案。旅客仍可在航班、交通及餐廳欄位看到必要的待確認事項。
+北海道實用資訊改為穿搭、自駕、預約、美食、溫泉及行程提醒；原始編輯備註保存在 `docs/hokkaido-2027-editor-notes.json`，不列入網站發布檔案。待確認事項自 2026-12-25 起不放在公開網站。
 
 內容參考：
 - JR 北斗全車指定席：https://www.jrhokkaido.co.jp/train/tr003_01.html
@@ -219,3 +219,4 @@ pdftoppm -png -r 120 '/path/to/Downloads/檔名.pdf' /private/tmp/travel-pdf-che
 - `hours` 只寫「公告」「待確認」而沒有實際時間時不顯示（`TravelMode.usefulHours`）。
 - 走過行程的購物清單、緊急聯絡、省錢等 `info` 仍保留在 `data/trips.js`，只是不顯示。
 - 新增或更換 `mapArt` 後要執行 `node tools/make_thumbs.cjs`，否則首頁縮圖缺檔，`tests/render.test.cjs` 會失敗。
+- 待確認清單不放在公開網站，也不寫進 repo（repo 是公開的）；由使用者私下追蹤。`validate_trips.py` 會擋下標題含「待確認」或項目以「待確認」開頭的 `info`／`tips`。訂位人數、房型、票種這類個人訂位細節同樣不要寫入。

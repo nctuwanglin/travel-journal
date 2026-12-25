@@ -60,7 +60,6 @@
 .travel-stay-name{font-size:18px;font-weight:700}
 .travel-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .travel-actions .btn{flex:1;text-decoration:none}
-.travel-todo{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.7}
 .travel-empty{margin:20px 0;color:var(--muted);font-size:14px;line-height:1.7}
 @media(max-width:600px){.travel-tabs{padding-left:16px;padding-right:16px}.travel-stops li{grid-template-columns:52px minmax(0,1fr) 44px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.travel-mode *{transition:none!important;scroll-behavior:auto!important}}
