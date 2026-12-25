@@ -20,7 +20,7 @@ test('stable IDs come from card/item position (or explicit id), are unique, and 
  assert.deepEqual(T.items(edited).map(x=>x.id),ids);
  assert.equal(new Set(ids).size,ids.length);
  for(const t of published()){const list=T.items(t);assert.equal(new Set(list.map(x=>x.id)).size,list.length,t.id);}
- assert.equal(T.items(published().find(t=>t.id==='hokkaido-2027')).length,8);
+ assert.equal(T.items(published().find(t=>t.id==='hokkaido-2027')).length,7);
 });
 
 test('legacy full-text array migrates to the ID map without losing checkmarks',()=>{
@@ -37,8 +37,8 @@ test('legacy full-text array migrates to the ID map without losing checkmarks',(
 
 test('real hokkaido-2027 legacy storage migrates every checked item',()=>{
  const h=published().find(t=>t.id==='hokkaido-2027'),list=T.items(h);
- const mem=memory({'tj_todo_hokkaido-2027':JSON.stringify([list[0].text,list[3].text,list[7].text])});
- assert.deepEqual(Object.keys(T.load(h,mem).checked),[list[0].id,list[3].id,list[7].id]);
+ const mem=memory({'tj_todo_hokkaido-2027':JSON.stringify([list[0].text,list[3].text,list[6].text])});
+ assert.deepEqual(Object.keys(T.load(h,mem).checked),[list[0].id,list[3].id,list[6].id]);
 });
 
 test('export contains only version, tripId and ID→true; zero text or booking codes',()=>{

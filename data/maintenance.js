@@ -954,10 +954,10 @@ window.TRIP_MAINTENANCE = {
       "aligned": true
     },
     "hokkaido-2027": {
-      "version": "v3",
-      "updatedAt": "2026-12-20",
+      "version": "v4",
+      "updatedAt": "2026-12-25",
       "prompt": null,
-      "baselineRecordedAt": "2026-12-20",
+      "baselineRecordedAt": "2026-12-25",
       "baselineSnapshot": {
         "title": "日本北海道冬日自由行",
         "subtitle": "函館・札幌・登別・洞爺湖",
@@ -1015,7 +1015,7 @@ window.TRIP_MAINTENANCE = {
             [
               "1/5–1/8",
               "札幌市鐘樓前店 1/5 11:00 取車 → 支笏湖 → 登別 → 洞爺湖 → 新函館北斗站前店 1/8 18:00 還車（Tabirai／Times，SERENA 同級，5 人）",
-              "現場付 ¥73,480；含 ETC 卡與安全座椅；還車後前往函館市區的交通待確認"
+              "現場付 ¥73,480；含 ETC 卡與安全座椅；還車後搭 JR 進函館市區"
             ]
           ]
         },
@@ -1300,15 +1300,23 @@ window.TRIP_MAINTENANCE = {
               },
               {
                 "time": "交通",
-                "text": "開車由洞爺湖前往函館，途經大沼"
+                "text": "開車由洞爺湖前往大沼"
               },
               {
                 "time": "玩",
-                "text": "大沼國定公園、金森紅磚倉庫群、元町"
+                "text": "大沼國定公園"
               },
               {
                 "time": "還車",
-                "text": "18:00 新函館北斗站前店還車；還車後前往函館市區的銜接交通待確認"
+                "text": "離開大沼後直接到新函館北斗站前店還車（預約 18:00，盡量提早）"
+              },
+              {
+                "time": "交通",
+                "text": "新函館北斗站搭 JR「函館 Liner」到函館站，約 15–24 分"
+              },
+              {
+                "time": "玩",
+                "text": "金森紅磚倉庫群、元町（依抵達時間取捨）"
               },
               {
                 "time": "晚餐",
@@ -1323,7 +1331,7 @@ window.TRIP_MAINTENANCE = {
               {
                 "type": "warn",
                 "title": "長途移動與還車優先",
-                "text": "今天需在 18:00 前於新函館北斗站前店還車，預留加油、還車手續與雪況時間；還車後前往函館市區的交通待確認。若延誤，縮短大沼或市區散策，避免為趕景點壓縮還車時間。"
+                "text": "先還車再進市區，不必開車折返。預留加油、還車手續與雪況時間，最晚 18:00 還車；若延誤，縮短大沼或市區散策。"
               },
               {
                 "type": "info",
@@ -1613,8 +1621,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/hokkaido-2027-v3.webp",
-      "imageSha256": "109ca98f1205686c19fa91c77da796fb181d122066de8171191d21928b6a7851",
+      "imagePath": "img/hokkaido-2027-v4.webp",
+      "imageSha256": "74b64c92378cfcfc72cca027b58ca3c55a983afbc4a2c8622d6dc791599f48f8",
       "aligned": true
     },
     "nagoya-2027": {

@@ -50,7 +50,7 @@ test('sw.js routing behaves: network-first shell, cache-first versioned assets, 
  assert.equal(dispatch('https://x.test/app/tests/browser.html','navigate'),null,'test pages untouched');
  await dispatch('https://x.test/app/','navigate');assert.ok(put.includes('./'),'shell refreshed from network');
  await dispatch('https://x.test/app/travel-mode.js?v=abc','no-cors');assert.ok(put.includes('https://x.test/app/travel-mode.js?v=abc'));
- await dispatch('https://x.test/app/img/hokkaido-2027-v3.webp','no-cors');assert.ok(put.includes('https://x.test/app/img/hokkaido-2027-v3.webp'));
+ await dispatch('https://x.test/app/img/hokkaido-2027-v4.webp','no-cors');assert.ok(put.includes('https://x.test/app/img/hokkaido-2027-v4.webp'));
  assert.ok(!put.some(u=>/openstreetmap/.test(u)));
 });
 

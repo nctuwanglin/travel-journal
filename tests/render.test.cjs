@@ -95,7 +95,7 @@ test('cross-region trips appear once in each visited region with distinct map ma
 test('home cards use lazy mapArt thumbnails or an inline SVG, never Leaflet',()=>{
  const x=load(),t=x.trips.find(t=>t.id==='hokkaido-2027');
  const img=x.review.cardThumb(t);
- assert.match(img,/^<img class="card-thumb" src="img\/hokkaido-2027-v3\.webp" alt="" loading="lazy" decoding="async">$/);
+ assert.match(img,/^<img class="card-thumb" src="img\/hokkaido-2027-v4\.webp" alt="" loading="lazy" decoding="async">$/);
  const svg=x.review.cardThumb({...t,mapArt:undefined});
  assert.match(svg,/^<svg class="card-svg"/);assert.equal((svg.match(/<circle /g)||[]).length,t.spots.length);
  assert.ok(!svg.includes('NaN'));
