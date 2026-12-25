@@ -1,32 +1,40 @@
-// CI only: the interactive local equivalent is /tests/browser.html.
+// CI runs everything: node tests/browser-check.cjs
+// 本機可拆開同時跑:browser-check.cjs page ・ browser-check.cjs pdf 1/3 ・ pdf 2/3 ・ pdf 3/3
 const {chromium}=require('playwright');
-const {spawn}=require('node:child_process');
+const http=require('node:http');
 const path=require('node:path');
 const fs=require('node:fs/promises');
 const os=require('node:os');
+const [,,part='all',shard='1/1']=process.argv,[nth,of]=shard.split('/').map(Number);
+if(!['all','page','pdf'].includes(part)||!(nth>=1&&nth<=of))throw new Error('用法:browser-check.cjs [page | pdf 1/3]');
+// python http.server 的連線佇列太短,多份同時跑會斷線,所以用 Node 伺服器;埠由系統分配,互不衝突
+const root=path.join(__dirname,'..'),TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.webmanifest':'application/manifest+json'};
+const server=http.createServer(async(req,res)=>{
+ const file=path.join(root,decodeURIComponent(new URL(req.url,'http://x').pathname).replace(/\/$/,'/index.html'));
+ const data=file.startsWith(root+path.sep)?await fs.readFile(file).catch(()=>null):null;
+ res.writeHead(data?200:404,{'content-type':TYPES[path.extname(file)]||'application/octet-stream'});res.end(data||'');
+});
 (async()=>{
- const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{cwd:path.join(__dirname,'..'),stdio:'ignore'});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const base='http://127.0.0.1:'+server.address().port;
  const downloads=await fs.mkdtemp(path.join(os.tmpdir(),'travel-downloads-'));
  const results=path.join(__dirname,'../test-results/pdf');
  let browser;
  try{
-  for(let i=0;i<50;i++){
-   if(server.exitCode!==null)throw new Error('Local test server failed to start');
-   try{const res=await fetch('http://127.0.0.1:8765/tests/browser.html');if(res.ok)break;}catch{}
-   if(i===49)throw new Error('Local test server timed out');
-   await new Promise(r=>setTimeout(r,100));
-  }
   browser=await chromium.launch({downloadsPath:downloads});const page=await browser.newPage({acceptDownloads:true});
-  await page.goto('http://127.0.0.1:8765/tests/browser.html');
+  if(part!=='pdf'){
+  await page.goto(base+'/tests/browser.html');
   await page.waitForFunction(()=>['passed','failed'].includes(document.body.dataset.status),{},{timeout:180000});
   const status=await page.locator('body').getAttribute('data-status');
   const result=await page.locator('#result').innerText();
   if(status!=='passed')throw new Error(result);
   console.log(result.split('\n')[0]);
+  }
+  if(part==='page')return;
   await fs.mkdir(results,{recursive:true});
   const errors=[];page.on('dialog',async dialog=>{errors.push(dialog.message());await dialog.dismiss();});
-  for(const id of ['hokkaido-2027','kyushu-chugoku-2027','tohoku-2026','shikoku-2026','hokkaido-2013','nagoya-2027','okinawa-2026','tokyo-2026','tokyo-2022','kansai-2016','seoul-2018']){
-   await page.goto('http://127.0.0.1:8765/#/trip/'+id);
+  for(const id of ['hokkaido-2027','kyushu-chugoku-2027','tohoku-2026','shikoku-2026','hokkaido-2013','nagoya-2027','okinawa-2026','tokyo-2026','tokyo-2022','kansai-2016','seoul-2018'].filter((_,i)=>i%of===nth-1)){
+   await page.goto(base+'/#/trip/'+id);
    const before=new Set(await fs.readdir(downloads));
    let eventDownload;
    const receive=download=>{eventDownload=download;};page.on('download',receive);
@@ -47,5 +55,5 @@ const os=require('node:os');
     console.log(id+': PDF '+bytes.length+' bytes; download event '+(eventDownload?'received':'filesystem fallback'));
    }finally{page.off('download',receive);}
   }
- }finally{if(browser)await browser.close();server.kill();await fs.rm(downloads,{recursive:true,force:true});}
+ }finally{if(browser)await browser.close();server.closeAllConnections();server.close();await fs.rm(downloads,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1;});

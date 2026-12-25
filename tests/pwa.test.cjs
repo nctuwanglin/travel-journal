@@ -74,7 +74,7 @@ test('Leaflet and web fonts load without blocking itinerary text; OSM attributio
  assert.ok(!/attributionControl:\s*false/.test(html),'never hides OSM attribution');
  assert.match(html,/OpenStreetMap<\/a> contributors/);
  assert.ok(!/buildMiniMap|L\.circleMarker/.test(html),'no per-card Leaflet mini maps');
- assert.match(html,/class="card-thumb" src="'\+esc\(t\.mapArt\)\+'" alt="" loading="lazy" decoding="async"/);
+ assert.match(html,/class="card-thumb" src="'\+esc\(thumbPath\(t\.mapArt\)\)\+'" alt="" loading="lazy" decoding="async"/);
  assert.match(html,/@media\(prefers-reduced-motion:reduce\)/);
 });
 

@@ -1,6 +1,6 @@
-/* 出發前待確認清單:穩定 ID、舊資料遷移、寫入防呆、純 ID + 布林值的跨裝置移轉。
+/* 出發前待確認清單:穩定 ID、舊資料遷移、寫入防呆。
    UMD: Node (module.exports) / browser (window.TripTodo) / file://。
-   儲存與匯出格式只含「項目 ID → true」,絕不包含項目文字、備註或訂位代碼。 */
+   儲存格式只含「項目 ID → true」,絕不包含項目文字、備註或訂位代碼。 */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.TripTodo=factory();})(typeof window!=='undefined'?window:globalThis,function(){
   'use strict';
   var VERSION=1, PREFIX='tj_todo_', ID_RE=/^[a-z0-9][a-z0-9_-]{0,63}$/i;
@@ -58,51 +58,5 @@
     try{s.setItem(key(t),JSON.stringify({version:VERSION,checked:clean(t,checked)}));return{ok:true,error:null};}
     catch(e){return{ok:false,error:describe(e)};}
   }
-  function reset(t,storage){
-    var s=storageOf(storage);
-    if(!s)return{ok:false,error:'此瀏覽器無法使用本機儲存空間'};
-    try{s.removeItem(key(t));return{ok:true,error:null};}catch(e){return{ok:false,error:describe(e)};}
-  }
-  /* 匯出:只含 version、tripId 與已勾選 ID */
-  function exportData(t,checked){return{version:VERSION,tripId:t.id,checked:clean(t,checked)};}
-  function exportJSON(t,checked){return JSON.stringify(exportData(t,checked));}
-  /* 匯入:嚴格驗證。接受單趟 {"version":1,"tripId":"…","checked":{…}}
-     或多趟 {"version":1,"trips":{"<tripId>":{"<id>":true}}};僅允許此行程已知 ID 與布林值。 */
-  function importJSON(t,text){
-    var fail=function(msg){return{ok:false,error:msg,checked:null,restored:0};};
-    if(typeof text!=='string'||text.length>100000)return fail('檔案格式不正確');
-    var v;try{v=JSON.parse(text);}catch(e){return fail('不是有效的 JSON 檔案');}
-    if(!v||typeof v!=='object'||Array.isArray(v))return fail('檔案格式不正確');
-    if(v.version!==VERSION)return fail('不支援的版本');
-    var map;
-    if(v.trips!==undefined){
-      if(!v.trips||typeof v.trips!=='object'||Array.isArray(v.trips))return fail('檔案格式不正確');
-      if(!Object.prototype.hasOwnProperty.call(v.trips,t.id))return fail('檔案中沒有這趟行程的進度');
-      var valid=Object.keys(v.trips).every(function(key){
-        var entry=v.trips[key];
-        return !(key in Object.prototype)&&entry&&typeof entry==='object'&&!Array.isArray(entry)&&
-          Object.keys(entry).every(function(id){return !(id in Object.prototype)&&typeof entry[id]==='boolean';});
-      });
-      if(!valid)return fail('每趟行程只能包含項目 ID 與布林值');
-      map=v.trips[t.id];
-      var extraM=Object.keys(v).filter(function(k){return k!=='version'&&k!=='trips';});
-      if(extraM.length)return fail('含有不允許的欄位：'+extraM.join(', '));
-    }else{
-      if(v.tripId!==t.id)return fail('這份進度屬於其他行程');
-      var extra=Object.keys(v).filter(function(k){return k!=='version'&&k!=='tripId'&&k!=='checked';});
-      if(extra.length)return fail('含有不允許的欄位：'+extra.join(', '));
-      map=v.checked;
-    }
-    if(!map||typeof map!=='object'||Array.isArray(map))return fail('缺少勾選資料');
-    var k=known(t),out=Object.create(null),restored=0;
-    var ids=Object.keys(map);
-    for(var i=0;i<ids.length;i++){
-      var id=ids[i];
-      if(!k[id])return fail('含有未知項目 ID：'+String(id).slice(0,40));
-      if(typeof map[id]!=='boolean')return fail('項目 '+id+' 的值必須是 true 或 false');
-      if(map[id]){out[id]=true;restored++;}
-    }
-    return{ok:true,error:null,checked:out,restored:restored};
-  }
-  return{VERSION:VERSION,isTodoCard:isTodoCard,cards:cards,todoId:todoId,items:items,load:load,save:save,reset:reset,exportData:exportData,exportJSON:exportJSON,importJSON:importJSON,storageKey:key};
+  return{VERSION:VERSION,isTodoCard:isTodoCard,cards:cards,todoId:todoId,items:items,load:load,save:save,storageKey:key};
 });

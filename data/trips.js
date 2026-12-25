@@ -652,7 +652,7 @@ window.TRIPS = [
   ],
   "food": [
     {
-      "name": "博多拉麵 ShinShin",
+      "name": "博多拉麵 ShinShin", "day": 1,
       "area": "天神",
       "note": "7/31 宵夜，首晚住博多；天神本店食記作口味參考，實際分店與末單時間另確認。",
       "ref": {
@@ -661,7 +661,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "博多水炊鍋 とり田",
+      "name": "博多水炊鍋 とり田", "day": 8,
       "area": "福岡",
       "note": "8/7 午餐，安排在博物館後、teamLab 與看球前；分店與訂位另確認。",
       "ref": {
@@ -670,7 +670,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "Princess Phi Phi 燒咖哩",
+      "name": "Princess Phi Phi 燒咖哩", "day": 2,
       "area": "門司港",
       "note": "8/1 午餐，搭配門司港散策，餐點與辣度現場確認。",
       "ref": {
@@ -679,7 +679,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "RISONARE Buffet",
+      "name": "RISONARE Buffet", "day": 2,
       "area": "下關",
       "note": "8/1 晚餐、8/2 與 8/3 早餐；餐廳及是否含於房價依訂房方案。",
       "ref": {
@@ -688,7 +688,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "すし遊館 唐戸店",
+      "name": "すし遊館 唐戸店", "day": 3,
       "area": "下關・唐戶",
       "note": "8/2 晚餐，秋芳洞與飯店活動後用餐，預留候位。",
       "ref": {
@@ -697,7 +697,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "別府杉乃井飯店餐飲",
+      "name": "別府杉乃井飯店餐飲", "day": 4,
       "area": "別府",
       "note": "8/3 晚餐、8/4 早晚餐、8/5 早餐；館別與用餐會場依訂房方案。",
       "ref": {
@@ -706,7 +706,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "炸豬排 知青",
+      "name": "炸豬排 知青", "day": 7,
       "area": "福岡・LaLaport",
       "note": "8/6 午餐，位於 LaLaport；配合 KidZania 場次安排。",
       "ref": {
@@ -715,7 +715,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "一蘭拉麵",
+      "name": "一蘭拉麵", "day": 8,
       "area": "福岡",
       "note": "8/7 晚餐與中洲屋台安排同晚，依散場時間與體力彈性用餐，實際分店待選。",
       "ref": {
@@ -724,7 +724,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "藥院燒肉",
+      "name": "藥院燒肉", "day": 6,
       "area": "福岡・藥院",
       "note": "8/5 晚餐，海之中道返回市區後用餐，訂位保留交通時間。",
       "ref": {
@@ -733,7 +733,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "The Full Full 明太子麵包",
+      "name": "The Full Full 明太子麵包", "day": 7,
       "area": "福岡（分店待確認）",
       "note": "8/6 早餐，先確認分店開門時間與明太子麵包出爐時間。",
       "ref": {
@@ -742,7 +742,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "博多牛腸鍋 大山",
+      "name": "博多牛腸鍋 大山", "day": 7,
       "area": "福岡（分店待確認）",
       "note": "8/6 晚餐，分店與訂位另確認，安排在天神散策後。",
       "ref": {
@@ -751,12 +751,12 @@ window.TRIPS = [
       }
     },
     {
-      "name": "中洲屋台",
+      "name": "中洲屋台", "day": 8,
       "area": "福岡・中洲",
       "note": "8/7 晚餐，店家未指定；看球後依營業、候位及孩子體力選擇。"
     },
     {
-      "name": "西新初喜 博多店",
+      "name": "西新初喜 博多店", "day": 9,
       "area": "福岡・博多站",
       "note": "8/8 午餐，搭配博多站附近購物；先確認訂位與用餐時間。",
       "ref": {
@@ -774,32 +774,13 @@ window.TRIPS = [
   ],
   "info": [
     {
-      "title": "🚗 自駕與住宿",
+      "title": "🧳 準備事項",
       "items": [
-        "8/1 租車、8/5 還車；公司、據點與時刻待補。",
-        "博多 1 晚 → 下關 2 晚 → 別府 2 晚 → 天神索拉利亞西鐵酒店 3 晚。",
-        "訂車時確認兒童座椅、行李與推車空間。"
-      ]
-    },
-    {
-      "title": "🎟️ 門票與訂位",
-      "items": [
-        "8/5 移動加海之中道雙園，依抵達時間調整參觀範圍。",
-        "8/6 KidZania、8/7 teamLab 與棒球先確認場次、入場規定及票券。",
-        "飯店餐飲與設施依訂房方案，餐廳依指定日期與分店預約。"
-      ]
-    },
-    {
-      "title": "🧳 抵達與返程",
-      "items": [
-        "7/31 20:00 抵達福岡，博多入住後安排 ShinShin 宵夜。",
-        "8/8 天神退房，博多午餐與購物後取行李前往機場；18:30 起飛。"
+        "待定：租車（8/1 取車、8/5 還車）與博多第一晚飯店。",
+        "先買票：8/6 KidZania、8/7 teamLab 與棒球；先確認場次與入場規定。",
+        "租車時備妥兒童座椅，並確認行李與推車放得下。"
       ]
     }
-  ],
-  "notes": [
-    "景點地圖採代表點；自駕導航請另選實際入口及停車場。",
-    "推薦文供遊覽與餐點參考，價格與營業安排以出發前公告為準。"
   ]
 },
 {
@@ -1286,7 +1267,7 @@ window.TRIPS = [
   ],
   "food": [
     {
-      "name": "山本屋總本家",
+      "name": "山本屋總本家", "day": 1,
       "area": "榮／名古屋",
       "note": "味噌煮烏龍麵。3/9 週二「本家」依現行公告休息，請確認松坂屋店等分店；不要誤認為另一品牌「山本屋本店」。",
       "ref": {
@@ -1295,7 +1276,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "Solo Pizza",
+      "name": "Solo Pizza", "day": 2,
       "area": "大須（參考分店）",
       "note": "拿坡里披薩，午餐以大須本店作動線參考。官方現行公告週二休息，舊食記的週三店休已不同；2027/3/10 營業請再查當月公告。",
       "ref": {
@@ -1304,7 +1285,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "矢場味噌豬排",
+      "name": "矢場味噌豬排", "day": 2,
       "area": "名古屋",
       "note": "名古屋味噌豬排，3/10 大須散策後安排晚餐。分店尚未指定，依當日動線確認候位與最後點餐。",
       "ref": {
@@ -1313,7 +1294,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "飛驒牛一頭家 馬喰一代",
+      "name": "飛驒牛一頭家 馬喰一代", "day": 3,
       "area": "名古屋",
       "note": "安排 3/11 燒肉晚餐。推薦文為榮店，實際分店待選；先訂位並留出樂高樂園回市區的車程。",
       "ref": {
@@ -1322,7 +1303,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "鳥開總本家",
+      "name": "鳥開總本家", "day": 4,
       "area": "名古屋站周邊（參考）",
       "note": "雞肉料理與親子丼，3/12 犬山返程後用餐。推薦文為丸八食堂舊食記，實際分店、菜單與營業另確認。",
       "ref": {
@@ -1331,7 +1312,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "Tsubame Bread and Milk",
+      "name": "Tsubame Bread and Milk", "day": 5,
       "area": "名古屋站（參考分店）",
       "note": "天然酵母吐司與三明治，安排 3/13 早餐。推薦文為名驛店；早餐套餐與蛋三明治供應時段可能不同，點餐前確認。",
       "ref": {
@@ -1340,7 +1321,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "鰻魚三吃 花岡",
+      "name": "鰻魚三吃 花岡", "day": 5,
       "area": "榮",
       "note": "安排 3/13 晚餐，可分別品嚐原味、加佐料與茶泡飯。推薦文中的花岡五膳與價格為作者當時菜單，依現場供應。",
       "ref": {
@@ -1349,7 +1330,7 @@ window.TRIPS = [
       }
     },
     {
-      "name": "麵家獅子丸",
+      "name": "麵家獅子丸", "day": 6,
       "area": "名古屋站周邊",
       "note": "泡系雞白湯拉麵，3/14 午餐以名古屋站旁本店作參考；預留排隊、取行李與前往機場時間，不把機場其他品牌當成本店。",
       "ref": {
@@ -1364,33 +1345,13 @@ window.TRIPS = [
   ],
   "info": [
     {
-      "title": "🎟️ 門票與預約",
+      "title": "🧳 準備事項",
       "items": [
-        "樂高樂園先查 2027/3/11 營業日與適用票種。",
-        "馬喰一代、花岡確認分店、用餐時段與訂位方式。",
-        "水族館活動依當日場次；犬山城預留步行與登城時間。"
-      ]
-    },
-    {
-      "title": "🧳 抵達與返程",
-      "items": [
-        "3/9 13:55 抵達後先入境、搭名鐵至市區與寄放行李。",
-        "3/14 19:40 起飛，博物館與午餐後取回行李再去機場。",
-        "名古屋車站有多家鐵路，機場列車請找「名鐵」指標。"
-      ]
-    },
-    {
-      "title": "🍜 用餐提醒",
-      "items": [
-        "山本屋總本家「本家」目前週二、週三休息，首日晚餐先核對分店。",
-        "Tsubame 早餐品項有供應時段，週六保留候位時間。",
-        "返程日麵家獅子丸若排隊過久，優先保留機場交通時間。"
+        "先買票：樂高樂園（確認 2027/3/11 營業日與適用票種）。",
+        "先訂位：馬喰一代、花岡（先確認分店與用餐時段）。",
+        "名古屋車站有多家鐵路，往機場請找「名鐵」指標。"
       ]
     }
-  ],
-  "notes": [
-    "景點座標為地圖代表點，導航時以實際入口為準。",
-    "推薦文可參考餐點與遊覽體驗，舊價格與店休以店家最新公告為準。"
   ]
 },
 {
@@ -1421,7 +1382,7 @@ window.TRIPS = [
     "airline": "星宇航空 STARLUX",
     "out": "1/1 JX860 桃園 TPE 12:00 → 函館 16:30",
     "back": "1/10 JX861 函館 18:00 → 桃園 TPE 21:40",
-    "note": "星宇航空，5 人；時間依機票確認。原紀錄回程 16:00 起飛，已依機票更新為 18:00。"
+    "note": "5 人；時間以機票為準。"
   },
   "stay": [
     {
@@ -1869,7 +1830,6 @@ window.TRIPS = [
         41.7592,
         140.7043
       ],
-      "desc": "抵達函館當晚的夜景安排。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "Mimi韓・函館山夜景與纜車",
@@ -1884,7 +1844,6 @@ window.TRIPS = [
         43.0759473,
         141.3543559
       ],
-      "desc": "函館搭北斗特急抵達札幌後安排參拜。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "札幌秋季散策・諏訪神社與大通公園",
@@ -1899,7 +1858,6 @@ window.TRIPS = [
         43.0565,
         141.3522
       ],
-      "desc": "1/2 札幌市區水族館行程，與狸小路安排於同日。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "樂活的大方・AOAO SAPPORO",
@@ -1914,7 +1872,6 @@ window.TRIPS = [
         43.0567,
         141.3536
       ],
-      "desc": "1/2 商店街散策與購物。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "Mimi韓・狸小路購物攻略",
@@ -1929,7 +1886,6 @@ window.TRIPS = [
         42.9994,
         141.3957
       ],
-      "desc": "1/3 安排的展望台景點。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "時光手帖・羊之丘展望台",
@@ -1944,7 +1900,6 @@ window.TRIPS = [
         43.0608,
         141.3469
       ],
-      "desc": "1/3 與札幌站、大通區域一同散策。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "札幌秋季散策・大通公園",
@@ -1959,7 +1914,7 @@ window.TRIPS = [
         43.0687,
         141.3508
       ],
-      "desc": "地圖標記札幌站概略位置；逛街範圍延伸至大通。",
+      "desc": "逛街範圍延伸至大通。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "阿布・札幌站 Stellar Place 購物",
@@ -1974,7 +1929,6 @@ window.TRIPS = [
         43.0908,
         141.2778
       ],
-      "desc": "原安排「白色戀人工廠」，以白色戀人公園名稱收錄。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "Mimi韓・白色戀人公園與 DIY",
@@ -2004,7 +1958,6 @@ window.TRIPS = [
         42.7731,
         141.4034
       ],
-      "desc": "札幌取車後、前往登別途中造訪；標記湖畔溫泉區概略位置。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "支笏湖散策・山線鐵橋遊記",
@@ -2019,7 +1972,6 @@ window.TRIPS = [
         42.4988,
         141.147
       ],
-      "desc": "1/5 登別景點，當晚入住第一瀧本館。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "Mimi韓・登別地獄谷散策",
@@ -2034,7 +1986,6 @@ window.TRIPS = [
         42.4523,
         141.1807
       ],
-      "desc": "1/6 退房後造訪，再前往洞爺湖。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "Mimi韓・尼克斯海洋公園",
@@ -2049,7 +2000,6 @@ window.TRIPS = [
         42.5645,
         140.8201
       ],
-      "desc": "1/6 抵達，於乃之風連住兩晚；標記洞爺湖溫泉街湖畔概略位置。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "樂活的大方・洞爺湖（夏季遊記）",
@@ -2064,7 +2014,6 @@ window.TRIPS = [
         42.5407,
         140.8616
       ],
-      "desc": "1/7 洞爺湖周邊行程；標記纜車山麓站概略位置。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "騎單車去旅行・冬季有珠山與洞爺湖",
@@ -2079,7 +2028,6 @@ window.TRIPS = [
         42.5425,
         140.8644
       ],
-      "desc": "與有珠山纜車、昭和新山熊牧場同日安排。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "騎單車去旅行・冬季昭和新山周邊",
@@ -2094,7 +2042,6 @@ window.TRIPS = [
         42.5425,
         140.8628
       ],
-      "desc": "依確認，1/7 熊牧場為昭和新山熊牧場。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "Jimmy・昭和新山熊牧場遊記",
@@ -2109,7 +2056,6 @@ window.TRIPS = [
         41.9835,
         140.669
       ],
-      "desc": "洞爺湖開往新函館北斗還車途中造訪；標記大沼公園站附近概略位置。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "Jimmy・大沼與道南遊記",
@@ -2124,7 +2070,6 @@ window.TRIPS = [
         41.7686,
         140.7205
       ],
-      "desc": "1/8 還車後的函館港灣散策與購物。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "BringYou・金森紅磚倉庫散策",
@@ -2139,7 +2084,6 @@ window.TRIPS = [
         41.7643,
         140.7129
       ],
-      "desc": "與金森紅磚倉庫群安排於同日；標記元町公園附近。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "BringYou・元町教會與八幡坂",
@@ -2154,7 +2098,7 @@ window.TRIPS = [
         41.7969,
         140.7569
       ],
-      "desc": "1/9 公園散策；原行程未指定登五稜郭塔。",
+      "desc": "公園散策，未安排登五稜郭塔。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "時光手帖・冬季五稜郭與登塔遊記",
@@ -2169,7 +2113,6 @@ window.TRIPS = [
         41.7733,
         140.7875
       ],
-      "desc": "1/9 函館景點，與五稜郭公園安排於同日。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "やぎ座・函館熱帶植物園（日文夏季遊記）",
@@ -2184,7 +2127,6 @@ window.TRIPS = [
         41.7726,
         140.7262
       ],
-      "desc": "返台當日早餐安排。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "Mimi韓・函館朝市美食攻略",
@@ -2199,7 +2141,6 @@ window.TRIPS = [
         41.7738,
         140.7265
       ],
-      "desc": "1/10 最後逛街，之後前往機場搭乘 18:00 班機。",
       "hours": "2027 年初營業／開放安排待確認",
       "ref": {
         "title": "樂活的大方・函館站與北斗搭乘攻略",
@@ -2209,90 +2150,90 @@ window.TRIPS = [
   ],
   "food": [
     {
-      "name": "根室花丸",
+      "name": "根室花丸", "day": 1,
       "area": "函館",
-      "note": "1/1 晚餐；文章介紹 Kiralis 函館店，實際分店與元旦營業待確認。",
+      "note": "推薦文為 Kiralis 函館店；分店與元旦營業未確認。",
       "ref": {
         "title": "剎有其食・根室花丸 Kiralis 函館店",
         "url": "https://safood.tw/hanamaru"
       }
     },
     {
-      "name": "GARAKU 湯咖哩",
+      "name": "GARAKU 湯咖哩", "day": 2,
       "area": "札幌",
-      "note": "1/2 午餐；文章為札幌站店，實際分店待確認；抵達時間與候位需一起考量。",
+      "note": "推薦文為札幌站店；分店未確認。",
       "ref": {
         "title": "耀美子・GARAKU 札幌站店",
         "url": "https://yaomeiz-hokkaido.com/soup-curry-garaku/"
       }
     },
     {
-      "name": "一蘭拉麵",
+      "name": "一蘭拉麵", "day": 2,
       "area": "札幌",
-      "note": "1/2 晚餐；參考札幌薄野店食記，實際分店待確認。",
+      "note": "推薦文為薄野店；分店未確認。",
       "ref": {
         "title": "Virka・一蘭札幌薄野店",
         "url": "https://ladyvirka.com/ichiran/"
       }
     },
     {
-      "name": "耀い",
+      "name": "耀い", "day": 3,
       "area": "札幌",
-      "note": "1/3 晚餐；查到大通 BISSE 的耀い KAGAYOI 蟹海鮮涮涮鍋食記，供核對店家；預約與套餐待確認。",
+      "note": "蟹與海鮮涮涮鍋；推薦文為大通 BISSE 的 KAGAYOI，店家與訂位未確認。",
       "ref": {
         "title": "MayaWang・耀い KAGAYOI 食記",
         "url": "https://mayawang.site/12277"
       }
     },
     {
-      "name": "Toriton",
+      "name": "Toriton", "day": 4,
       "area": "札幌",
-      "note": "1/4 晚餐；文章為札幌豐平店，實際分店待確認；保留候位時間。",
+      "note": "迴轉壽司；推薦文為豐平店，分店未確認。",
       "ref": {
         "title": "愛伯特・Toriton 札幌豐平店",
         "url": "https://albertblog.tw/220272/toriton"
       }
     },
     {
-      "name": "昭和物產食堂",
+      "name": "昭和物產食堂", "day": 5,
       "area": "支笏湖溫泉街",
-      "note": "1/5 午餐；參考支笏湖溫泉街「昭和物産」食堂，2027 年初營業待確認。",
+      "note": "位於支笏湖溫泉街；年初營業未確認。",
       "ref": {
         "title": "休暇村支笏湖・昭和物産（冬季員工網誌／日文）",
         "url": "https://www.qkamura.or.jp/shikotsu/blog/detail/index.asp?id=70994"
       }
     },
     {
-      "name": "成吉思汗大黑屋",
+      "name": "成吉思汗大黑屋", "day": 8,
       "area": "函館",
-      "note": "1/8 晚餐；參考函館五稜郭店食記，實際分店與預約待確認。",
+      "note": "烤羊肉；推薦文為五稜郭店，分店與訂位未確認。",
       "ref": {
         "title": "台灣女子的北海道生活・大黑屋函館五稜郭店",
         "url": "https://hokkaidolife.tw/daikoku/"
       }
     },
     {
-      "name": "味彩鹽拉麵",
+      "name": "味彩鹽拉麵", "day": 9,
       "area": "函館",
-      "note": "1/9 午餐；函館本店食記可配合五稜郭動線參考，實際分店待確認。",
+      "note": "推薦文為函館本店；分店未確認。",
       "ref": {
         "title": "美食探測咦・味彩函館本店",
         "url": "https://foundfoodie.com/ajisaihakodate-20250331/"
       }
     },
     {
-      "name": "一文字拉麵",
+      "name": "一文字拉麵", "day": 9,
       "area": "函館",
-      "note": "1/9 晚餐；參考湯之川的函館本店食記，實際分店待確認。",
+      "note": "推薦文為湯之川的函館本店；分店未確認。",
       "ref": {
         "title": "瑪格・一文字函館本店",
         "url": "https://margaret.tw/post-43401241/"
       }
     },
     {
-      "name": "函館朝市",
+      "name": "函館朝市", "day": 10,
       "area": "函館站周邊",
-      "note": "1/10 早餐；先看菜單與價格再點餐，實際店家待確認。",
+      "note": "店家未指定，先看菜單與價格。",
       "ref": {
         "title": "Mimi韓・函館朝市早餐攻略",
         "url": "https://mimigo.tw/hakodate-morning-market/"
@@ -2300,42 +2241,6 @@ window.TRIPS = [
     }
   ],
   "info": [
-    {
-      "title": "🚗 自駕注意",
-      "items": [
-        "1/5 11:00 札幌市鐘樓前店取車、1/8 18:00 新函館北斗站前店還車（SERENA 同級，含 ETC 卡與安全座椅）。",
-        "取車時確認冬季輪胎、除雪工具及車輛操作方式。",
-        "支笏湖、登別與洞爺湖間移動預留雪況時間，盡量在天亮時行駛。",
-        "1/8 離開大沼後先到新函館北斗站前店還車（最晚 18:00），預留加油與手續時間，再搭 JR 進函館市區。"
-      ]
-    },
-    {
-      "title": "📅 提前預約",
-      "items": [
-        "1/2 北斗 7 號已訂（指定席 3 號車廂，14:01 抵達札幌），再銜接札幌午餐。",
-        "耀い與成吉思汗大黑屋先確認分店、可預約時段與用餐人數。",
-        "想參加白色戀人餅乾製作或啤酒博物館導覽，先確認可預約日期。",
-        "第一瀧本館與乃之風的晚餐時段，最好在入住前一併確認。"
-      ]
-    },
-    {
-      "title": "🍜 北海道必吃",
-      "items": [
-        "函館：朝市海鮮早餐、味彩與一文字鹽拉麵。",
-        "札幌：GARAKU 湯咖哩、Toriton 迴轉壽司。",
-        "根室花丸壽司、耀い蟹海鮮涮涮鍋與大黑屋成吉思汗烤羊肉。",
-        "人氣餐廳預留候位時間，元旦前後先確認分店營業。"
-      ]
-    },
-    {
-      "title": "♨️ 溫泉住宿",
-      "items": [
-        "登別住第一瀧本館；洞爺湖連住兩晚 TOYA 乃之風。",
-        "1/5–1/7 晚餐安排在飯店，外出行程留好回館用餐時間。",
-        "1/6–1/8 安排飯店早餐，出發前確認早餐與退房時間。",
-        "湖畔散步與泡湯可以穿插安排，風雪較大時多留飯店休息。"
-      ]
-    },
     {
       "title": "⏳ 出發前待確認",
       "items": [
@@ -2349,20 +2254,18 @@ window.TRIPS = [
       ]
     },
     {
-      "title": "🌨️ 行程提醒",
+      "title": "🧳 準備事項",
       "items": [
-        "函館山與有珠山纜車出發前查看當日運行與末班，強風停駛時保留替代安排。",
-        "1/4 是週一，札幌啤酒博物館一般導覽原則上休止；自由見學與導覽分開確認。",
-        "尼克斯海洋公園先看當日表演表；昭和新山熊牧場確認冬季最後入場時間。",
-        "1/10 函館 18:00 起飛，朝市與購物後留足取行李、前往機場及報到時間。"
+        "耀い、成吉思汗大黑屋：先確認分店與可訂位時段。",
+        "第一瀧本館、乃之風：入住前先確認晚餐時段。",
+        "取車時確認冬季輪胎與除雪工具；支笏湖到洞爺湖盡量在天亮時開車。"
       ]
     }
   ],
   "mapArt": "img/hokkaido-2027-v4.webp",
   "weather": [
-    "一月以防風保暖為主：羽絨外套、保暖內層，搭配帽子、圍巾與手套。",
-    "穿防滑冬靴，元町坡道、湖畔與結冰路段放慢腳步。",
-    "室內外溫差大，採可增減的分層穿搭；函館山夜景與湖邊散步加強防風。"
+    "防風保暖：羽絨外套、保暖內層、帽子、圍巾、手套；室內外溫差大，分層穿較方便。",
+    "穿防滑冬靴，元町坡道、湖畔與結冰路段放慢腳步。"
   ]
 },
   {
@@ -2537,18 +2440,18 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "善治郎 牛舌(牛たん通り店)", area: "仙台站 3F", stars: 5, note: "D1 晚餐・厚切炭烤", ref: { title: "周花花・善治郎 仙台車站牛舌通必吃", url: "https://tenjo.tw/tanyazenjirou/" } },
-      { name: "仙台朝市(海鮮丼早餐)", area: "仙台站西口", stars: 4, note: "D2/D6 早餐・¥500 朝市丼", ref: { title: "樂吃購・仙台朝市攻略(必吃美食/營業時間)", url: "https://tohoku.letsgojp.com/archives/20453/" } },
-      { name: "大魔王 GOLD 居酒屋", area: "仙台", stars: 4, note: "D2 晚餐・串燒雞料理", ref: { title: "大魔王 GOLD 官方網站", url: "https://hirakegoma.owst.jp/" } },
-      { name: "櫻之里(比內地雞親子丼)", area: "角館", stars: 5, note: "D3 午餐・武家屋敷名店", ref: { title: "G子的漫畫生活・角館武家屋敷美食:櫻之里稻庭烏龍麵", url: "https://gzifood.com/sakura-no-sato/" } },
-      { name: "白雞舍(雞白湯拉麵)", area: "仙台一番町", stars: 4, note: "D3 晚餐・濃厚雞白湯", ref: { title: "白雞舍官方網站", url: "https://www.eastone.co.jp/hakkeisha/" } },
-      { name: "燒肉仔虎(米澤牛)", area: "仙台", stars: 5, note: "D4 晚餐・和牛燒肉名店", ref: { title: "凱的日本食尚日記・仔虎燒肉實證(2025最新菜單)", url: "https://kaikk.tw/toranomon/" } },
-      { name: "閣 牛舌(米其林必比登)", area: "仙台國分町", stars: 5, note: "D5 晚餐・炭烤厚切", ref: { title: "Maruko與美食有個約會・牛舌料理閣,仙台商店街排隊名店", url: "https://marukoblog.tw/beef-tongue.html" } },
-      { name: "一蘭拉麵", area: "仙台", stars: 4, note: "D6 午餐・經典豚骨", ref: { title: "一蘭官方網站", url: "https://ichiran.com/" } },
+      { name: "善治郎 牛舌(牛たん通り店)", day: 1, area: "仙台站 3F", stars: 5, note: "D1 晚餐・厚切炭烤", ref: { title: "周花花・善治郎 仙台車站牛舌通必吃", url: "https://tenjo.tw/tanyazenjirou/" } },
+      { name: "仙台朝市(海鮮丼早餐)", day: 2, area: "仙台站西口", stars: 4, note: "D2/D6 早餐・¥500 朝市丼", ref: { title: "樂吃購・仙台朝市攻略(必吃美食/營業時間)", url: "https://tohoku.letsgojp.com/archives/20453/" } },
+      { name: "大魔王 GOLD 居酒屋", day: 2, area: "仙台", stars: 4, note: "D2 晚餐・串燒雞料理", ref: { title: "大魔王 GOLD 官方網站", url: "https://hirakegoma.owst.jp/" } },
+      { name: "櫻之里(比內地雞親子丼)", day: 3, area: "角館", stars: 5, note: "D3 午餐・武家屋敷名店", ref: { title: "G子的漫畫生活・角館武家屋敷美食:櫻之里稻庭烏龍麵", url: "https://gzifood.com/sakura-no-sato/" } },
+      { name: "白雞舍(雞白湯拉麵)", day: 3, area: "仙台一番町", stars: 4, note: "D3 晚餐・濃厚雞白湯", ref: { title: "白雞舍官方網站", url: "https://www.eastone.co.jp/hakkeisha/" } },
+      { name: "燒肉仔虎(米澤牛)", day: 4, area: "仙台", stars: 5, note: "D4 晚餐・和牛燒肉名店", ref: { title: "凱的日本食尚日記・仔虎燒肉實證(2025最新菜單)", url: "https://kaikk.tw/toranomon/" } },
+      { name: "閣 牛舌(米其林必比登)", day: 5, area: "仙台國分町", stars: 5, note: "D5 晚餐・炭烤厚切", ref: { title: "Maruko與美食有個約會・牛舌料理閣,仙台商店街排隊名店", url: "https://marukoblog.tw/beef-tongue.html" } },
+      { name: "一蘭拉麵", day: 6, area: "仙台", stars: 4, note: "D6 午餐・經典豚骨", ref: { title: "一蘭官方網站", url: "https://ichiran.com/" } },
       { name: "牛舌定食(牛たん)", area: "仙台", stars: 5, note: "必吃!", ref: { title: "樂吃購！日本・仙台車站美食推薦:牛舌善治郎", url: "https://tohoku.letsgojp.com/archives/17952/" } },
-      { name: "ずんだ餅", area: "仙台", stars: 4, note: "甜點必備", ref: { title: "凱子凱・萩の月 & ずんだ茶寮", url: "https://ksk.tw/2023-11-30-2313/" } },
-      { name: "萩の月(伴手禮)", area: "仙台", stars: 5, note: "最經典", ref: { title: "Funliday・仙台伴手禮推薦必買11選", url: "https://www.funliday.com/posts/2025-sendai-omiyage-top11/" } },
-      { name: "笹かまぼこ", area: "仙台", stars: 4, note: "魚板零食", ref: { title: "樂吃購・仙台伴手禮 10 選", url: "https://tohoku.letsgojp.com/archives/520098/" } },
+      { name: "ずんだ餅", day: 6, area: "仙台", stars: 4, note: "甜點必備", ref: { title: "凱子凱・萩の月 & ずんだ茶寮", url: "https://ksk.tw/2023-11-30-2313/" } },
+      { name: "萩の月(伴手禮)", day: 6, area: "仙台", stars: 5, note: "最經典", ref: { title: "Funliday・仙台伴手禮推薦必買11選", url: "https://www.funliday.com/posts/2025-sendai-omiyage-top11/" } },
+      { name: "笹かまぼこ", day: 6, area: "仙台", stars: 4, note: "魚板零食", ref: { title: "樂吃購・仙台伴手禮 10 選", url: "https://tohoku.letsgojp.com/archives/520098/" } },
       { name: "福島水蜜桃", area: "福島", stars: 5, note: "超甜!", ref: { title: "福寶媽・福島採水蜜桃 marusei", url: "https://gojp.tw/fukushima-marusei/" } },
       { name: "稻庭烏龍麵", area: "秋田", stars: 4, note: "細滑 Q 彈", ref: { title: "樂吃購！日本・秋田必吃美食:稻庭烏龍麵、比內地雞丼飯", url: "https://tohoku.letsgojp.com/archives/613248/" } },
       { name: "比內地雞料理", area: "秋田", stars: 5, note: "秋田名物", ref: { title: "vocus・秋田必吃美食:比內地雞米棒鍋", url: "https://vocus.cc/article/69397b2ffd89780001c7f4e7" } },
@@ -2752,11 +2655,11 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "燒肉乃我那霸 總店", area: "名護", stars: 5, note: "Agu 島豬發源地", ref: { title: "來來琉球・燒肉乃我那霸總店官方攻略", url: "https://lailai-web.com/yakiniku-no-ganaha-honten/" } },
-      { name: "燒肉本部牧場 名護店", area: "名護", stars: 5, note: "牧場直送和牛・已訂位", ref: { title: "來來琉球・燒肉 Motobu 牧場名護店", url: "https://lailai-web.com/motobu-bokujo-nago/" } },
-      { name: "浜之家海鮮料理", area: "恩納", stars: 5, note: "青之洞窟旁・CP 值爆表", ref: { title: "波比看世界・浜之家海鮮料理攻略", url: "https://bobbyfun.tw/2023-10-14-2527/" } },
-      { name: "暖幕／一蘭拉麵", area: "那霸", stars: 4, note: "抵達夜消" },
-      { name: "鳳梨霜淇淋", area: "名護", stars: 4, note: "名護鳳梨園必吃" },
+      { name: "燒肉乃我那霸 總店", day: 3, area: "名護", stars: 5, note: "Agu 島豬發源地", ref: { title: "來來琉球・燒肉乃我那霸總店官方攻略", url: "https://lailai-web.com/yakiniku-no-ganaha-honten/" } },
+      { name: "燒肉本部牧場 名護店", day: 5, area: "名護", stars: 5, note: "牧場直送和牛・已訂位", ref: { title: "來來琉球・燒肉 Motobu 牧場名護店", url: "https://lailai-web.com/motobu-bokujo-nago/" } },
+      { name: "浜之家海鮮料理", day: 4, area: "恩納", stars: 5, note: "青之洞窟旁・CP 值爆表", ref: { title: "波比看世界・浜之家海鮮料理攻略", url: "https://bobbyfun.tw/2023-10-14-2527/" } },
+      { name: "暖幕／一蘭拉麵", day: 1, area: "那霸", stars: 4, note: "抵達夜消" },
+      { name: "鳳梨霜淇淋", day: 5, area: "名護", stars: 4, note: "名護鳳梨園必吃" },
       { name: "BLUE SEAL 冰淇淋", area: "沖繩", stars: 4, note: "限定口味" }
     ],
 
@@ -2967,13 +2870,13 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "大阪燒肉 日暮里店", area: "日暮里", stars: 4, note: "抵達晚餐" },
-      { name: "Peter Luger Steak House", area: "惠比壽", stars: 5, note: "傳奇紐約牛排", ref: { title: "樂活的大方・Peter Luger 東京", url: "https://www.bigfang.tw/blog/post/peter-luger-steak-tokyo" } },
-      { name: "AFURI 阿夫利拉麵", area: "東京", stars: 4, note: "清爽柚子鹽", ref: { title: "樂活的大方・AFURI 阿夫利", url: "https://www.bigfang.tw/blog/post/afuri-harajuku" } },
-      { name: "川上庵 蕎麥麵", area: "輕井澤", stars: 4, note: "炸大蝦天婦羅蕎麥麵", ref: { title: "桃桃's・川上庵輕井澤本店", url: "https://momoblog.tw/kawakamian/" } },
-      { name: "村民食堂", area: "輕井澤", stars: 4, note: "信州料理・森林餐廳", ref: { title: "福寶媽・輕井澤村民食堂", url: "https://gogojp.tw/sonminsyokudou-karuizawa/" } },
-      { name: "淺草今半 壽喜燒", area: "淺草", stars: 5, note: "百年壽喜燒名店", ref: { title: "凱子凱・淺草今半本店", url: "https://ksk.tw/blog/post/341373966" } },
-      { name: "敘敘苑 燒肉", area: "東京", stars: 5, note: "高級燒肉・午間套餐划算", ref: { title: "娜塔蝦・敘敘苑用餐心得", url: "https://natasha-traveler.tw/jyujyuen-yakiniku-review/" } }
+      { name: "大阪燒肉 日暮里店", day: 1, area: "日暮里", stars: 4, note: "抵達晚餐" },
+      { name: "Peter Luger Steak House", day: 2, area: "惠比壽", stars: 5, note: "傳奇紐約牛排", ref: { title: "樂活的大方・Peter Luger 東京", url: "https://www.bigfang.tw/blog/post/peter-luger-steak-tokyo" } },
+      { name: "AFURI 阿夫利拉麵", day: 2, area: "東京", stars: 4, note: "清爽柚子鹽", ref: { title: "樂活的大方・AFURI 阿夫利", url: "https://www.bigfang.tw/blog/post/afuri-harajuku" } },
+      { name: "川上庵 蕎麥麵", day: 5, area: "輕井澤", stars: 4, note: "炸大蝦天婦羅蕎麥麵", ref: { title: "桃桃's・川上庵輕井澤本店", url: "https://momoblog.tw/kawakamian/" } },
+      { name: "村民食堂", day: 6, area: "輕井澤", stars: 4, note: "信州料理・森林餐廳", ref: { title: "福寶媽・輕井澤村民食堂", url: "https://gogojp.tw/sonminsyokudou-karuizawa/" } },
+      { name: "淺草今半 壽喜燒", day: 8, area: "淺草", stars: 5, note: "百年壽喜燒名店", ref: { title: "凱子凱・淺草今半本店", url: "https://ksk.tw/blog/post/341373966" } },
+      { name: "敘敘苑 燒肉", day: 8, area: "東京", stars: 5, note: "高級燒肉・午間套餐划算", ref: { title: "娜塔蝦・敘敘苑用餐心得", url: "https://natasha-traveler.tw/jyujyuen-yakiniku-review/" } }
     ],
 
     weather: [
@@ -3677,7 +3580,7 @@ window.TRIPS = [
     ],
     "food": [
       {
-        "name": "讚岐烏龍麵 上原屋本店",
+        "name": "讚岐烏龍麵 上原屋本店", "day": 1,
         "area": "高松",
         "stars": 5,
         "note": "栗林公園旁的自助烏龍麵店，營業 09:30–14:30；10/9 抵達後請留意午餐時間。",
@@ -3687,7 +3590,7 @@ window.TRIPS = [
         }
       },
       {
-        "name": "骨付鳥 一鶴",
+        "name": "骨付鳥 一鶴", "day": 1,
         "area": "高松",
         "stars": 5,
         "note": "骨付鳥名店；高松店平日 17:00–23:00、週末 11:00–23:00，週二休息。10/9 安排晚餐。",
@@ -3697,7 +3600,7 @@ window.TRIPS = [
         }
       },
       {
-        "name": "小豆島拉麵 HISHIO",
+        "name": "小豆島拉麵 HISHIO", "day": 2,
         "area": "小豆島",
         "stars": 4,
         "note": "天使之路店的醬油拉麵與海景。週六營業 11:00–20:30；小豆島遊覽時依潮汐調整午餐順序。",
@@ -3707,7 +3610,7 @@ window.TRIPS = [
         }
       },
       {
-        "name": "鐵板燒 夢路",
+        "name": "鐵板燒 夢路", "day": 2,
         "area": "高松",
         "stars": 4,
         "note": "高松片原町鐵板燒，17:30–23:00、不定休。10/10 小豆島返程後用餐，請預留渡輪移動時間。",
@@ -3717,13 +3620,13 @@ window.TRIPS = [
         }
       },
       {
-        "name": "松山鯛めし 秋嘉",
+        "name": "松山鯛めし 秋嘉", "day": 3,
         "area": "松山",
         "stars": 4,
         "note": "鯛魚飯專門店。本店午餐 11:00–15:00（最後點餐 14:30）、週二休息；不接受預約，售完可能提早結束。"
       },
       {
-        "name": "車井戶鍋燒烏龍麵（手打うどん 車井戸）",
+        "name": "車井戶鍋燒烏龍麵（手打うどん 車井戸）", "day": 3,
         "area": "松山・大街道",
         "note": "鍋燒烏龍麵。已比對 2019 在地食記，當時標示週日休息；尚未取得店家最新公告，10/11 週日晚餐仍需向店家確認。",
         "ref": {
@@ -3732,7 +3635,7 @@ window.TRIPS = [
         }
       },
       {
-        "name": "白樂天（白楽天 今治本店）",
+        "name": "白樂天（白楽天 今治本店）", "day": 4,
         "area": "今治",
         "note": "今治名物燒豬玉子飯。午餐 11:00–14:45（最後點餐 14:30）、週二休息；10/12 午餐預留候位時間。",
         "ref": {
@@ -3741,7 +3644,7 @@ window.TRIPS = [
         }
       },
       {
-        "name": "壽司郎 伊予松前店",
+        "name": "壽司郎 伊予松前店", "day": 4,
         "area": "愛媛・松前",
         "note": "10/12 下灘站之後的迴轉壽司晚餐。導航指定伊予松前店（松前町東古泉 520-1），候位與營業時間依官方店舖頁。",
         "ref": {
@@ -3750,7 +3653,7 @@ window.TRIPS = [
         }
       },
       {
-        "name": "Umisachi 桂浜本店（うみさち）",
+        "name": "Umisachi 桂浜本店（うみさち）", "day": 5,
         "area": "高知・桂濱",
         "note": "桂濱本店主打活貝拉麵與貝燒，位於桂濱海之露台。安排 10/13 午餐，菜單依食材供應調整。",
         "ref": {
@@ -3759,13 +3662,13 @@ window.TRIPS = [
         }
       },
       {
-        "name": "星野 OMO7 自助餐",
+        "name": "星野 OMO7 自助餐", "day": 5,
         "area": "高知",
         "stars": 4,
         "note": "早餐 07:00–10:00；晚餐 18:00–20:30，晚餐需預約。10/14「早午餐」請在早餐供應時段內用餐。"
       },
       {
-        "name": "瀨戶の祭 迴轉壽司",
+        "name": "瀨戶の祭 迴轉壽司", "day": 7,
         "area": "高松",
         "stars": 4,
         "note": "兵庫町店的瀨戶內海鮮壽司，營業 11:00–22:00。價格依當期菜單，推薦文中的舊價格僅供遊記參考。",
@@ -3775,13 +3678,13 @@ window.TRIPS = [
         }
       },
       {
-        "name": "麺處 綿谷",
+        "name": "麺處 綿谷", "day": 8,
         "area": "高松",
         "stars": 4,
         "note": "肉烏龍麵名店；本次前往高松店（南新町 8-11），請勿導航到丸龜本店。10/16 水族館行程需另留午餐移動時間。"
       },
       {
-        "name": "寄鳥味鳥",
+        "name": "寄鳥味鳥", "day": 8,
         "area": "高松",
         "stars": 5,
         "note": "高松骨付鳥店，位於兵庫町二樓。已核對推薦食記；尚未取得店家最新營業公告，10/16 晚餐請先確認並預留候位時間。",
@@ -3791,7 +3694,7 @@ window.TRIPS = [
         }
       },
       {
-        "name": "グリル プランチャ",
+        "name": "グリル プランチャ", "day": 9,
         "area": "高松",
         "stars": 4,
         "note": "丸龜町二樓的鐵板洋食店，供應漢堡排等料理。午餐 11:30–14:00（最後點餐 13:30），週二及每月第一個週一休息。"
@@ -4022,14 +3925,14 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "水邊最高豬肉湯飯", area: "海雲台", stars: 5, note: "釜山三大豬肉湯飯", ref: { title: "一起去巴黎 Liz・水邊最高豬肉湯飯", url: "https://lizzzstyle.tw/su-byeon/" } },
-      { name: "the east 3 樓", area: "機張", stars: 4, note: "機張海景餐廳" },
-      { name: "Diart Coffee", area: "青沙浦", stars: 4, note: "土耳其蜂蜜奶油吐司・海景", ref: { title: "windko・青沙浦 DIART COFFEE", url: "https://windko.tw/diart-coffee/" } },
-      { name: "釜山宅烤肉", area: "廣安里", stars: 4, note: "廣安里炭火燒肉", ref: { title: "We4 Travel・廣安里炭火燒肉釜山宅", url: "https://we4-travel.com/busandeak/" } },
-      { name: "秀英家豬肉湯飯", area: "西面", stars: 5, note: "西面湯飯一條街・24h", ref: { title: "樂活的大方・秀英本家豬肉湯飯", url: "https://www.bigfang.tw/blog/post/suyeong-porksoup-seomyeon" } },
-      { name: "紅油短中華料理", area: "南浦洞", stars: 4, note: "南浦洞中華料理" },
-      { name: "海雲台 31 公分海鮮刀削麵", area: "海雲台", stars: 4, note: "比臉大海鮮刀削麵", ref: { title: "樂活的大方・海雲台 31cm 海鮮刀削麵", url: "https://www.bigfang.tw/blog/post/haeundae-31cm-noodle" } },
-      { name: "味讚王鹽烤肉", area: "海雲台", stars: 5, note: "3.5cm 厚切鹽烤肉・專人代烤", ref: { title: "樂活的大方・味贊王鹽烤肉海雲台", url: "https://www.bigfang.tw/blog/post/matwang-haeundae-busan" } }
+      { name: "水邊最高豬肉湯飯", day: 1, area: "海雲台", stars: 5, note: "釜山三大豬肉湯飯", ref: { title: "一起去巴黎 Liz・水邊最高豬肉湯飯", url: "https://lizzzstyle.tw/su-byeon/" } },
+      { name: "the east 3 樓", day: 2, area: "機張", stars: 4, note: "機張海景餐廳" },
+      { name: "Diart Coffee", day: 3, area: "青沙浦", stars: 4, note: "土耳其蜂蜜奶油吐司・海景", ref: { title: "windko・青沙浦 DIART COFFEE", url: "https://windko.tw/diart-coffee/" } },
+      { name: "釜山宅烤肉", day: 3, area: "廣安里", stars: 4, note: "廣安里炭火燒肉", ref: { title: "We4 Travel・廣安里炭火燒肉釜山宅", url: "https://we4-travel.com/busandeak/" } },
+      { name: "秀英家豬肉湯飯", day: 4, area: "西面", stars: 5, note: "西面湯飯一條街・24h", ref: { title: "樂活的大方・秀英本家豬肉湯飯", url: "https://www.bigfang.tw/blog/post/suyeong-porksoup-seomyeon" } },
+      { name: "紅油短中華料理", day: 4, area: "南浦洞", stars: 4, note: "南浦洞中華料理" },
+      { name: "海雲台 31 公分海鮮刀削麵", day: 5, area: "海雲台", stars: 4, note: "比臉大海鮮刀削麵", ref: { title: "樂活的大方・海雲台 31cm 海鮮刀削麵", url: "https://www.bigfang.tw/blog/post/haeundae-31cm-noodle" } },
+      { name: "味讚王鹽烤肉", day: 5, area: "海雲台", stars: 5, note: "3.5cm 厚切鹽烤肉・專人代烤", ref: { title: "樂活的大方・味贊王鹽烤肉海雲台", url: "https://www.bigfang.tw/blog/post/matwang-haeundae-busan" } }
     ],
 
     weather: [
@@ -4293,17 +4196,17 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "燒肉力丸 梅田", area: "梅田", stars: 4, note: "和牛燒肉吃到飽", ref: { title: "水晶安蹄・燒肉力丸梅田", url: "https://auntie.tw/yakiniku-rikimaru/" } },
-      { name: "一人鍋 惠 / 燒肉 J's 苑", area: "岡山", stars: 4, note: "岡山晚餐(一人鍋/燒肉)" },
-      { name: "宮島牡蠣屋", area: "宮島", stars: 5, note: "宮島排名第一烤牡蠣", ref: { title: "金大佛・宮島牡蠣屋", url: "https://yama.tw/kakiya/" } },
-      { name: "長田屋 廣島燒", area: "廣島", stars: 5, note: "和平公園旁排隊廣島燒", ref: { title: "周花花・長田屋廣島燒", url: "https://tenjo.tw/nagataya/" } },
-      { name: "有鄰庵 / 梅之木味噌豬排", area: "倉敷", stars: 4, note: "倉敷古宅幸福布丁", ref: { title: "許傑・倉敷有鄰庵幸福布丁", url: "https://journey.tw/yuurin-an/" } },
-      { name: "中村藤吉 抹茶", area: "宇治", stars: 5, note: "宇治百年抹茶聖代", ref: { title: "莉芙小姐・中村藤吉宇治本店", url: "https://travelerliv.com/tokichi/" } },
-      { name: "新福菜館 拉麵", area: "京都", stars: 4, note: "京都最早醬油拉麵・炒飯", ref: { title: "樂活的大方・新福菜館本店", url: "https://www.bigfang.tw/blog/post/shinpuku-ramen-kyoto" } },
-      { name: "京的燒肉處 弘", area: "京都", stars: 5, note: "京都人氣和牛燒肉", ref: { title: "樂活的大方・京的燒肉處弘", url: "https://www.bigfang.tw/blog/post/yakiniku-hiro-kyoto-ekimae" } },
-      { name: "名代豬排 かつくら", area: "京都", stars: 4, note: "排隊炸豬排名店", ref: { title: "周花花・名代豬排かつくら", url: "https://tenjo.tw/katsukura/" } },
-      { name: "壽司郎 天王寺店", area: "天王寺", stars: 4, note: "迴轉壽司" },
-      { name: "一蘭 阿倍野店", area: "阿倍野", stars: 4, note: "豚骨拉麵" }
+      { name: "燒肉力丸 梅田", day: 1, area: "梅田", stars: 4, note: "和牛燒肉吃到飽", ref: { title: "水晶安蹄・燒肉力丸梅田", url: "https://auntie.tw/yakiniku-rikimaru/" } },
+      { name: "一人鍋 惠 / 燒肉 J's 苑", day: 2, area: "岡山", stars: 4, note: "岡山晚餐(一人鍋/燒肉)" },
+      { name: "宮島牡蠣屋", day: 3, area: "宮島", stars: 5, note: "宮島排名第一烤牡蠣", ref: { title: "金大佛・宮島牡蠣屋", url: "https://yama.tw/kakiya/" } },
+      { name: "長田屋 廣島燒", day: 3, area: "廣島", stars: 5, note: "和平公園旁排隊廣島燒", ref: { title: "周花花・長田屋廣島燒", url: "https://tenjo.tw/nagataya/" } },
+      { name: "有鄰庵 / 梅之木味噌豬排", day: 4, area: "倉敷", stars: 4, note: "倉敷古宅幸福布丁", ref: { title: "許傑・倉敷有鄰庵幸福布丁", url: "https://journey.tw/yuurin-an/" } },
+      { name: "中村藤吉 抹茶", day: 5, area: "宇治", stars: 5, note: "宇治百年抹茶聖代", ref: { title: "莉芙小姐・中村藤吉宇治本店", url: "https://travelerliv.com/tokichi/" } },
+      { name: "新福菜館 拉麵", day: 5, area: "京都", stars: 4, note: "京都最早醬油拉麵・炒飯", ref: { title: "樂活的大方・新福菜館本店", url: "https://www.bigfang.tw/blog/post/shinpuku-ramen-kyoto" } },
+      { name: "京的燒肉處 弘", day: 6, area: "京都", stars: 5, note: "京都人氣和牛燒肉", ref: { title: "樂活的大方・京的燒肉處弘", url: "https://www.bigfang.tw/blog/post/yakiniku-hiro-kyoto-ekimae" } },
+      { name: "名代豬排 かつくら", day: 6, area: "京都", stars: 4, note: "排隊炸豬排名店", ref: { title: "周花花・名代豬排かつくら", url: "https://tenjo.tw/katsukura/" } },
+      { name: "壽司郎 天王寺店", day: 7, area: "天王寺", stars: 4, note: "迴轉壽司" },
+      { name: "一蘭 阿倍野店", day: 8, area: "阿倍野", stars: 4, note: "豚骨拉麵" }
     ],
 
     weather: [
@@ -4762,9 +4665,9 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "米久本店 壽喜燒", area: "淺草", stars: 5, note: "百年和牛壽喜燒老店", ref: { title: "小氣少年・淺草米久本店", url: "https://nicklee.tw/2467/tokyo-asakusa-yonekyu/" } },
-      { name: "敘敘苑 燒肉", area: "東京", stars: 5, note: "高級燒肉・午間套餐划算", ref: { title: "娜塔蝦・敘敘苑用餐心得", url: "https://natasha-traveler.tw/jyujyuen-yakiniku-review/" } },
-      { name: "上野 鴨肉鍋 / 拉麵", area: "上野", stars: 4, note: "上野晚餐" },
+      { name: "米久本店 壽喜燒", day: 1, area: "淺草", stars: 5, note: "百年和牛壽喜燒老店", ref: { title: "小氣少年・淺草米久本店", url: "https://nicklee.tw/2467/tokyo-asakusa-yonekyu/" } },
+      { name: "敘敘苑 燒肉", day: 1, area: "東京", stars: 5, note: "高級燒肉・午間套餐划算", ref: { title: "娜塔蝦・敘敘苑用餐心得", url: "https://natasha-traveler.tw/jyujyuen-yakiniku-review/" } },
+      { name: "上野 鴨肉鍋 / 拉麵", day: 2, area: "上野", stars: 4, note: "上野晚餐" },
       { name: "橫濱中華街", area: "橫濱", stars: 4, note: "肉包・小籠包・港式點心" },
       { name: "江之島海鮮", area: "江之島", stars: 4, note: "吻仔魚丼・章魚仙貝" }
     ],
@@ -5014,8 +4917,8 @@ window.TRIPS = [
       { name: "長崎強棒麵 ちゃんぽん", area: "長崎", stars: 4, note: "長崎名物" },
       { name: "佐世保漢堡", area: "佐世保", stars: 4, note: "美式厚漢堡" },
       { name: "熊本馬肉料理", area: "熊本", stars: 4, note: "熊本鄉土料理" },
-      { name: "太宰府 梅枝餅", area: "太宰府", stars: 4, note: "表參道必吃", ref: { title: "Mimi韓・太宰府梅枝餅", url: "https://mimigo.tw/dazaifu/" } },
-      { name: "門司港 燒咖哩", area: "門司港", stars: 4, note: "門司港名物" }
+      { name: "太宰府 梅枝餅", day: 7, area: "太宰府", stars: 4, note: "表參道必吃", ref: { title: "Mimi韓・太宰府梅枝餅", url: "https://mimigo.tw/dazaifu/" } },
+      { name: "門司港 燒咖哩", day: 8, area: "門司港", stars: 4, note: "門司港名物" }
     ],
 
     weather: [
@@ -5404,14 +5307,14 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "唯我獨尊", area: "富良野", stars: 5, note: "富良野咖哩蛋包飯", ref: { title: "凱子凱・唯我獨尊咖哩蛋包飯", url: "https://ksk.tw/blog/post/348541414" } },
-      { name: "成吉思汗大黑屋", area: "旭川", stars: 5, note: "正宗烤羊肉・無羶味", ref: { title: "Mimi韓・成吉思汗大黑屋", url: "https://mimigo.tw/daikokuya/" } },
-      { name: "旭川拉麵村", area: "旭川", stars: 4, note: "旭川醬油拉麵(8 家名店)", ref: { title: "小兔小安・旭川拉麵村", url: "https://bunnyann.tw/asahikawa-ramen/" } },
+      { name: "唯我獨尊", day: 3, area: "富良野", stars: 5, note: "富良野咖哩蛋包飯", ref: { title: "凱子凱・唯我獨尊咖哩蛋包飯", url: "https://ksk.tw/blog/post/348541414" } },
+      { name: "成吉思汗大黑屋", day: 3, area: "旭川", stars: 5, note: "正宗烤羊肉・無羶味", ref: { title: "Mimi韓・成吉思汗大黑屋", url: "https://mimigo.tw/daikokuya/" } },
+      { name: "旭川拉麵村", day: 4, area: "旭川", stars: 4, note: "旭川醬油拉麵(8 家名店)", ref: { title: "小兔小安・旭川拉麵村", url: "https://bunnyann.tw/asahikawa-ramen/" } },
       { name: "小樽出拔小路", area: "小樽", stars: 4, note: "屋台村・哈密瓜霜淇淋", ref: { title: "許傑・小樽出拔小路屋台村", url: "https://journey.tw/otaru-unga/" } },
-      { name: "札幌螃蟹家總店", area: "札幌", stars: 5, note: "松葉蟹/帝王蟹料理", ref: { title: "美奈子・札幌螃蟹家本店", url: "https://minako.tw/hokkaido-sapporo-kanihonke/" } },
-      { name: "Kagayoi 海鮮", area: "札幌", stars: 4, note: "海鮮居酒屋" },
-      { name: "湯咖哩 GARAKU", area: "札幌", stars: 5, note: "狸小路湯咖哩名店", ref: { title: "波比看世界・湯咖哩 GARAKU", url: "https://bobbytravel.tw/garaku/" } },
-      { name: "迴轉壽司 根室花丸", area: "札幌", stars: 5, note: "札幌站平價迴轉壽司", ref: { title: "娜塔蝦・根室花丸迴轉壽司", url: "https://natasha-traveler.tw/sushi-hanamaru-sapporo/" } }
+      { name: "札幌螃蟹家總店", day: 5, area: "札幌", stars: 5, note: "松葉蟹/帝王蟹料理", ref: { title: "美奈子・札幌螃蟹家本店", url: "https://minako.tw/hokkaido-sapporo-kanihonke/" } },
+      { name: "Kagayoi 海鮮", day: 5, area: "札幌", stars: 4, note: "海鮮居酒屋" },
+      { name: "湯咖哩 GARAKU", day: 6, area: "札幌", stars: 5, note: "狸小路湯咖哩名店", ref: { title: "波比看世界・湯咖哩 GARAKU", url: "https://bobbytravel.tw/garaku/" } },
+      { name: "迴轉壽司 根室花丸", day: 7, area: "札幌", stars: 5, note: "札幌站平價迴轉壽司", ref: { title: "娜塔蝦・根室花丸迴轉壽司", url: "https://natasha-traveler.tw/sushi-hanamaru-sapporo/" } }
     ],
 
     weather: [
@@ -5591,12 +5494,12 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "豬肉蛋飯糰(機場店)", area: "那霸機場", stars: 4, note: "沖繩飯糰名物", ref: { title: "波比看世界・沖繩豬肉蛋飯糰", url: "https://bobby.tw/blog/post/225082454" } },
-      { name: "燒肉 琉球の牛 恩納店", area: "恩納", stars: 5, note: "A5 和牛燒肉(需訂位)", ref: { title: "TISS 玩味食尚・琉球の牛恩納店", url: "https://tisshuang.com/blog/post/u-shi" } },
-      { name: "古宇利蝦蝦飯", area: "古宇利", stars: 5, note: "蒜香奶油蝦飯・看海", ref: { title: "波比看世界・古宇利島蝦蝦飯", url: "https://bobbytravel.tw/kouri-shrimp/" } },
-      { name: "百年古家 大家(阿古豬)", area: "名護", stars: 5, note: "百年古宅阿古豬料理(需預約)", ref: { title: "Mimi韓・百年古家大家", url: "https://mimigo.tw/okinawa-ufuya/" } },
-      { name: "暖暮拉麵 糸滿店", area: "糸滿", stars: 5, note: "沖繩排隊豚骨拉麵", ref: { title: "波比看世界・暖暮拉麵", url: "https://bobbytravel.tw/danbo-ramen/" } },
-      { name: "燒肉五苑", area: "沖繩", stars: 4, note: "燒肉吃到飽・不限時", ref: { title: "壞波妞・燒肉五苑", url: "https://boniutravel.com/blog/post/5781079" } }
+      { name: "豬肉蛋飯糰(機場店)", day: 1, area: "那霸機場", stars: 4, note: "沖繩飯糰名物", ref: { title: "波比看世界・沖繩豬肉蛋飯糰", url: "https://bobby.tw/blog/post/225082454" } },
+      { name: "燒肉 琉球の牛 恩納店", day: 1, area: "恩納", stars: 5, note: "A5 和牛燒肉(需訂位)", ref: { title: "TISS 玩味食尚・琉球の牛恩納店", url: "https://tisshuang.com/blog/post/u-shi" } },
+      { name: "古宇利蝦蝦飯", day: 2, area: "古宇利", stars: 5, note: "蒜香奶油蝦飯・看海", ref: { title: "波比看世界・古宇利島蝦蝦飯", url: "https://bobbytravel.tw/kouri-shrimp/" } },
+      { name: "百年古家 大家(阿古豬)", day: 2, area: "名護", stars: 5, note: "百年古宅阿古豬料理(需預約)", ref: { title: "Mimi韓・百年古家大家", url: "https://mimigo.tw/okinawa-ufuya/" } },
+      { name: "暖暮拉麵 糸滿店", day: 3, area: "糸滿", stars: 5, note: "沖繩排隊豚骨拉麵", ref: { title: "波比看世界・暖暮拉麵", url: "https://bobbytravel.tw/danbo-ramen/" } },
+      { name: "燒肉五苑", day: 3, area: "沖繩", stars: 4, note: "燒肉吃到飽・不限時", ref: { title: "壞波妞・燒肉五苑", url: "https://boniutravel.com/blog/post/5781079" } }
     ],
 
     weather: [
@@ -5757,10 +5660,10 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "六歌仙 燒肉", area: "新宿", stars: 5, note: "和牛海鮮吃到飽(需訂位)", ref: { title: "波比看世界・新宿六歌仙燒肉吃到飽", url: "https://bobbytravel.tw/rokkasen/" } },
-      { name: "AFURI 阿夫利拉麵", area: "東京", stars: 4, note: "清爽柚子鹽拉麵", ref: { title: "樂活的大方・AFURI 阿夫利", url: "https://www.bigfang.tw/blog/post/afuri-harajuku" } },
-      { name: "壽喜燒", area: "淺草", stars: 4, note: "抵達晚餐" },
-      { name: "居酒屋串燒", area: "東京", stars: 4, note: "迪士尼後宵夜" }
+      { name: "六歌仙 燒肉", day: 3, area: "新宿", stars: 5, note: "和牛海鮮吃到飽(需訂位)", ref: { title: "波比看世界・新宿六歌仙燒肉吃到飽", url: "https://bobbytravel.tw/rokkasen/" } },
+      { name: "AFURI 阿夫利拉麵", day: 3, area: "東京", stars: 4, note: "清爽柚子鹽拉麵", ref: { title: "樂活的大方・AFURI 阿夫利", url: "https://www.bigfang.tw/blog/post/afuri-harajuku" } },
+      { name: "壽喜燒", day: 1, area: "淺草", stars: 4, note: "抵達晚餐" },
+      { name: "居酒屋串燒", day: 2, area: "東京", stars: 4, note: "迪士尼後宵夜" }
     ],
 
     weather: [
@@ -5928,9 +5831,9 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "燒肉力丸 難波道頓堀店", area: "道頓堀", stars: 5, note: "和牛燒肉吃到飽(需訂位)", ref: { title: "福寶媽・燒肉力丸難波道頓堀店", url: "https://gogojp.tw/yakiniku-rikimaru/" } },
-      { name: "神戶牛鐵板燒(三宮)", area: "神戶三宮", stars: 5, note: "A5 神戶牛鐵板燒" },
-      { name: "黑門市場海鮮", area: "大阪", stars: 4, note: "海鮮生魚片、河豚、干貝", ref: { title: "BringYou・黑門市場必吃美食", url: "https://www.bring-you.info/zh-tw/kuromon-ichiba-market" } }
+      { name: "燒肉力丸 難波道頓堀店", day: 1, area: "道頓堀", stars: 5, note: "和牛燒肉吃到飽(需訂位)", ref: { title: "福寶媽・燒肉力丸難波道頓堀店", url: "https://gogojp.tw/yakiniku-rikimaru/" } },
+      { name: "神戶牛鐵板燒(三宮)", day: 5, area: "神戶三宮", stars: 5, note: "A5 神戶牛鐵板燒" },
+      { name: "黑門市場海鮮", day: 5, area: "大阪", stars: 4, note: "海鮮生魚片、河豚、干貝", ref: { title: "BringYou・黑門市場必吃美食", url: "https://www.bring-you.info/zh-tw/kuromon-ichiba-market" } }
     ],
 
     weather: [
@@ -6129,16 +6032,16 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "新村食堂 烤肉", area: "新村/弘大", stars: 4, note: "白種元平價烤肉・24h", ref: { title: "小氣少年・新村食堂", url: "https://nicklee.tw/2094/saemaeul-sikdang/" } },
-      { name: "橋村炸雞 KyoChon", area: "東大門", stars: 5, note: "蜂蜜/辣味炸雞", ref: { title: "Mimi韓・橋村炸雞東大門1號店", url: "https://mimigo.tw/kyochon-dongdaemun/" } },
-      { name: "陳玉華一隻雞", area: "東大門", stars: 5, note: "東大門元祖一隻雞", ref: { title: "樂活的大方・陳玉華一隻雞", url: "https://www.bigfang.tw/blog/post/chen-dongdaemun" } },
-      { name: "土俗村參雞湯", area: "景福宮", stars: 5, note: "總統也愛的人蔘雞", ref: { title: "周花花・土俗村蔘雞湯", url: "https://tenjo.tw/tosokchon/" } },
-      { name: "站著吃韓牛", area: "新村", stars: 5, note: "鐵桶站著烤韓牛", ref: { title: "Alina・新村站著吃烤肉", url: "https://alina00.com/seoseogalbi/" } },
-      { name: "元祖奶奶菜包肉", area: "弘大", stars: 5, note: "菜包肉 + 韓國豬腳", ref: { title: "樂活的大方・元祖奶奶菜包肉", url: "https://www.bigfang.tw/blog/post/bossam-hongdae" } },
-      { name: "醬缸台泡菜湯", area: "清潭", stars: 4, note: "24h 泡菜湯" },
-      { name: "春川辣炒雞排", area: "南怡島", stars: 4, note: "南怡島辣炒雞排" },
-      { name: "梨大部隊鍋", area: "梨大", stars: 4, note: "部隊鍋" },
-      { name: "ISSAC 三明治", area: "東大門", stars: 4, note: "韓式三明治早餐" }
+      { name: "新村食堂 烤肉", day: 1, area: "新村/弘大", stars: 4, note: "白種元平價烤肉・24h", ref: { title: "小氣少年・新村食堂", url: "https://nicklee.tw/2094/saemaeul-sikdang/" } },
+      { name: "橋村炸雞 KyoChon", day: 1, area: "東大門", stars: 5, note: "蜂蜜/辣味炸雞", ref: { title: "Mimi韓・橋村炸雞東大門1號店", url: "https://mimigo.tw/kyochon-dongdaemun/" } },
+      { name: "陳玉華一隻雞", day: 3, area: "東大門", stars: 5, note: "東大門元祖一隻雞", ref: { title: "樂活的大方・陳玉華一隻雞", url: "https://www.bigfang.tw/blog/post/chen-dongdaemun" } },
+      { name: "土俗村參雞湯", day: 4, area: "景福宮", stars: 5, note: "總統也愛的人蔘雞", ref: { title: "周花花・土俗村蔘雞湯", url: "https://tenjo.tw/tosokchon/" } },
+      { name: "站著吃韓牛", day: 5, area: "新村", stars: 5, note: "鐵桶站著烤韓牛", ref: { title: "Alina・新村站著吃烤肉", url: "https://alina00.com/seoseogalbi/" } },
+      { name: "元祖奶奶菜包肉", day: 5, area: "弘大", stars: 5, note: "菜包肉 + 韓國豬腳", ref: { title: "樂活的大方・元祖奶奶菜包肉", url: "https://www.bigfang.tw/blog/post/bossam-hongdae" } },
+      { name: "醬缸台泡菜湯", day: 2, area: "清潭", stars: 4, note: "24h 泡菜湯" },
+      { name: "春川辣炒雞排", day: 3, area: "南怡島", stars: 4, note: "南怡島辣炒雞排" },
+      { name: "梨大部隊鍋", day: 4, area: "梨大", stars: 4, note: "部隊鍋" },
+      { name: "ISSAC 三明治", day: 2, area: "東大門", stars: 4, note: "韓式三明治早餐" }
     ],
 
     weather: [
@@ -6339,11 +6242,11 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "一蘭拉麵 本社總本店", area: "中洲・博多", stars: 5, note: "唯一一蘭屋台的總本店", ref: { title: "樂活的大方・一蘭本社總本店", url: "https://www.bigfang.tw/blog/post/ichiran-mainstore" } },
-      { name: "博多燒肉", area: "博多", stars: 4, note: "博多燒肉" },
-      { name: "柳川蒸籠鰻魚飯", area: "柳川", stars: 5, note: "元祖本吉屋・300 年老店", ref: { title: "波比看世界・元祖本吉屋蒸籠鰻魚飯", url: "https://bobbytravel.tw/motoyoshiya/" } },
-      { name: "太宰府 梅枝餅", area: "太宰府", stars: 4, note: "表參道名物", ref: { title: "Mimi韓・太宰府梅枝餅", url: "https://mimigo.tw/dazaifu/" } },
-      { name: "由布院 金賞可樂餅", area: "由布院", stars: 4, note: "金賞コロッケ・人氣炸物", ref: { title: "BringYou・由布院金賞可樂餅", url: "https://www.bring-you.info/zh-tw/kinshoukorokke" } }
+      { name: "一蘭拉麵 本社總本店", day: 1, area: "中洲・博多", stars: 5, note: "唯一一蘭屋台的總本店", ref: { title: "樂活的大方・一蘭本社總本店", url: "https://www.bigfang.tw/blog/post/ichiran-mainstore" } },
+      { name: "博多燒肉", day: 1, area: "博多", stars: 4, note: "博多燒肉" },
+      { name: "柳川蒸籠鰻魚飯", day: 2, area: "柳川", stars: 5, note: "元祖本吉屋・300 年老店", ref: { title: "波比看世界・元祖本吉屋蒸籠鰻魚飯", url: "https://bobbytravel.tw/motoyoshiya/" } },
+      { name: "太宰府 梅枝餅", day: 2, area: "太宰府", stars: 4, note: "表參道名物", ref: { title: "Mimi韓・太宰府梅枝餅", url: "https://mimigo.tw/dazaifu/" } },
+      { name: "由布院 金賞可樂餅", day: 3, area: "由布院", stars: 4, note: "金賞コロッケ・人氣炸物", ref: { title: "BringYou・由布院金賞可樂餅", url: "https://www.bring-you.info/zh-tw/kinshoukorokke" } }
     ],
 
     weather: [
@@ -6498,16 +6401,16 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "蘭芳園", area: "尖沙嘴/中環", stars: 5, note: "港式絲襪奶茶、西多士發源地,茶餐廳老字號必訪" },
-      { name: "興記煲仔飯", area: "油麻地廟街", stars: 5, note: "17:30–00:00,廟街宵夜首選,各式煲仔飯道地" },
-      { name: "橋底辣蟹", area: "銅鑼灣/灣仔", stars: 5, note: "12:00–凌晨6:00,避風塘炒蟹名店,建議電話預約" },
-      { name: "鏞記酒家", area: "中環威靈頓街", stars: 5, note: "金牌燒鵝半份 HK$210,皮脆汁多;飲茶午市 PM14:00–17:30" },
-      { name: "澳洲牛奶公司", area: "佐敦", stars: 4, note: "7:00–23:00,炒蛋多士+奶茶,事先決定好要點什麼" },
-      { name: "翠華茶餐廳", area: "尖沙嘴/中環", stars: 4, note: "7:00–凌晨2:00,港式早午餐選擇豐富" },
-      { name: "添好運", area: "中環 B1 出口", stars: 4, note: "9:00–21:00,廉價米其林港點,蝦餃、叉燒酥必點" },
-      { name: "盛記大排檔", area: "中環士丹利街", stars: 4, note: "17:30–3:00,懷舊大排檔氛圍,各式熱炒" },
-      { name: "澳門茶餐廳", area: "尖沙嘴", stars: 4, note: "6:30–凌晨2:00,砂鍋粥+葡式蛋塔必吃" },
-      { name: "生記粥品", area: "上環 A2 出口", stars: 4, note: "6:30–21:00,香港人氣粥品老字號" }
+      { name: "蘭芳園", day: 1, area: "尖沙嘴/中環", stars: 5, note: "港式絲襪奶茶、西多士發源地,茶餐廳老字號必訪" },
+      { name: "興記煲仔飯", day: 1, area: "油麻地廟街", stars: 5, note: "17:30–00:00,廟街宵夜首選,各式煲仔飯道地" },
+      { name: "橋底辣蟹", day: 3, area: "銅鑼灣/灣仔", stars: 5, note: "12:00–凌晨6:00,避風塘炒蟹名店,建議電話預約" },
+      { name: "鏞記酒家", day: 3, area: "中環威靈頓街", stars: 5, note: "金牌燒鵝半份 HK$210,皮脆汁多;飲茶午市 PM14:00–17:30" },
+      { name: "澳洲牛奶公司", day: 3, area: "佐敦", stars: 4, note: "7:00–23:00,炒蛋多士+奶茶,事先決定好要點什麼" },
+      { name: "翠華茶餐廳", day: 2, area: "尖沙嘴/中環", stars: 4, note: "7:00–凌晨2:00,港式早午餐選擇豐富" },
+      { name: "添好運", day: 4, area: "中環 B1 出口", stars: 4, note: "9:00–21:00,廉價米其林港點,蝦餃、叉燒酥必點" },
+      { name: "盛記大排檔", day: 2, area: "中環士丹利街", stars: 4, note: "17:30–3:00,懷舊大排檔氛圍,各式熱炒" },
+      { name: "澳門茶餐廳", day: 2, area: "尖沙嘴", stars: 4, note: "6:30–凌晨2:00,砂鍋粥+葡式蛋塔必吃" },
+      { name: "生記粥品", day: 4, area: "上環 A2 出口", stars: 4, note: "6:30–21:00,香港人氣粥品老字號" }
     ],
 
     budget: [
@@ -6711,15 +6614,15 @@ window.TRIPS = [
     ],
 
     food: [
-      { name: "百年古家大家", area: "北部・名護", stars: 5, note: "agu 豬涮涮鍋/燒烤,需提前1個月預約,招牌沖繩黑豬料理" },
-      { name: "琉球の牛", area: "那霸・國際通", stars: 5, note: "沖繩和牛高級燒肉套餐,只接受電話預約,官網 www.u-shi.net" },
-      { name: "燒肉五苑 北谷店", area: "中部・北谷", stars: 4, note: "吃到飽不限時,CP 值超高,晚上7點開始" },
-      { name: "通堂拉麵", area: "那霸/名護", stars: 4, note: "沖繩人氣拉麵,營業至深夜,豚骨湯頭濃郁" },
-      { name: "元祖海葡萄蓋飯", area: "恩納村", stars: 4, note: "距萬座毛5分鐘,沖繩特產海葡萄鮮脆爽口" },
-      { name: "塔可飯(きじむな)", area: "瀨長島", stars: 4, note: "沖繩特色美日混血料理,塔可餅配料放白飯上,獨特美味" },
-      { name: "o-hacorte 水果塔", area: "那霸", stars: 4, note: "11:30–19:00,使用島野菜有機食材,水果塔精緻好吃" },
-      { name: "おでん東大 關東煮", area: "那霸・安里", stars: 4, note: "創業60年,21:30–凌晨4:00,招牌炸豬腳外酥內嫩" },
-      { name: "JEF 苦瓜漢堡", area: "沖繩各地", stars: 3, note: "沖繩在地速食連鎖,苦瓜漢堡是限定特色不可錯過" }
+      { name: "百年古家大家", day: 2, area: "北部・名護", stars: 5, note: "agu 豬涮涮鍋/燒烤,需提前1個月預約,招牌沖繩黑豬料理" },
+      { name: "琉球の牛", day: 5, area: "那霸・國際通", stars: 5, note: "沖繩和牛高級燒肉套餐,只接受電話預約,官網 www.u-shi.net" },
+      { name: "燒肉五苑 北谷店", day: 3, area: "中部・北谷", stars: 4, note: "吃到飽不限時,CP 值超高,晚上7點開始" },
+      { name: "通堂拉麵", day: 1, area: "那霸/名護", stars: 4, note: "沖繩人氣拉麵,營業至深夜,豚骨湯頭濃郁" },
+      { name: "元祖海葡萄蓋飯", day: 3, area: "恩納村", stars: 4, note: "距萬座毛5分鐘,沖繩特產海葡萄鮮脆爽口" },
+      { name: "塔可飯(きじむな)", day: 4, area: "瀨長島", stars: 4, note: "沖繩特色美日混血料理,塔可餅配料放白飯上,獨特美味" },
+      { name: "o-hacorte 水果塔", day: 4, area: "那霸", stars: 4, note: "11:30–19:00,使用島野菜有機食材,水果塔精緻好吃" },
+      { name: "おでん東大 關東煮", day: 1, area: "那霸・安里", stars: 4, note: "創業60年,21:30–凌晨4:00,招牌炸豬腳外酥內嫩" },
+      { name: "JEF 苦瓜漢堡", day: 4, area: "沖繩各地", stars: 3, note: "沖繩在地速食連鎖,苦瓜漢堡是限定特色不可錯過" }
     ],
 
     budget: [
@@ -6957,9 +6860,9 @@ window.TRIPS = [
     food: [
       { name: "黑門市場海鮮", area: "大阪・難波", stars: 5, note: "螃蟹、鮪魚、河豚現點現烤,大阪最平價頂級海鮮" },
       { name: "道頓崛名物", area: "大阪・道頓崛", stars: 5, note: "章魚燒、大阪燒、串炸,每家都是排隊名店" },
-      { name: "神戶牛鐵板燒", area: "神戶・三宮", stars: 5, note: "Day7 午餐,世界頂級和牛入口即化,三宮多家鐵板燒名店" },
-      { name: "天然溫泉浪速之湯", area: "大阪・天六", stars: 4, note: "大阪今昔生活館同棟,逛完博物館後泡湯放鬆" },
-      { name: "梅田 Sky Building 餐廳", area: "大阪・梅田", stars: 4, note: "空中庭園展望台夜景一流,周邊餐廳選擇多" }
+      { name: "神戶牛鐵板燒", day: 7, area: "神戶・三宮", stars: 5, note: "Day7 午餐,世界頂級和牛入口即化,三宮多家鐵板燒名店" },
+      { name: "天然溫泉浪速之湯", day: 2, area: "大阪・天六", stars: 4, note: "大阪今昔生活館同棟,逛完博物館後泡湯放鬆" },
+      { name: "梅田 Sky Building 餐廳", day: 2, area: "大阪・梅田", stars: 4, note: "空中庭園展望台夜景一流,周邊餐廳選擇多" }
     ],
 
     budget: [
@@ -7170,16 +7073,16 @@ window.TRIPS = [
 
     food: [
       { name: "黑門市場美食", area: "大阪・日本橋", stars: 5, note: "海鮮、和牛串、水果現點現吃,連兩天早餐造訪", ref: { title: "Anrine・黑門市場最夯美食攻略", url: "https://anrine910070.pixnet.net/blog/post/226968626" } },
-      { name: "一蘭拉麵 / 金龍拉麵", area: "大阪・道頓崛", stars: 5, note: "道頓崛必吃豚骨拉麵", ref: { title: "戴西・一蘭拉麵完整攻略", url: "https://www.daisyyohoho.com/ichiran-ramen/" } },
-      { name: "牛かつもと村 炸牛排", area: "大阪・道頓崛", stars: 5, note: "半熟炸牛排自烤,道頓崛名店", ref: { title: "BringYou・牛かつもと村", url: "https://tw.bring-you.info/gyukatsu-motomura" } },
-      { name: "鰻魚飯 う桶や う", area: "京都・祇園", stars: 5, note: "京都桶裝鰻魚飯,四吃鰻魚桶飯", ref: { title: "米米韓・う桶や う 鰻魚飯", url: "https://mimihan.tw/uruba-eel/" } },
-      { name: "湯豆腐 順正 おかべ家", area: "京都・清水寺", stars: 4, note: "清水寺旁百年湯豆腐名店", ref: { title: "順正湯豆腐・清水寺", url: "https://missrachelnina.pixnet.net/blog/post/253060528" } },
-      { name: "國產牛吃到飽 あぶりや", area: "大阪・梅田", stars: 4, note: "曾根崎和牛燒肉吃到飽", ref: { title: "BringYou・あぶりや燒肉吃到飽", url: "https://tw.bring-you.info/aburiya-sonezaki" } },
-      { name: "麵鬪庵 豆皮包烏龍麵", area: "奈良", stars: 4, note: "招牌福袋豆皮包烏龍麵,奈良名物" },
-      { name: "祇園 GION NITI 冰品", area: "京都・祇園", stars: 4, note: "祇園人氣刨冰/水果聖代", ref: { title: "Colia・祇園 GION NITI", url: "https://colia.pixnet.net/blog/post/44084157" } },
-      { name: "中谷堂 艾草麻糬", area: "奈良", stars: 4, note: "高速搗麻糬表演,現搗艾草麻糬", ref: { title: "Boo2k・中谷堂高速搗麻糬", url: "https://boo2k.com/archives/77481" } },
-      { name: "燒肉五苑", area: "大阪", stars: 4, note: "平價燒肉,不限時吃到飽", ref: { title: "Tabelog・燒肉五苑", url: "https://tabelog.com/tw/osaka/A2701/A270202/27006195/" } },
-      { name: "得正咖哩烏龍麵", area: "大阪", stars: 4, note: "濃郁咖哩烏龍麵,大阪人氣店", ref: { title: "BringYou・得正咖哩烏龍麵", url: "https://tw.bring-you.info/tokumasa-curry-udon" } }
+      { name: "一蘭拉麵 / 金龍拉麵", day: 3, area: "大阪・道頓崛", stars: 5, note: "道頓崛必吃豚骨拉麵", ref: { title: "戴西・一蘭拉麵完整攻略", url: "https://www.daisyyohoho.com/ichiran-ramen/" } },
+      { name: "牛かつもと村 炸牛排", day: 3, area: "大阪・道頓崛", stars: 5, note: "半熟炸牛排自烤,道頓崛名店", ref: { title: "BringYou・牛かつもと村", url: "https://tw.bring-you.info/gyukatsu-motomura" } },
+      { name: "鰻魚飯 う桶や う", day: 4, area: "京都・祇園", stars: 5, note: "京都桶裝鰻魚飯,四吃鰻魚桶飯", ref: { title: "米米韓・う桶や う 鰻魚飯", url: "https://mimihan.tw/uruba-eel/" } },
+      { name: "湯豆腐 順正 おかべ家", day: 4, area: "京都・清水寺", stars: 4, note: "清水寺旁百年湯豆腐名店", ref: { title: "順正湯豆腐・清水寺", url: "https://missrachelnina.pixnet.net/blog/post/253060528" } },
+      { name: "國產牛吃到飽 あぶりや", day: 2, area: "大阪・梅田", stars: 4, note: "曾根崎和牛燒肉吃到飽", ref: { title: "BringYou・あぶりや燒肉吃到飽", url: "https://tw.bring-you.info/aburiya-sonezaki" } },
+      { name: "麵鬪庵 豆皮包烏龍麵", day: 5, area: "奈良", stars: 4, note: "招牌福袋豆皮包烏龍麵,奈良名物" },
+      { name: "祇園 GION NITI 冰品", day: 4, area: "京都・祇園", stars: 4, note: "祇園人氣刨冰/水果聖代", ref: { title: "Colia・祇園 GION NITI", url: "https://colia.pixnet.net/blog/post/44084157" } },
+      { name: "中谷堂 艾草麻糬", day: 5, area: "奈良", stars: 4, note: "高速搗麻糬表演,現搗艾草麻糬", ref: { title: "Boo2k・中谷堂高速搗麻糬", url: "https://boo2k.com/archives/77481" } },
+      { name: "燒肉五苑", day: 5, area: "大阪", stars: 4, note: "平價燒肉,不限時吃到飽", ref: { title: "Tabelog・燒肉五苑", url: "https://tabelog.com/tw/osaka/A2701/A270202/27006195/" } },
+      { name: "得正咖哩烏龍麵", day: 2, area: "大阪", stars: 4, note: "濃郁咖哩烏龍麵,大阪人氣店", ref: { title: "BringYou・得正咖哩烏龍麵", url: "https://tw.bring-you.info/tokumasa-curry-udon" } }
     ],
 
     budget: [

@@ -47,6 +47,8 @@
   var dest=ll?ll[0]+','+ll[1]:[trip.country,spot.area||trip.region,spot.name].filter(Boolean).join(' ');
   return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest);
  }
+ /* 只寫「依公告／待確認」而沒有任何時間的營業資訊不顯示(封面已統一提醒) */
+ function usefulHours(h){h=String(h||'');return /公告|待確認/.test(h)&&!/\d{1,2}:\d{2}|小時|休/.test(h)?'':h;}
  function navigation(t,s){return navUrl(s,t);}
  /* 路由解析(純函式):#/、#/trip/:id、#/trip/:id/travel、#/trip/:id/travel/:day */
  function parseRoute(hash,known){
@@ -194,7 +196,7 @@
     tips.map(function(tp){return '<aside class="tip '+(tp.type==='warn'?'warn':'info')+'"><span class="ti">'+(tp.type==='warn'?'⚠️ ':'💡 ')+esc(tp.title)+'</span><span>'+esc(tp.text)+'</span></aside>';}).join('')+
     '<details class="travel-nav-details"><summary>📍 當日景點導航（'+spots.length+' 個景點）</summary>'+
      '<p class="travel-note">優先以座標開啟 Google Maps；湖泊、街區可能有多個入口，請在地圖上確認。</p>'+
-     (spots.length?spots.map(function(s){return '<section class="travel-spot"><h4>'+esc(s.name)+'</h4><p>'+esc(s.area)+'</p>'+(s.hours?'<p>'+esc(s.hours)+'</p>':'')+'<a class="btn btn-ink" target="_blank" rel="noopener noreferrer" href="'+esc(navUrl(s,t))+'" aria-label="導航到 '+esc(s.name)+'">↗ 導航</a></section>';}).join(''):'<p>這天尚未建立景點導航資料，請參考上方行程。</p>')+
+     (spots.length?spots.map(function(s){return '<section class="travel-spot"><h4>'+esc(s.name)+'</h4><p>'+esc(s.area)+'</p>'+(usefulHours(s.hours)?'<p>'+esc(usefulHours(s.hours))+'</p>':'')+'<a class="btn btn-ink" target="_blank" rel="noopener noreferrer" href="'+esc(navUrl(s,t))+'" aria-label="導航到 '+esc(s.name)+'">↗ 導航</a></section>';}).join(''):'<p>這天尚未建立景點導航資料，請參考上方行程。</p>')+
     '</details></section>';
    var moveCards=[];
    if(t.flight&&(isFirst||isLast))moveCards.push('<div class="travel-card"><h4>✈ '+esc(f.airline||'航班')+'</h4>'+(isFirst&&f.out?'<p><b>去程</b> '+esc(f.out)+'</p>':'')+(isLast&&f.back?'<p><b>回程</b> '+esc(f.back)+'</p>':'')+'</div>');
@@ -211,7 +213,7 @@
    }else stayHtml='<p class="travel-empty">'+(isLast?'今天是回程日，沒有安排住宿。':'這天的行程沒有標記住宿，請參考行程頁的住宿資訊。')+'</p>';
    var stay='<section class="travel-panel" id="tp-stay" role="tabpanel" aria-labelledby="tt-stay" data-panel="stay" hidden>'+stayHtml+'</section>';
    var todoHtml=todo?('<div class="travel-card"><h4>⏳ 出發前待確認</h4><p>'+(todo.unchecked.length?'尚有 <b>'+todo.unchecked.length+'</b> / '+todo.total+' 項未確認':'全部 '+todo.total+' 項已確認 ✓')+'</p>'+
-     (todo.unchecked.length?'<ul class="travel-todo">'+todo.unchecked.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'')+'<p class="travel-note">在行程頁「出發前待確認」勾選更新。</p></div>'):'<p class="travel-empty">沒有待確認項目。</p>';
+     (todo.unchecked.length?'<ul class="travel-todo">'+todo.unchecked.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'')+'<p class="travel-note">在行程頁「行前準備」勾選。</p></div>'):'<p class="travel-empty">沒有待確認項目。</p>';
    var todoPanel='<section class="travel-panel" id="tp-todo" role="tabpanel" aria-labelledby="tt-todo" data-panel="todo" hidden>'+todoHtml+'</section>';
    body.innerHTML=plan+move+stay+todoPanel;
    var todoTab=dialog.querySelector('[data-tab="todo"]');todoTab.hidden=!todo;
@@ -246,6 +248,6 @@
   return disposeAll;
  }
  return{tripClock:tripClock,today:today,zoneOf:zoneOf,dateInZone:dateInZone,timeInZone:timeInZone,countdownLabel:countdownLabel,zones:zones,
-  navUrl:navUrl,navigation:navigation,validLatLng:validLatLng,parseRoute:parseRoute,tripHash:tripHash,
+  navUrl:navUrl,usefulHours:usefulHours,navigation:navigation,validLatLng:validLatLng,parseRoute:parseRoute,tripHash:tripHash,
   loadCheckins:loadCheckins,saveCheckins:saveCheckins,stayFor:stayFor,transportFor:transportFor,rowMatchesDay:rowMatchesDay,mount:mount};
 });

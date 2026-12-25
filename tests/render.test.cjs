@@ -21,22 +21,54 @@ function load(){
   vm.runInContext(fs.readFileSync(path.join(root,'data/maintenance.js'),'utf8'),ctx);
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
   const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
-  vm.runInContext(inline.split('/* ---------- boot ---------- */')[0]+'window.review={seedTravelHistory,todoSection,paintCards,utilCols,buildDetailMap,tripMatches,foodTable,footprintGroups,cardThumb,haystack,achievementsHtml,parseRoute,tripStatus,countdownOf};})();',ctx);
-  return{ctx,events,popups,review:ctx.window.review,groups:ctx.window.review.footprintGroups,food:ctx.window.review.foodTable,trips:ctx.window.TRIPS,render:ctx.window.review.utilCols,map(t,day){
+  vm.runInContext(inline.split('/* ---------- boot ---------- */')[0]+'window.review={seedTravelHistory,todoSection,paintCards,cardHtml,prepCards,daysRail,restPlaces,infoCards,coverNote,buildDetailMap,tripMatches,footprintGroups,cardThumb,haystack,achievementsHtml,parseRoute,isUpcoming,countdownOf};})();',ctx);
+  return{ctx,events,popups,review:ctx.window.review,groups:ctx.window.review.footprintGroups,trips:ctx.window.TRIPS,map(t,day){
     ctx.window.review.buildDetailMap(t);
     filter({target:{closest(){return{getAttribute(){return String(day);}};}}});
     return [...visible].map(m=>m.number).sort((a,b)=>a-b);
   }};
 }
-test('legacy app and weather objects expose readable information, not object coercion',()=>{
- const {trips,render}=load(); const text=render(trips.find(t=>t.id==='hokkaido-2013'));
+test('practical cards of an upcoming trip are readable, including legacy weather objects',()=>{
+ const {trips,review}=load(),t=trips.find(t=>t.id==='hokkaido-2013'),text=review.prepCards(t);
  assert.ok(!text.includes('[object Object]'));
- for(const value of ['Google Maps','景點導航','-8–2°C','隆冬嚴寒']) assert.ok(text.includes(value),value);
+ for(const value of ['-8–2°C','隆冬嚴寒',t.tips[0].title,t.tips[0].items[0]])assert.ok(text.includes(value),value);
 });
-test('all twenty legacy practical cards remain present',()=>{
- const {trips,render}=load(); let n=0;
- for(const t of trips) for(const tip of t.tips||[]){const text=render(t);assert.ok(text.includes(tip.title),`${t.id}: ${tip.title}`);for(const item of tip.items) assert.ok(text.includes(item));n++;}
- assert.ok(n>=20);
+test('every spot and food of every trip is listed exactly once, on its own day',()=>{
+ const {trips,review}=load();
+ for(const t of trips){
+  const days=review.daysRail(t),rest=review.restPlaces(t),all=days+rest;
+  assert.equal((all.match(/data-spot="/g)||[]).length,t.spots.length,t.id);
+  const merged=t.food.filter(f=>t.spots.some(s=>s.day===f.day&&s.name===f.name)).length;
+  assert.equal((all.match(/class="spot eat"/g)||[]).length,t.food.length-merged,t.id);
+  for(const d of t.days){
+   const block=days.slice(days.indexOf('id="day-'+d.day+'"')).split(/id="day-\d+"/)[1];
+   assert.equal((block.match(/data-spot="/g)||[]).length,t.spots.filter(s=>s.day===d.day).length,t.id+' Day '+d.day);
+   for(const i of d.items)assert.ok(block.includes(i.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')),t.id+' '+i.text);
+  }
+  for(const x of [...t.spots,...t.food])if(x.ref?.url)assert.ok(all.includes('href="'+x.ref.url.replace(/&/g,'&amp;')+'"'),t.id+' '+x.name);
+  assert.ok(!/undefined|\[object Object\]/.test(all),t.id);
+ }
+});
+test('finished trips drop pre-trip reminders; upcoming trips keep every warning in view',()=>{
+ const {trips,review}=load(),past=review.daysRail({...trips.find(t=>t.id==='tohoku-2026'),status:'旅遊回憶'});
+ assert.ok(!past.includes('務必提前預約')&&!past.includes('class="tip warn"'));
+ const up={...trips.find(t=>t.id==='hokkaido-2027'),status:'即將出發'},html=review.daysRail(up);
+ const outside=html.replace(/<details[\s\S]*?<\/details>/g,'');
+ for(const d of up.days)for(const tip of d.tips){assert.ok(html.includes(tip.text),tip.title);assert.equal(outside.includes(tip.text),tip.type==='warn',tip.title);}
+});
+test('verification date and changed-data notice appear once, not per item',()=>{
+ const {trips,review}=load(),t=trips.find(t=>t.id==='nagoya-2027');
+ assert.match(review.coverNote(t),/資料查核於 2026-\d\d-\d\d/);
+ assert.ok(!review.coverNote(t).includes('needs-check'));
+ const changed={...t,spots:t.spots.map((s,i)=>i?s:{...s,desc:'改過'})};
+ assert.match(review.coverNote(changed),/有 1 項修改後尚未重新查核/);
+ assert.ok(!/最後查核|再確認公告/.test(review.daysRail(t).replace(/<p class="desc">[\s\S]*?<\/p>/g,'')));
+});
+test('every map image has a small home thumbnail',()=>{
+ for(const t of load().trips)if(t.mapArt){
+  const f=path.join(root,'img/thumbs',path.basename(t.mapArt).replace(/\.\w+$/,'.webp'));
+  assert.ok(fs.existsSync(f),'執行 node tools/make_thumbs.cjs：'+t.mapArt);assert.ok(fs.statSync(f).size<100000,f);
+ }
 });
 test('Tohoku Day 2 shows gorge and museum, not Day 5 aquarium',()=>{
  const x=load();assert.deepEqual(x.map(x.trips.find(t=>t.id==='tohoku-2026'),2),[1,2]);
@@ -45,24 +77,9 @@ test('Busan Day 1 shows its first chronological marker',()=>{
  const x=load();assert.deepEqual(x.map(x.trips.find(t=>t.id==='busan-2026'),1),[1]);
 });
 
-test('planned restaurants without ratings do not invent stars or undefined accessibility text',()=>{
- const x=load();const html=x.food({id:'fixture',food:[{name:'餐廳',area:'札幌',note:'預定晚餐'}]});
- assert.ok(html.includes('預定晚餐'));assert.ok(!html.includes('undefined'));assert.ok(!html.includes('☆☆☆☆☆'));
-});
-
-test('food recommendation combines notes, ratings and reference in one cell for every trip',()=>{
- const x=load();
- for(const t of x.trips){
-  const html=x.food(t);
-  assert.equal((html.match(/<th>/g)||[]).length,3,t.id);
-  const rows=[...html.matchAll(/<tr>(<td[\s\S]*?)<\/tr>/g)];
-  assert.equal(rows.length,(t.food||[]).length,t.id);
-  rows.forEach((row,i)=>{
-   const cells=[...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)];
-   assert.equal(cells.length,3,t.id);
-   assert.equal(cells[2][1].includes('📖 推薦文'),!!t.food[i].ref?.url,t.food[i].name);
-  });
- }
+test('planned restaurants without ratings do not invent stars; repeated date prefix is dropped',()=>{
+ const x=load(),html=x.review.daysRail({id:'fixture',status:'即將出發',days:[{day:1,date:'1/1',theme:'x',items:[]}],food:[{name:'餐廳',day:1,note:'1/1 晚餐；預定燒肉'}]});
+ assert.ok(html.includes('>預定燒肉<'));assert.ok(!html.includes('undefined')&&!html.includes('★'));
 });
 
 test('footprints group all regional trips despite different centers and regional aliases',()=>{
@@ -95,7 +112,7 @@ test('cross-region trips appear once in each visited region with distinct map ma
 test('home cards use lazy mapArt thumbnails or an inline SVG, never Leaflet',()=>{
  const x=load(),t=x.trips.find(t=>t.id==='hokkaido-2027');
  const img=x.review.cardThumb(t);
- assert.match(img,/^<img class="card-thumb" src="img\/hokkaido-2027-v4\.webp" alt="" loading="lazy" decoding="async">$/);
+ assert.match(img,/^<img class="card-thumb" src="img\/thumbs\/hokkaido-2027-v4\.webp" alt="" loading="lazy" decoding="async">$/);
  const svg=x.review.cardThumb({...t,mapArt:undefined});
  assert.match(svg,/^<svg class="card-svg"/);assert.equal((svg.match(/<circle /g)||[]).length,t.spots.length);
  assert.ok(!svg.includes('NaN'));
@@ -110,7 +127,7 @@ test('route map markers open a popup with an explicit jump button instead of for
  const x=load();x.map(x.trips.find(t=>t.id==='tohoku-2026'),'');
  assert.ok(!x.events.includes('click'),'no marker click → scrollIntoView handler');
  assert.ok(x.events.includes('popupopen'));
- assert.ok(x.popups.every(p=>/data-goto-spot="\d+"[^>]*>查看景點卡/.test(p)));
+ assert.ok(x.popups.every(p=>/data-goto-spot="\d+"[^>]*>看介紹/.test(p)));
 });
 test('home survives a missing achievements module with a clean fallback notice',()=>{
  const x=load();
@@ -128,12 +145,12 @@ test('index status and countdown come from TravelMode.tripClock when it is loade
  vm.runInContext(fs.readFileSync(path.join(root,'travel-mode.js'),'utf8'),x.ctx);
  // re-evaluate the inline script so it captures window.TravelMode
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
- vm.runInContext(inline.split('/* ---------- boot ---------- */')[0]+'window.review2={tripStatus,countdownOf,parseRoute};})();',x.ctx);
+ vm.runInContext(inline.split('/* ---------- boot ---------- */')[0]+'window.review2={isUpcoming,countdownOf,parseRoute};})();',x.ctx);
  const RealDate=Date,fixed=new RealDate('2026-12-21T04:00:00Z');
  x.ctx.Date=class extends RealDate{constructor(...a){super(...(a.length?a:[fixed]));}};
  const r=x.ctx.window.review2,h=x.trips.find(t=>t.id==='hokkaido-2027');
- assert.equal(r.countdownOf(h),'D-11');assert.equal(r.tripStatus(h),'即將出發');
- assert.equal(r.tripStatus(x.trips.find(t=>t.id==='hokkaido-2013')),'旅遊回憶');
+ assert.equal(r.countdownOf(h),'D-11');assert.equal(r.isUpcoming(h),true);
+ assert.equal(r.isUpcoming(x.trips.find(t=>t.id==='hokkaido-2013')),false);
  assert.deepEqual(JSON.parse(JSON.stringify(r.parseRoute('#/trip/hokkaido-2027/travel/3'))),{view:'trip',id:'hokkaido-2027',travel:true,day:3});
 });
 

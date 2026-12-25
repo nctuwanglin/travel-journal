@@ -68,7 +68,7 @@
       if(place(block,heading))return;
       if(content.children.length){newPage();if(place(block,heading))return;}
       // Only oversized blocks are split. A row/stop/list item is always kept whole.
-      var selector=block.matches('.day')?'.stop':block.querySelector('tbody')?'tbody tr':block.querySelector('.ulist')?'.ulist li':null;
+      var selector=block.matches('.day')?'.stop':block.querySelector('tbody')?'tbody tr':block.querySelector('.ulist')?'.ulist li':block.querySelector('.stay-item')?'.stay-item':null;
       var items=selector?Array.from(block.querySelectorAll(selector)):[];
       if(items.length<2)throw new Error('有內容超出單頁，請縮短過長的單筆文字後重試');
       var chunks=[],chunk,container;
@@ -77,7 +77,7 @@
         if(selector==='.stop')c.querySelectorAll('.tip').forEach(function(n){n.remove();});
         return c;
       }
-      function itemContainer(c){return c.querySelector(selector==='.stop'?'.day-body':selector==='tbody tr'?'tbody':'.ulist');}
+      function itemContainer(c){return c.querySelector(selector==='.stop'?'.day-body':selector==='tbody tr'?'tbody':selector==='.stay-item'?'.infocard':'.ulist')||c;}
       chunk=emptyChunk();container=itemContainer(chunk);
       items.forEach(function(item){
         var n=clean(item);container.appendChild(n);
@@ -95,6 +95,19 @@
       });
       if(selector==='.stop')block.querySelectorAll('.tip').forEach(function(tip){append(clean(tip));});
     }
+    // 頁面上「點開看」的當日景點與美食,在旅遊書裡全部攤開,接在當天行程後面
+    function expand(node){
+      if(node.matches('.days,.ucols,.infogrid'))return Array.from(node.children).reduce(function(all,n){return all.concat(expand(n));},[]);
+      if(node.matches('.day-more')){
+        var label=node.querySelector('summary'),items=Array.from(node.children).filter(function(n){return n!==label;}).map(clean);
+        if(items[0]&&!node.closest('.day')){var h=document.createElement('p');h.className='book-sub';h.textContent=label.textContent;items[0].prepend(h);}
+        return items;
+      }
+      var more=node.matches('.day')&&node.querySelector('.day-more');
+      if(!more)return[clean(node)];
+      var day=clean(node);day.querySelector('.day-more').remove();
+      return[day].concat(expand(more));
+    }
     try{
       // Images/fonts are measured only after they have settled; failed images stop export.
       await waitImages(source.querySelectorAll('img.mapart'));
@@ -105,19 +118,19 @@
       }
       newPage();
       var cover=source.querySelector('.cover');if(cover){var c=clean(cover);c.querySelectorAll('.back,.no-print').forEach(function(n){n.remove();});append(c);}
+      var art=source.querySelector('img.mapart');
+      if(art){
+        if(content.children.length)newPage();
+        var artBlock=document.createElement('div');artBlock.appendChild(clean(art));
+        append(artBlock);newPage();
+      }
       for(var section of source.querySelectorAll('.section')){
-        if(section.classList.contains('no-print'))continue;
-        if(section.querySelector('.detailmap'))continue;
+        if(section.classList.contains('no-print')||section.querySelector('.detailmap,.mapart'))continue;
         var heading=clean(section.querySelector('.sec-head'));
-        var art=section.querySelector('.mapart');
-        if(art){
-          if(content.children.length)newPage();
-          var artBlock=document.createElement('div');artBlock.appendChild(clean(art));
-          append(artBlock,heading);newPage();continue;
+        for(var part of Array.from(section.children).slice(1)){
+          if(part.classList.contains('no-print'))continue;
+          for(var b of expand(part)){append(b,heading);heading=null;}
         }
-        var body=section.children[1];if(!body)continue;
-        var blocks=body.matches('.days,.spots,.ucols,.infogrid')?Array.from(body.children):[body];
-        for(var b of blocks){append(clean(b),heading);heading=null;}
       }
       if(!content.children.length&&pages.length>1)pages.pop().remove();
       pages.forEach(function(page,i){

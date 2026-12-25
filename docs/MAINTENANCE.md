@@ -152,6 +152,12 @@ npx playwright install --with-deps chromium
 npm run test:browser
 ```
 
+本機可拆成四份同時跑，節省時間：
+
+```bash
+node tests/browser-check.cjs page & node tests/browser-check.cjs pdf 1/3 & node tests/browser-check.cjs pdf 2/3 & node tests/browser-check.cjs pdf 3/3 & wait
+```
+
 CI 也會實際匯出三份 PDF，同時檢查下載事件與下載目錄的新檔案，確認 PDF 檔頭、結尾與檔案大小。樣本保留於該次 Actions 的 `pdf-regression-samples` artifact（7 天），供逐頁檢視；自動檢查不能取代視覺驗收。
 
 ## PDF 人工驗收
@@ -183,9 +189,9 @@ pdftoppm -png -r 120 '/path/to/Downloads/檔名.pdf' /private/tmp/travel-pdf-che
 
 若更新後發現資料或版面問題，先停止發布，保留失敗輸出與 PDF 樣本，再用 Git diff 找出本次變更。從先前備份或 Git 還原受影響的行程資料與圖片後，重新執行完整驗證及人工檢查；不要用未審查的整檔覆寫其他人的變更。
 
-## 手機旅行模式（第 12 項）
+## 旅行模式
 
-每趟行程上方「手機旅行模式」可開啟單日閱讀畫面：今天行程、日期選單、前後一天、當日提醒及景點導航。手機為全螢幕，桌面為置中視窗，關閉或 Esc 可回原頁。旅程外顯示預覽／回顧，不把 Day 1 誤標為今天。
+旅行期間點開行程會直接進入當天的旅行模式，關閉後留在完整行程、不再自動開啟；未出發的行程可按上方「旅行模式」預覽，走過的行程不顯示按鈕。旅行模式可開啟單日閱讀畫面：今天行程、日期選單、前後一天、當日提醒及景點導航。手機為全螢幕，桌面為置中視窗，關閉或 Esc 可回原頁。旅程外顯示預覽／回顧，不把 Day 1 誤標為今天。
 
 `travel-mode.js` 讀取既有 `dateStart/dateEnd`、`days[].day/items/tips/tip` 與 `spots[].day`，不修改行程或版本快照。目前支援日本、韓國、越南、中國、台灣、香港時區；新增其他國家或跨時區行程時需擴充時區規則，未知國家明示採裝置時區。「今天」按鈕每 30 秒更新狀態，跨日不強制跳離使用者正在閱讀的日期。
 
@@ -202,3 +208,14 @@ pdftoppm -png -r 120 '/path/to/Downloads/檔名.pdf' /private/tmp/travel-pdf-che
 內容參考：
 - JR 北斗全車指定席：https://www.jrhokkaido.co.jp/train/tr003_01.html
 - 札幌官方冬季穿搭：https://www.sapporo.travel/spot/feature/clothes_winter/
+
+### 2026-12-25 全站簡化
+
+原則：同一項資訊只出現一次，沒有幫助的直接拿掉，會影響行動的條件保留。改版時請沿用：
+
+- 行程頁不再有總覽表、獨立的景點／美食區與實用資訊區；景點與美食依 `day` 收在當天，同一天同名的景點與美食會合併成一筆。
+- 警告（`type:"warn"`）一律直接顯示，一般提醒收在當天的展開區。走過的行程只留標題含「交通」的路線資訊。
+- 查核日期只在封面顯示一次；資料修改後未重新查核時，封面會提示「有 N 項修改後尚未重新查核」。
+- `hours` 只寫「公告」「待確認」而沒有實際時間時不顯示（`TravelMode.usefulHours`）。
+- 走過行程的購物清單、緊急聯絡、省錢等 `info` 仍保留在 `data/trips.js`，只是不顯示。
+- 新增或更換 `mapArt` 後要執行 `node tools/make_thumbs.cjs`，否則首頁縮圖缺檔，`tests/render.test.cjs` 會失敗。

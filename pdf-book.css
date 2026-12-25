@@ -6,9 +6,10 @@
 .book-content>.sec-head{margin:18px 0 14px}
 .book-content>.sec-head:first-child{margin-top:0}
 .book-content>.cover{padding:0 0 12px}
-.book-content .facts,.book-content .spots,.book-content .ucols,.book-content .infogrid{display:block!important}
-.book-content .fact{border-right:0;border-bottom:1px solid var(--line-soft)}
-.book-content .spot,.book-content .ucard,.book-content .infocard{margin:0 0 12px;padding:16px;box-shadow:none}
+.book-content .ucols,.book-content .infogrid{display:block!important}
+.book-content .ucard,.book-content .infocard{margin:0 0 12px;padding:16px}
+.book-content .spot{margin:0 0 0 47px;padding:8px 0;border-top:1px solid var(--line-soft)}
+.book-sub{font-weight:700;margin-bottom:6px}
 .book-content .infocard h3{flex-wrap:wrap}
 .book-content .mapart{max-height:760px;width:auto;max-width:100%;margin:0 auto;object-fit:contain;box-shadow:none}
 .book-content .table-scroll{overflow:visible;max-width:none}
@@ -16,11 +17,11 @@
 .book-content .otable th,.book-content .otable td{padding:10px 12px;font-size:13px}
 .book-content .otable .stars{font-size:12px;white-space:normal}
 .book-content .otable .stars [role=img]{white-space:nowrap}
-.book-content .day{padding:0 0 8px}
+.book-content .day{padding:14px 0 6px}
 .book-content .day-head{margin-bottom:8px}
 .book-content .day-body{padding-bottom:14px}
 .book-content .stop{padding-bottom:12px}
-.book-content .tip{margin:4px 0 12px 32px;padding:10px 12px;flex-wrap:wrap}
+.book-content .tip{margin:4px 0 8px 47px;padding:8px 12px}
 .book-content .day.couple .day-body{border-image:none;border-left-color:var(--komachi)}
 .book-content .spot-ref{margin-top:10px}
 .book-content .ulist{gap:7px}

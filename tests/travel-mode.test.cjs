@@ -126,3 +126,8 @@ test('today card finds tonight stay and same-day transport rows',()=>{
  assert.equal(M.rowMatchesDay('1/5–1/8','1/9 (六)'),false);
  assert.equal(M.rowMatchesDay('12/30–1/2','1/1 (五)'),true);
 });
+
+test('opening-hours text without any actual time is hidden',()=>{
+ for(const h of ['2027 年初營業／開放安排待確認','依官方當日公告；2027 出遊前再確認','',undefined])assert.equal(M.usefulHours(h),'');
+ for(const h of ['10:00–18:00','09:00–17:00；最後入場 16:30','公園 24 小時自由入園；園內設施另依公告','依當日潮汐；退潮時可通行'])assert.equal(M.usefulHours(h),h);
+});
