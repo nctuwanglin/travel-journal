@@ -473,6 +473,7 @@
 
   /* ---------- helpers ---------- */
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function el(html){var t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstChild;}
   function byId(id){for(var i=0;i<TRIPS.length;i++)if(TRIPS[i].id===id)return TRIPS[i];return null;}
   /* 每日代表色(路線地圖標記/景點卡/封面地圖共用) */
   var DAY_COLORS=["#0e7c5a","#c8344a","#163e73","#dd8a45","#7059a5","#1e8ea5","#9a5b2f","#5f7d2c","#b03a7e"];
@@ -581,12 +582,14 @@
     currentView="gallery";
     renderGallery();
     var hy=keepY!==null?keepY:(restore?homeState.scrollY:0);
-    if(hy>0)requestAnimationFrame(function(){requestAnimationFrame(function(){jumpTo(hy);});});
+    jumpTo(0); // 沒有記住的位置時也要回頂端,否則會停在行程頁的捲動位置(常落在頁尾)
+    if(hy>0)requestAnimationFrame(function(){requestAnimationFrame(function(){if(currentView==="gallery")jumpTo(hy);});});
   }
   // 換頁/還原捲動要瞬間到位(html 設了 scroll-behavior:smooth,直接 scrollTo 會變成動畫)
   function jumpTo(y){
     var root=document.documentElement,prev=root.style.scrollBehavior;
     root.style.scrollBehavior="auto";
+    void getComputedStyle(root).scrollBehavior; // 強制套用樣式,否則瀏覽器仍以 smooth 捲動
     window.scrollTo(0,y);
     root.style.scrollBehavior=prev;
   }

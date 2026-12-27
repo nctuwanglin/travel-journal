@@ -219,6 +219,30 @@
  await new Promise(r=>w.setTimeout(r,300));
  check(Math.abs(w.scrollY-y0)<2,'點地圖標記只開摘要，不強制捲動');
  check(!!d.querySelector('#detail-map .leaflet-control-attribution')?.textContent.includes('OpenStreetMap'),'路線地圖保留 OSM 標註');
+ // 行程圖放大檢視與返回首頁的捲動位置。
+ w.document.documentElement.style.scrollBehavior='auto';
+ await go('#/');w.scrollTo(0,0);
+ w.document.documentElement.style.scrollBehavior='';
+ await go('#/trip/hokkaido-2027');
+ const opener=d.querySelector('#mapartOpen');
+ opener.scrollIntoView({block:'center',behavior:'instant'});
+ const mapY=w.scrollY;
+ check(mapY>500,'行程圖位在行程頁下方');
+ opener.click();
+ check(!!d.querySelector('.lightbox img.lb-img'),'點行程圖開啟放大檢視');
+ await until(()=>d.querySelector('.lb-img').style.transform,'lightbox image ready');
+ const fitZoom=d.querySelector('.lb-zoom').textContent;
+ d.querySelector('.lb-img').dispatchEvent(new w.MouseEvent('dblclick',{bubbles:true,clientX:190,clientY:300}));
+ check(parseInt(d.querySelector('.lb-zoom').textContent)>parseInt(fitZoom),'雙擊行程圖放大');
+ d.querySelector('[data-lb="close"]').click();
+ check(!d.querySelector('.lightbox'),'關閉放大檢視');
+ await until(()=>!w.history.state?.tjLightbox,'lightbox history entry removed');
+ check(w.location.hash==='#/trip/hokkaido-2027'&&Math.abs(w.scrollY-mapY)<2,'關閉放大檢視留在行程頁原位置');
+ opener.click();w.history.back();
+ await until(()=>!d.querySelector('.lightbox'),'back closes lightbox');
+ check(w.location.hash==='#/trip/hokkaido-2027','返回鍵只關閉放大檢視');
+ await new Promise(resolve=>{w.addEventListener('hashchange',resolve,{once:true});[...d.querySelectorAll('.topbar a')].find(a=>a.textContent.includes('返回')).click();});
+ check(w.scrollY===0,'從行程頁下方返回首頁，直接回到頂端');
  // Router: malformed and unknown IDs.
  await go('#/trip/%E0%A4%A');
  check(!!d.querySelector('.notfound')&&d.querySelector('.notfound a[href="#/"]')?.textContent.includes('回首頁'),'損壞的網址顯示「找不到這趟行程」');
