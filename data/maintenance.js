@@ -954,10 +954,10 @@ window.TRIP_MAINTENANCE = {
       "aligned": true
     },
     "hokkaido-2027": {
-      "version": "v4",
-      "updatedAt": "2026-12-25",
+      "version": "v5",
+      "updatedAt": "2026-12-28",
       "prompt": null,
-      "baselineRecordedAt": "2026-12-25",
+      "baselineRecordedAt": "2026-12-28",
       "baselineSnapshot": {
         "title": "日本北海道冬日自由行",
         "subtitle": "函館・札幌・登別・洞爺湖",
@@ -1117,7 +1117,7 @@ window.TRIP_MAINTENANCE = {
               },
               {
                 "time": "晚餐",
-                "text": "耀い（已補 KAGAYOI 食記供核對）"
+                "text": "17:30 耀い 札幌大通BISSE店（已訂位）"
               },
               {
                 "time": "住",
@@ -1129,11 +1129,6 @@ window.TRIP_MAINTENANCE = {
                 "type": "info",
                 "title": "羊之丘往返時間",
                 "text": "出發前確認去回程交通與天氣；郊外行程後回札幌站、大通區域逛街，保留回市區用餐的時間。"
-              },
-              {
-                "type": "info",
-                "title": "耀い用餐確認",
-                "text": "推薦食記介紹大通 BISSE 的 KAGAYOI；先核對是否為預計用餐店家，再確認套餐與訂位。"
               }
             ]
           },
@@ -1320,7 +1315,7 @@ window.TRIP_MAINTENANCE = {
               },
               {
                 "time": "晚餐",
-                "text": "成吉思汗大黑屋"
+                "text": "20:00 旭川成吉思汗 大黒屋 函館五稜郭店（已訂位）"
               },
               {
                 "time": "住",
@@ -1621,8 +1616,8 @@ window.TRIP_MAINTENANCE = {
           }
         ]
       },
-      "imagePath": "img/hokkaido-2027-v4.webp",
-      "imageSha256": "74b64c92378cfcfc72cca027b58ca3c55a983afbc4a2c8622d6dc791599f48f8",
+      "imagePath": "img/hokkaido-2027-v5.webp",
+      "imageSha256": "fdae21b6574a86ea73db5f9f794b37394f4ed47815b155bb782e89a549c11f57",
       "aligned": true
     },
     "nagoya-2027": {

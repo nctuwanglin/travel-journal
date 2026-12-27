@@ -1,0 +1,43 @@
+# 北海道 2027 v5 無字底圖提示詞（雲端 agy --remote-agent）
+
+## 第 1 段：去字
+
+New task: Hokkaido 2027 itinerary map, produce a TEXT-FREE base illustration. Do not clone, commit, push, or modify any GitHub repository. Do not write outside this remote workspace.
+
+Reference image: /home/antigravity/hokkaido/hokkaido-2027-v4-ref.png (the current hokkaido-2027 v4 travel map, 1536x1024, which still contains text).
+
+Use the image generation tool (generate_image / Nano Banana), aspect ratio 3:2, and EDIT the reference image above. Do not invent a new map from scratch if image editing from the reference is available.
+
+STAGE 1 instruction:
+
+EDIT the supplied image. Produce a TEXT-FREE version of this travel map: remove every piece of writing, and keep every illustration.
+
+REMOVE ALL TEXT EVERYWHERE, including:
+- the big title at the top and the pink date subtitle (leave the same light background area empty so a title can be added later),
+- all words inside the ten itinerary cards, five on the left (DAY 1 to DAY 5) and five on the right (DAY 6 to DAY 10): DAY numbers, dates, region headings and every line of the schedule,
+- every small caption under the thumbnail illustrations inside the cards (the small name labels) — remove the caption text,
+- every place-name label on the central map (札幌, 北海道, 登別, 洞爺湖, 函館, 支笏湖, 有珠山, 昭和新山, 日本海, sea names, landmark captions etc.) — keep the blue route arrows, cars, the train and the route lines,
+- the compass letter "N" (keep the compass rose), the legend box text at lower right of the map, the bottom footer bar text (住宿一覽 and the hotel list), and any lettering on the aircraft, train, buildings or signs.
+Do not replace removed text with any other text, letters, numbers, symbols or scribbles.
+
+KEEP EXACTLY: overall layout and composition; the ten cards in the same positions and sizes with their cream background and borders; every thumbnail illustration inside the cards (sushi bowl, night view, soup curry, penguins, shopping street, statue and tower, white chocolate factory, beer museum, lake, steaming valley, aquarium building, penguins, lake, cable car, volcano, bears, red brick warehouses, star fort, ramen, crab); the central map with all landmark miniatures, sea, route arrows; the family of five at the bottom; the aircraft; the legend box (empty); the footer bar (empty); snowflakes, branches and the watercolor style, colors and illustration density. Do not simplify or redraw illustrations.
+
+IMPORTANT for later text overlay: in every card the schedule text currently sits on the LEFT side and the illustrations sit on the RIGHT side. After removing the text, the LEFT part of each card must stay empty light cream paper. Do not move or enlarge illustrations into the left part of any card. If possible, keep illustrations within the right half of each card.
+
+Output landscape 3:2.
+
+Save the generated image as /home/antigravity/hokkaido/hokkaido-2027-v5-stage1-base.png (convert to PNG if the tool outputs JPEG, without resizing). Then tell me the exact absolute path, pixel dimensions, sha256, and whether you used the reference image as an edit source. If image generation fails, quote the exact error and do not substitute a screenshot or a copied reference image.
+
+## 第 2 段：去掉殘留的 N
+
+Continue the Hokkaido task. Do STAGE 2 only. Do not clone, commit, push, or modify any GitHub repository.
+
+Use generate_image, aspect ratio 3:2, and EDIT the Stage 1 output image at /home/antigravity/hokkaido/hokkaido-2027-v5-stage1-base.png.
+
+STAGE 2 instruction:
+EDIT the supplied image. It is a text-free watercolor travel map. Keep it text-free and keep the same style.
+THE ONLY CHANGE: remove the small letter "N" that remains just above the compass rose near the upper-left of the central map (around x=415, y=100 of the 1248x832 image). Replace it with the surrounding light blue sky watercolor. Keep the compass rose itself.
+KEEP EXACTLY everything else: all ten cards and their empty left areas and colored brush marks, all illustrations, the central map, route arrows, cars, train, landmark miniatures, the family of five, the aircraft, title area, legend box, footer bar, snowflakes, branches, colors and watercolor style. Add NO text, letters, numbers or labels anywhere.
+Output landscape 3:2.
+
+Save the result as /home/antigravity/hokkaido/hokkaido-2027-v5-stage2-base.png (PNG, no resizing). Report the absolute path, pixel dimensions, sha256, and whether the Stage 1 image was the edit source. If generation fails, quote the exact error.
