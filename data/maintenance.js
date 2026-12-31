@@ -972,7 +972,7 @@ window.TRIP_MAINTENANCE = {
           "airline": "星宇航空 STARLUX",
           "out": "1/1 JX860 桃園 TPE 12:00 → 函館 16:30",
           "back": "1/10 JX861 函館 18:00 → 桃園 TPE 21:40",
-          "note": "5 人；時間以機票為準。"
+          "note": "時間以機票為準。"
         },
         "stay": [
           {
@@ -1013,7 +1013,7 @@ window.TRIP_MAINTENANCE = {
             ],
             [
               "1/5–1/8",
-              "札幌市鐘樓前店 1/5 11:00 取車 → 支笏湖 → 登別 → 洞爺湖 → 新函館北斗站前店 1/8 18:00 還車（Tabirai／Times，SERENA 同級，5 人）",
+              "札幌市鐘樓前店 1/5 11:00 取車 → 支笏湖 → 登別 → 洞爺湖 → 新函館北斗站前店 1/8 18:00 還車（Tabirai／Times，SERENA 同級）",
               "已訂；含 ETC 卡；還車後搭 JR 進函館市區"
             ]
           ]
@@ -1184,7 +1184,7 @@ window.TRIP_MAINTENANCE = {
             "items": [
               {
                 "time": "租車",
-                "text": "11:00 札幌市鐘樓前店取車（SERENA 同級，5 人）"
+                "text": "11:00 札幌市鐘樓前店取車（SERENA 同級）"
               },
               {
                 "time": "玩",
