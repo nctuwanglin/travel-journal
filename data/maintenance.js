@@ -1008,7 +1008,7 @@ window.TRIP_MAINTENANCE = {
           "rows": [
             [
               "1/2",
-              "北斗 7 號：函館 10:05 → 札幌 14:01，指定席 3 號車廂（Klook）",
+              "北斗 7 號：函館 10:05 → 札幌 14:01，指定席（Klook）",
               "已訂"
             ],
             [
@@ -1033,12 +1033,12 @@ window.TRIP_MAINTENANCE = {
                 "text": "17:35 帝產機場巴士（函館機場 3 號乘車處，不收 Suica）→ 17:55 JR 函館站前"
               },
               {
-                "time": "玩",
-                "text": "函館山夜景"
-              },
-              {
                 "time": "晚餐",
                 "text": "19:00 しゃぶしゃぶテムジン（HAKOVIVA，已訂位）"
+              },
+              {
+                "time": "玩",
+                "text": "函館山夜景（看天候與纜車運行取捨）"
               },
               {
                 "time": "住",
@@ -1064,7 +1064,7 @@ window.TRIP_MAINTENANCE = {
               },
               {
                 "time": "交通",
-                "text": "搭乘北斗 7 號，函館 10:05 發車 → 札幌 14:01 抵達，指定席 3 號車廂"
+                "text": "搭乘北斗 7 號，函館 10:05 發車 → 札幌 14:01 抵達，指定席"
               },
               {
                 "time": "玩",
@@ -1099,7 +1099,7 @@ window.TRIP_MAINTENANCE = {
               {
                 "type": "info",
                 "title": "北斗 7 號 14:01 抵達札幌",
-                "text": "北斗 7 號已訂（指定席 3 號車廂），14:01 抵達札幌；GARAKU 午餐需考量抵達時間較晚與候位，確認營業時段，不要把餐廳候位排得太緊。"
+                "text": "北斗 7 號已訂（指定席），14:01 抵達札幌；GARAKU 午餐需考量抵達時間較晚與候位，確認營業時段，不要把餐廳候位排得太緊。"
               },
               {
                 "type": "info",
@@ -1313,15 +1313,15 @@ window.TRIP_MAINTENANCE = {
               },
               {
                 "time": "玩",
-                "text": "大沼國定公園"
+                "text": "09:30 大沼國定公園"
               },
               {
                 "time": "玩",
-                "text": "金森紅磚倉庫群"
+                "text": "13:00 金森紅磚倉庫群"
               },
               {
                 "time": "玩",
-                "text": "元町"
+                "text": "15:00 元町"
               },
               {
                 "time": "還車",
@@ -1644,7 +1644,7 @@ window.TRIP_MAINTENANCE = {
         ]
       },
       "imagePath": "img/hokkaido-2027-v6.webp",
-      "imageSha256": "9ede7928bb7e586241a32d5c7cf2b8179009dfa866a83573078f17b7cfa3175c",
+      "imageSha256": "9b61c800c71f8aab3223e2dbf843e834ad15848ee4dcfcd35c675eaf16dfce05",
       "aligned": true
     },
     "nagoya-2027": {
