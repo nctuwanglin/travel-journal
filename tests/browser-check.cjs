@@ -39,6 +39,13 @@ const server=http.createServer(async(req,res)=>{
    let eventDownload;
    const receive=download=>{eventDownload=download;};page.on('download',receive);
    try{
+    // 旅行期間(1/1–1/10)開啟行程會自動跳出旅行模式，蓋住下載按鈕；先用「✕ 關閉」關掉。沒跳出時直接下載，任何日期都適用。
+    const travelDialog=page.locator('dialog.travel-mode[open]');
+    await travelDialog.waitFor({state:'visible',timeout:3000}).catch(()=>{});
+    if(await travelDialog.count()){
+     await travelDialog.getByRole('button',{name:'關閉旅行模式',exact:true}).click();
+     await page.locator('dialog.travel-mode').waitFor({state:'detached',timeout:10000});
+    }
     await page.getByRole('button',{name:'⬇ 下載旅遊書',exact:true}).click();
     const deadline=Date.now()+90000;let bytes;
     while(Date.now()<deadline&&!bytes){
